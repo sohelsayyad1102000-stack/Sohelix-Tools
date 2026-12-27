@@ -406,8 +406,8 @@ export const TOOL_DIRECTORY: ToolSummary[] = [
   {
     "id": "currency-converter",
     "name": "Currency Converter",
-    "title": "Real-Time Currency Converter",
-    "description": "Convert between global currencies instantly with real-time exchange rates.",
+    "title": "Currency Converter",
+    "description": "Estimate conversions between 10 supported currencies using dated reference rates.",
     "icon": "Coins",
     "slug": "currency-converter",
     "category": "finance-tools",

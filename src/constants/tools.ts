@@ -2991,8 +2991,8 @@ export const TOOLS: Tool[] = [
   {
     id: 'currency-converter',
     name: 'Currency Converter',
-    title: 'Real-Time Currency Converter',
-    description: 'Convert between global currencies instantly with real-time exchange rates.',
+    title: 'Currency Converter',
+    description: 'Estimate conversions between 10 supported currencies using dated reference rates.',
     icon: 'Coins',
     slug: 'currency-converter',
     category: 'finance-tools',
@@ -3003,8 +3003,8 @@ export const TOOLS: Tool[] = [
       keywords: ['currency converter', 'exchange rates', 'usd to inr', 'forex converter', 'money converter'],
     },
     features: [
-      'Real-time exchange rates',
-      'Support for 150+ currencies',
+      'Dated daily reference rates',
+      '10 selectable currencies; availability varies by provider',
       'Historical rate charts',
       'Instant conversion'
     ],
@@ -3016,12 +3016,12 @@ export const TOOLS: Tool[] = [
     useCases: [
       'Travelers and tourists',
       'E-commerce businesses',
-      'Forex traders'
+      'International price comparisons'
     ],
     faqs: [
       {
         question: 'How often are rates updated?',
-        answer: 'Rates are updated every hour to ensure you have the most accurate conversion data available.'
+        answer: 'Providers typically update daily on working days. The converter displays the source and date; actual bank rates and fees may differ.'
       }
     ],
     steps: [
@@ -3038,7 +3038,7 @@ export const TOOLS: Tool[] = [
         "description": "Review the available exchange rate and estimated result."
       }
     ],
-    longContent: 'The <a href="/tools/currency-converter" class="underline hover:text-blue-200">Real-Time Currency Converter</a> is your go-to tool for global money conversion. Whether you are shopping online from a foreign store or planning your next international trip, our tool provides instant and accurate exchange rates for over 150 currencies.'
+    longContent: 'The <a href="/tools/currency-converter" class="underline hover:text-blue-200">Currency Converter</a> is your go-to tool for global money conversion. Whether you are shopping online from a foreign store or planning your next international trip, our tool estimates conversions between ten major currencies when provider data is available. Rates are indicative, not trading quotes.'
   },
   {
     id: 'currency-denomination',

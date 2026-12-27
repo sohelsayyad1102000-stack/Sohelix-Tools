@@ -26,7 +26,6 @@ import {
   Calculator,
   Zap as ZapIcon
 } from 'lucide-react';
-import { motion } from 'motion/react';
 import { DynamicIcon } from '../components/DynamicIcon';
 // Heavy Tool Components - Dynamically Imported
 const CompressorTool = React.lazy(() => import('../components/tools/CompressorTool').then(m => ({ default: m.CompressorTool })));
@@ -429,10 +428,7 @@ export const ToolPage: React.FC<{ slug?: string }> = ({ slug: propSlug }) => {
       {/* Hero Section */}
       <section className="px-4 pt-7 pb-12 sm:py-12 sm:px-6 lg:px-8 border-b border-gray-100 dark:border-gray-900 bg-white dark:bg-gray-950">
         <div className="mx-auto max-w-4xl text-center">
-          <motion.div
-            initial={false}
-            animate={{ opacity: 1, y: 0 }}
-          >
+          <div>
             {tool.isNew && (
               <span className="mb-4 inline-flex items-center gap-1 rounded-full bg-blue-50 px-2.5 py-0.5 text-xs font-black uppercase tracking-wider text-blue-600 dark:bg-blue-900/30 dark:text-blue-400">
                 <ZapIcon className="h-3 w-3" /> New Tool
@@ -444,7 +440,7 @@ export const ToolPage: React.FC<{ slug?: string }> = ({ slug: propSlug }) => {
             <p className="mx-auto max-w-2xl text-base sm:text-lg text-gray-500 dark:text-gray-400 leading-relaxed">
               {tool.description}
             </p>
-          </motion.div>
+          </div>
 
           <div className="mt-5 flex flex-wrap justify-center gap-2">
             {['Privacy-First', 'Browser-Based', 'No Upload', 'Instant'].map(badge => (

@@ -4,6 +4,7 @@ import { motion } from 'motion/react';
 import { cn } from '../../lib/utils';
 import { CalculatorInput } from '../CalculatorInput';
 import { ClientOnly } from '../ClientOnly';
+import { loadRates, crossRate, normalizeHistory } from '../../lib/exchangeRates.js';
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 
 const CURRENCIES = [
@@ -27,7 +28,9 @@ export const CurrencyConverter: React.FC<CurrencyConverterProps> = ({ tool }) =>
   const [amount, setAmount] = useState(100);
   const [fromCurrency, setFromCurrency] = useState('USD');
   const [toCurrency, setToCurrency] = useState('INR');
-  const [rates, setRates] = useState<Record<string, number>>({});
+  const [snapshot, setSnapshot] = useState<{rates: Record<string, number>; asOf: number; source: string} | null>(null);
+  const [offline, setOffline] = useState(false);
+  const [retry, setRetry] = useState(0);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -39,31 +42,29 @@ export const CurrencyConverter: React.FC<CurrencyConverterProps> = ({ tool }) =>
   const cache = useRef<Record<string, any>>({});
 
   useEffect(() => {
-    const fetchRates = async () => {
-      try {
-        setLoading(true);
-        const res = await fetch('https://open.er-api.com/v6/latest/USD');
-        const data = await res.json();
-        
-        if (data && data.rates) {
-          setRates(data.rates);
-          setError(null);
-        } else {
-          throw new Error('Invalid API response structure');
-        }
-      } catch (err) {
-        setError('Unable to fetch live exchange rates. Please try again later.');
-        console.error('Currency API Error:', err);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchRates();
-  }, []);
+    const controller = new AbortController();
+    let storage: Storage | undefined;
+    try { storage = window.localStorage; } catch {}
+    setLoading(true);
+    setError(null);
+    loadRates({ storage, signal: controller.signal, force: retry > 0 })
+      .then(({ snapshot, offline }) => {
+        if (!controller.signal.aborted) { setSnapshot(snapshot); setOffline(offline); }
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) { setSnapshot(null); setError('Exchange rates unavailable. Please retry.'); }
+      })
+      .finally(() => { if (!controller.signal.aborted) setLoading(false); });
+    return () => controller.abort();
+  }, [retry]);
 
   // Fetch Historical Data
   useEffect(() => {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 10000);
+    let active = true;
+    setHistLoading(false);
+    setHistoricalData([]);
     const fetchHistoricalData = async () => {
       const fromSupported = CURRENCIES.find(c => c.code === fromCurrency)?.supported;
       const toSupported = CURRENCIES.find(c => c.code === toCurrency)?.supported;
@@ -102,53 +103,39 @@ export const CurrencyConverter: React.FC<CurrencyConverterProps> = ({ tool }) =>
         const endDate = formatDate(end);
 
         // Try Frankfurter .dev mirror as it's often more reliable
-        const res = await fetch(`https://api.frankfurter.dev/v1/${startDate}..${endDate}?from=${fromCurrency}&to=${toCurrency}`);
+        const res = await fetch(`https://api.frankfurter.dev/v1/${startDate}..${endDate}?base=${fromCurrency}&symbols=${toCurrency}`, { signal: controller.signal, credentials: 'omit' });
         
         if (!res.ok) {
-          const resText = await res.text();
-          console.error('Trend API Error:', res.status, resText);
           throw new Error('Historical data not available for this pair');
         }
 
         const data = await res.json();
         
         if (data && data.rates) {
-          const transformed = Object.entries(data.rates).map(([date, rateObj]: [string, any]) => ({
-            date,
-            rate: rateObj[toCurrency]
-          }));
-          
-          if (transformed.length === 0) {
-            throw new Error('No historical data found');
-          }
-
+          const transformed = normalizeHistory(data, toCurrency);
+          if (!active) return;
           setHistoricalData(transformed);
           cache.current[cacheKey] = transformed;
         } else {
           throw new Error('Invalid trend data format');
         }
       } catch (err) {
-        const msg = err instanceof Error ? err.message : 'Trend service temporarily unavailable';
+        if (!active) return;
+        const msg = controller.signal.aborted ? 'Trend request timed out. Try again.' : err instanceof Error ? err.message : 'Trend service temporarily unavailable';
         setHistError(msg.includes('Failed to fetch') ? 'Connection Error: Try again later' : msg);
         setHistoricalData([]);
       } finally {
-        setHistLoading(false);
+        if (active) setHistLoading(false);
       }
     };
 
     fetchHistoricalData();
-  }, [fromCurrency, toCurrency, timeRange]);
+    return () => { active = false; clearTimeout(timer); controller.abort(); };
+  }, [fromCurrency, toCurrency, timeRange, retry]);
 
-  const result = useMemo(() => {
-    if (loading || error) return 0;
-    const fromRate = rates[fromCurrency];
-    const toRate = rates[toCurrency];
-    
-    if (fromRate && toRate) {
-      return amount * (toRate / fromRate);
-    }
-    return 0;
-  }, [amount, fromCurrency, toCurrency, rates, loading, error]);
+  const rate = crossRate(snapshot, fromCurrency, toCurrency);
+  const result = rate === null || !Number.isFinite(amount) ? null : amount * rate;
+  const missing = !loading && rate === null && !error;
 
   const swap = () => {
     setFromCurrency(toCurrency);
@@ -186,10 +173,11 @@ export const CurrencyConverter: React.FC<CurrencyConverterProps> = ({ tool }) =>
       </div>
 
       <section className="rounded-3xl border border-gray-200 bg-white p-8 shadow-xl dark:border-gray-800 dark:bg-gray-900 print:shadow-none print:border-none">
-        {error && (
+        {(error || missing || offline) && (
           <div className="mb-6 flex items-center gap-3 rounded-2xl bg-red-50 p-4 text-sm font-bold text-red-600 dark:bg-red-900/20 dark:text-red-400 border border-red-100 dark:border-red-900/30 no-print">
             <AlertCircle className="h-5 w-5" />
-            <p>{error}</p>
+            <p role="status">{error || (missing ? 'The available provider does not support this pair. Try another currency or retry.' : 'Using the last available dated rates; current rates could not be refreshed.')}</p>
+            <button type="button" onClick={() => setRetry(value => value + 1)} disabled={loading} className="ml-auto underline">Retry</button>
           </div>
         )}
         
@@ -209,8 +197,9 @@ export const CurrencyConverter: React.FC<CurrencyConverterProps> = ({ tool }) =>
 
           {/* From */}
           <div className="md:col-span-2 space-y-2">
-            <label className="text-sm font-bold text-gray-500 uppercase tracking-wider">From</label>
+            <label className="text-sm font-bold text-gray-500 uppercase tracking-wider" htmlFor="currency-from">From</label>
             <select
+              id="currency-from"
               value={fromCurrency}
               onChange={(e) => setFromCurrency(e.target.value)}
               className="w-full rounded-2xl border-gray-200 bg-gray-50 px-4 py-4 text-lg font-bold focus:ring-2 focus:ring-blue-600 dark:border-gray-700 dark:bg-gray-800 dark:text-white shadow-sm"
@@ -225,6 +214,7 @@ export const CurrencyConverter: React.FC<CurrencyConverterProps> = ({ tool }) =>
           <div className="flex justify-center pb-2 no-print">
             <button
               onClick={swap}
+              aria-label="Swap currencies"
               className="rounded-full bg-blue-50 p-4 text-blue-600 transition-all hover:bg-blue-100 hover:rotate-180 dark:bg-blue-900/20 dark:text-blue-400 shadow-md active:scale-90"
             >
               <ArrowRightLeft className="h-6 w-6" />
@@ -233,8 +223,9 @@ export const CurrencyConverter: React.FC<CurrencyConverterProps> = ({ tool }) =>
 
           {/* To */}
           <div className="md:col-span-2 space-y-2">
-            <label className="text-sm font-bold text-gray-500 uppercase tracking-wider">To</label>
+            <label className="text-sm font-bold text-gray-500 uppercase tracking-wider" htmlFor="currency-to">To</label>
             <select
+              id="currency-to"
               value={toCurrency}
               onChange={(e) => setToCurrency(e.target.value)}
               className="w-full rounded-2xl border-gray-200 bg-gray-50 px-4 py-4 text-lg font-bold focus:ring-2 focus:ring-blue-600 dark:border-gray-700 dark:bg-gray-800 dark:text-white shadow-sm"
@@ -259,16 +250,16 @@ export const CurrencyConverter: React.FC<CurrencyConverterProps> = ({ tool }) =>
             animate={{ opacity: 1, scale: 1 }}
             className="text-5xl md:text-7xl font-black text-gray-900 dark:text-white"
           >
-            <ClientOnly fallback={<span>{getSymbol(toCurrency)}0.00</span>}>
-              {getSymbol(toCurrency)}{result.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+            <ClientOnly fallback={<span>—</span>}>
+              {result === null ? (loading ? 'Loading…' : 'Unavailable') : getSymbol(toCurrency) + result.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
             </ClientOnly>
           </motion.h2>
           <div className="flex flex-col items-center gap-1">
             <p className="text-sm text-blue-600 font-black dark:text-blue-400">
-              1 {fromCurrency} = {loading ? '...' : (result / amount).toFixed(4)} {toCurrency}
+              1 {fromCurrency} = {rate === null ? '—' : rate.toFixed(4)} {toCurrency}
             </p>
             <p className="text-[10px] text-gray-400 font-bold uppercase tracking-tighter no-print">
-              Rates are updated live for accurate conversion
+              Indicative rates, not a quote. {snapshot && <>As of {new Date(snapshot.asOf).toISOString().slice(0, 10)} (UTC) · <a className="underline" href={snapshot.source === 'ExchangeRate-API' ? 'https://www.exchangerate-api.com' : 'https://frankfurter.dev/'} target="_blank" rel="noopener noreferrer">{snapshot.source === 'ExchangeRate-API' ? 'Rates by ExchangeRate-API' : 'Frankfurter'}</a></>}
             </p>
           </div>
         </div>
@@ -378,10 +369,10 @@ export const CurrencyConverter: React.FC<CurrencyConverterProps> = ({ tool }) =>
             <div className="p-2 bg-green-50 dark:bg-green-900/20 rounded-lg">
               <TrendingUp className="h-5 w-5 text-green-600" />
             </div>
-            <h4 className="font-bold text-gray-900 dark:text-white">Live Rates</h4>
+            <h4 className="font-bold text-gray-900 dark:text-white">Daily Reference Rates</h4>
           </div>
           <p className="text-sm text-gray-500 leading-relaxed">
-            Our rates are updated regularly to provide you with the most accurate conversion data for your financial planning.
+            Rates are updated by the provider, generally daily. Bank and payment-provider rates and fees may differ.
           </p>
         </div>
         <div className="rounded-2xl border border-gray-100 p-6 dark:border-gray-800 bg-white shadow-sm">
@@ -403,7 +394,7 @@ export const CurrencyConverter: React.FC<CurrencyConverterProps> = ({ tool }) =>
             <h4 className="font-bold text-gray-900 dark:text-white">Secure & Private</h4>
           </div>
           <p className="text-sm text-gray-500 leading-relaxed">
-            All conversions are processed locally in your browser. Your financial data is never sent to our servers.
+            All conversions are processed locally in your browser. The amount stays in your browser; rate providers receive currency requests.
           </p>
         </div>
       </section>
