@@ -1,0 +1,802 @@
+[
+  {
+    "slug": "compress-image",
+    "title": "Compress Image",
+    "subtitle": "Compress images to a smaller file size",
+    "category": "Image tools",
+    "style": "image-tools",
+    "blog": false
+  },
+  {
+    "slug": "resize-image",
+    "title": "Resize Image",
+    "subtitle": "Resize in pixels, cm, mm or inches",
+    "category": "Image tools",
+    "style": "image-tools",
+    "blog": false
+  },
+  {
+    "slug": "crop-image",
+    "title": "Crop Image",
+    "subtitle": "Adjust crop area and aspect ratio",
+    "category": "Image tools",
+    "style": "image-tools",
+    "blog": false
+  },
+  {
+    "slug": "jpg-to-png",
+    "title": "JPG to PNG",
+    "subtitle": "Convert JPEG images to PNG",
+    "category": "Image tools",
+    "style": "image-tools",
+    "blog": false
+  },
+  {
+    "slug": "webp-converter",
+    "title": "WebP Converter",
+    "subtitle": "Convert images to WebP",
+    "category": "Image tools",
+    "style": "image-tools",
+    "blog": false
+  },
+  {
+    "slug": "png-to-jpg",
+    "title": "PNG to JPG",
+    "subtitle": "Convert PNG images to JPEG",
+    "category": "Image tools",
+    "style": "image-tools",
+    "blog": false
+  },
+  {
+    "slug": "image-to-base64",
+    "title": "Image to Base64",
+    "subtitle": "Encode images into Base64 strings",
+    "category": "Image tools",
+    "style": "image-tools",
+    "blog": false
+  },
+  {
+    "slug": "image-watermark",
+    "title": "Image Watermark",
+    "subtitle": "Add a watermark to an image and adjust its placement and appearance",
+    "category": "Image tools",
+    "style": "image-tools",
+    "blog": false
+  },
+  {
+    "slug": "image-rotate",
+    "title": "Image Rotate",
+    "subtitle": "Rotate a photo or image to the orientation you need",
+    "category": "Image tools",
+    "style": "image-tools",
+    "blog": false
+  },
+  {
+    "slug": "blur-image",
+    "title": "Blur Image",
+    "subtitle": "Apply a blur effect to an image, adjust the intensity, and preview the result before downloading a new copy",
+    "category": "Image tools",
+    "style": "image-tools",
+    "blog": false
+  },
+  {
+    "slug": "qr-code-generator",
+    "title": "QR Code Generator",
+    "subtitle": "Create a QR code for your content",
+    "category": "Developer & utility tools",
+    "style": "utilities",
+    "blog": false
+  },
+  {
+    "slug": "favicon-generator",
+    "title": "Favicon Generator",
+    "subtitle": "Generate website favicon images from a source image",
+    "category": "Image tools",
+    "style": "image-tools",
+    "blog": false
+  },
+  {
+    "slug": "age-calculator",
+    "title": "Age Calculator",
+    "subtitle": "Calculate the elapsed years, months and days between dates",
+    "category": "Calculators",
+    "style": "calculator-tools",
+    "blog": false
+  },
+  {
+    "slug": "image-to-pdf",
+    "title": "Image to PDF",
+    "subtitle": "Convert JPG, PNG or WebP images into a PDF document",
+    "category": "PDF tools",
+    "style": "pdf-tools",
+    "blog": false
+  },
+  {
+    "slug": "merge-pdf",
+    "title": "Merge PDF",
+    "subtitle": "Combine multiple PDF documents in a chosen order",
+    "category": "PDF tools",
+    "style": "pdf-tools",
+    "blog": false
+  },
+  {
+    "slug": "split-pdf",
+    "title": "Split PDF",
+    "subtitle": "Separate a PDF or extract selected pages into new documents",
+    "category": "PDF tools",
+    "style": "pdf-tools",
+    "blog": false
+  },
+  {
+    "slug": "bmi-calculator",
+    "title": "BMI Calculator",
+    "subtitle": "Calculate body mass index from height and weight in metric or imperial units",
+    "category": "Calculators",
+    "style": "calculator-tools",
+    "blog": false
+  },
+  {
+    "slug": "calorie-calculator",
+    "title": "Calorie Calculator",
+    "subtitle": "Explore an estimate of daily energy needs based on personal inputs and activity",
+    "category": "Calculators",
+    "style": "calculator-tools",
+    "blog": false
+  },
+  {
+    "slug": "bmr-calculator",
+    "title": "BMR Calculator",
+    "subtitle": "Estimate basal metabolic rate from the requested measurements",
+    "category": "Calculators",
+    "style": "calculator-tools",
+    "blog": false
+  },
+  {
+    "slug": "ideal-weight-calculator",
+    "title": "Ideal Weight Calculator",
+    "subtitle": "Compare historical body-weight formula estimates using height and other requested inputs",
+    "category": "Calculators",
+    "style": "calculator-tools",
+    "blog": false
+  },
+  {
+    "slug": "body-fat-calculator",
+    "title": "Body Fat Calculator",
+    "subtitle": "Estimate body fat using measurements and the available formula",
+    "category": "Calculators",
+    "style": "calculator-tools",
+    "blog": false
+  },
+  {
+    "slug": "interest-calculator",
+    "title": "Interest Calculator",
+    "subtitle": "Compare simple and compound interest using principal, interest rate and time",
+    "category": "Calculators",
+    "style": "calculator-tools",
+    "blog": false
+  },
+  {
+    "slug": "emi-calculator",
+    "title": "EMI Calculator",
+    "subtitle": "Estimate monthly loan installments, total interest and repayment from loan amount, interest rate and tenure",
+    "category": "Calculators",
+    "style": "calculator-tools",
+    "blog": false
+  },
+  {
+    "slug": "meta-tag-generator",
+    "title": "Meta Tag Generator",
+    "subtitle": "Generate HTML title, description, Open Graph and social card metadata from your page details",
+    "category": "SEO tools",
+    "style": "seo-tools",
+    "blog": false
+  },
+  {
+    "slug": "robots-txt-generator",
+    "title": "Robots.txt Generator",
+    "subtitle": "Create robots.txt directives for your website using user-agent, allow, disallow and sitemap settings",
+    "category": "SEO tools",
+    "style": "seo-tools",
+    "blog": false
+  },
+  {
+    "slug": "sitemap-generator",
+    "title": "Sitemap Generator",
+    "subtitle": "Enter your canonical page URLs and generate an XML sitemap to help search engines discover pages",
+    "category": "SEO tools",
+    "style": "seo-tools",
+    "blog": false
+  },
+  {
+    "slug": "slug-generator",
+    "title": "Slug Generator",
+    "subtitle": "Convert text or a page title into a readable URL slug",
+    "category": "SEO tools",
+    "style": "seo-tools",
+    "blog": false
+  },
+  {
+    "slug": "serp-preview",
+    "title": "SERP Preview Tool",
+    "subtitle": "Preview a possible Google search snippet using a page title, URL and description",
+    "category": "SEO tools",
+    "style": "seo-tools",
+    "blog": false
+  },
+  {
+    "slug": "word-counter",
+    "title": "Word Counter",
+    "subtitle": "Count words, characters, sentences and paragraphs as you type",
+    "category": "Text tools",
+    "style": "text-tools",
+    "blog": false
+  },
+  {
+    "slug": "case-converter",
+    "title": "Case Converter",
+    "subtitle": "Change the letter case of text online, including uppercase, lowercase and title case",
+    "category": "Text tools",
+    "style": "text-tools",
+    "blog": false
+  },
+  {
+    "slug": "line-sorter",
+    "title": "Line Sorter",
+    "subtitle": "Sort lines alphabetically, by length or in reverse order",
+    "category": "Text tools",
+    "style": "text-tools",
+    "blog": false
+  },
+  {
+    "slug": "whitespace-remover",
+    "title": "Whitespace Remover",
+    "subtitle": "Remove unwanted spaces, tabs and line breaks from text using available cleanup options",
+    "category": "Text tools",
+    "style": "text-tools",
+    "blog": false
+  },
+  {
+    "slug": "lorem-ipsum-generator",
+    "title": "Lorem Ipsum Generator",
+    "subtitle": "Generate placeholder text by word, sentence or paragraph count for design mockups and layouts",
+    "category": "Text tools",
+    "style": "text-tools",
+    "blog": false
+  },
+  {
+    "slug": "text-to-hex",
+    "title": "Text to Hex Converter",
+    "subtitle": "Convert text into hexadecimal bytes for debugging and data inspection",
+    "category": "Text tools",
+    "style": "text-tools",
+    "blog": false
+  },
+  {
+    "slug": "hex-to-text",
+    "title": "Hex to Text Converter",
+    "subtitle": "Decode hexadecimal byte strings into readable text",
+    "category": "Text tools",
+    "style": "text-tools",
+    "blog": false
+  },
+  {
+    "slug": "color-palette-generator",
+    "title": "Color Palette Generator",
+    "subtitle": "Extract a color palette from an image and inspect the resulting color codes for design projects",
+    "category": "Image tools",
+    "style": "image-tools",
+    "blog": false
+  },
+  {
+    "slug": "image-color-picker",
+    "title": "Image Color Picker",
+    "subtitle": "Select a point on an image to identify its color",
+    "category": "Image tools",
+    "style": "image-tools",
+    "blog": false
+  },
+  {
+    "slug": "webp-to-jpg",
+    "title": "WebP to JPG Converter",
+    "subtitle": "Convert WebP images into JPEG files for applications that need JPG",
+    "category": "Image tools",
+    "style": "image-tools",
+    "blog": false
+  },
+  {
+    "slug": "timestamp-converter",
+    "title": "Timestamp Converter",
+    "subtitle": "Convert Unix timestamps to readable dates and dates to timestamps",
+    "category": "Developer & utility tools",
+    "style": "utilities",
+    "blog": false
+  },
+  {
+    "slug": "json-formatter",
+    "title": "JSON Formatter",
+    "subtitle": "Format JSON with readable indentation, minify it or check syntax",
+    "category": "Developer & utility tools",
+    "style": "utilities",
+    "blog": false
+  },
+  {
+    "slug": "base64-converter",
+    "title": "Base64 Encoder / Decoder",
+    "subtitle": "Encode text into Base64 or decode a Base64 string back to text",
+    "category": "Developer & utility tools",
+    "style": "utilities",
+    "blog": false
+  },
+  {
+    "slug": "currency-converter",
+    "title": "Currency Converter",
+    "subtitle": "Convert amounts between supported currencies and review the exchange rate shown",
+    "category": "Finance tools",
+    "style": "finance-tools",
+    "blog": false
+  },
+  {
+    "slug": "currency-denomination",
+    "title": "Denomination Calculator",
+    "subtitle": "Count cash notes and coins",
+    "category": "Finance tools",
+    "style": "finance-tools",
+    "blog": false
+  },
+  {
+    "slug": "sip-calculator",
+    "title": "SIP Calculator",
+    "subtitle": "Estimate the future value of recurring investments using your contribution amount, duration and assumed return",
+    "category": "Finance tools",
+    "style": "finance-tools",
+    "blog": false
+  },
+  {
+    "slug": "advanced-loan-calculator",
+    "title": "Advanced Loan Calculator",
+    "subtitle": "Estimate monthly loan repayments and total interest, and inspect how payments change the outstanding balance over time",
+    "category": "Finance tools",
+    "style": "finance-tools",
+    "blog": false
+  },
+  {
+    "slug": "percentage-calculator",
+    "title": "Percentage Calculator",
+    "subtitle": "Calculate a percentage of a value, percentage change, difference or reverse percentage using the appropriate calculation mode",
+    "category": "Finance tools",
+    "style": "finance-tools",
+    "blog": false
+  },
+  {
+    "slug": "inflation-calculator",
+    "title": "Inflation Calculator",
+    "subtitle": "Estimate how prices or purchasing power may change over a period using an assumed inflation rate",
+    "category": "Finance tools",
+    "style": "finance-tools",
+    "blog": false
+  },
+  {
+    "slug": "pdf-to-png",
+    "title": "PDF to PNG",
+    "subtitle": "Convert PDF pages into PNG images for sharing or editing",
+    "category": "PDF tools",
+    "style": "pdf-tools",
+    "blog": false
+  },
+  {
+    "slug": "pdf-to-jpg",
+    "title": "PDF to JPG",
+    "subtitle": "Export PDF pages as JPG images with available quality settings",
+    "category": "PDF tools",
+    "style": "pdf-tools",
+    "blog": false
+  },
+  {
+    "slug": "pdf-reader",
+    "title": "PDF Reader",
+    "subtitle": "Open and read a PDF document in your browser",
+    "category": "PDF tools",
+    "style": "pdf-tools",
+    "blog": false
+  },
+  {
+    "slug": "pdf-page-counter",
+    "title": "PDF Page Counter",
+    "subtitle": "Find the page count of a PDF and inspect available basic file information",
+    "category": "PDF tools",
+    "style": "pdf-tools",
+    "blog": false
+  },
+  {
+    "slug": "pdf-page-rotator",
+    "title": "PDF Page Rotator",
+    "subtitle": "Rotate selected PDF pages or an entire document to the desired orientation and download the modified PDF",
+    "category": "PDF tools",
+    "style": "pdf-tools",
+    "blog": false
+  },
+  {
+    "slug": "uuid-generator",
+    "title": "UUID Generator",
+    "subtitle": "Generate UUIDs for development and testing using available versions",
+    "category": "Developer & utility tools",
+    "style": "utilities",
+    "blog": false
+  },
+  {
+    "slug": "regex-tester",
+    "title": "Regex Tester",
+    "subtitle": "Test JavaScript regular expressions against sample text",
+    "category": "Developer & utility tools",
+    "style": "utilities",
+    "blog": false
+  },
+  {
+    "slug": "url-encoder-decoder",
+    "title": "URL Encoder / Decoder",
+    "subtitle": "Encode text for URL components or decode percent-encoded strings",
+    "category": "Developer & utility tools",
+    "style": "utilities",
+    "blog": false
+  },
+  {
+    "slug": "csv-to-json",
+    "title": "CSV to JSON Converter",
+    "subtitle": "Convert CSV data into JSON for development and data workflows",
+    "category": "Developer & utility tools",
+    "style": "utilities",
+    "blog": false
+  },
+  {
+    "slug": "json-to-csv",
+    "title": "JSON to CSV Converter",
+    "subtitle": "Convert JSON records into CSV for spreadsheets and data workflows",
+    "category": "Developer & utility tools",
+    "style": "utilities",
+    "blog": false
+  },
+  {
+    "slug": "html-minifier",
+    "title": "HTML Minifier",
+    "subtitle": "Minify HTML by removing eligible whitespace and comments",
+    "category": "Developer & utility tools",
+    "style": "utilities",
+    "blog": false
+  },
+  {
+    "slug": "css-minifier",
+    "title": "CSS Minifier",
+    "subtitle": "Minify CSS source for web projects",
+    "category": "Developer & utility tools",
+    "style": "utilities",
+    "blog": false
+  },
+  {
+    "slug": "js-minifier",
+    "title": "JavaScript Minifier",
+    "subtitle": "Minify JavaScript source with available compression options",
+    "category": "Developer & utility tools",
+    "style": "utilities",
+    "blog": false
+  },
+  {
+    "slug": "color-converter",
+    "title": "Color Code Converter",
+    "subtitle": "Convert color values between HEX, RGB and HSL and inspect a preview for web design or graphics projects",
+    "category": "Developer & utility tools",
+    "style": "utilities",
+    "blog": false
+  },
+  {
+    "slug": "pdf-to-text",
+    "title": "PDF to Text",
+    "subtitle": "Extract available PDF text",
+    "category": "PDF tools",
+    "style": "pdf-tools",
+    "blog": false
+  },
+  {
+    "slug": "pdf-metadata-viewer",
+    "title": "PDF Metadata Viewer",
+    "subtitle": "Inspect available PDF document properties such as title, author and dates",
+    "category": "PDF tools",
+    "style": "pdf-tools",
+    "blog": false
+  },
+  {
+    "slug": "image-to-text",
+    "title": "Image to Text (OCR)",
+    "subtitle": "Extract text with OCR",
+    "category": "Image tools",
+    "style": "image-tools",
+    "blog": false
+  },
+  {
+    "slug": "image-to-word",
+    "title": "Image to Word",
+    "subtitle": "Extract image text into Word",
+    "category": "Image tools",
+    "style": "image-tools",
+    "blog": false
+  },
+  {
+    "slug": "base64-to-image",
+    "title": "Base64 to Image",
+    "subtitle": "Decode a Base64 image string into an image preview",
+    "category": "Developer & utility tools",
+    "style": "utilities",
+    "blog": false
+  },
+  {
+    "slug": "pdf-to-word",
+    "title": "PDF to Word Converter",
+    "subtitle": "Convert PDF to an editable Word document",
+    "category": "PDF tools",
+    "style": "pdf-tools",
+    "blog": false
+  },
+  {
+    "slug": "random-number-generator",
+    "title": "Random Number Generator",
+    "subtitle": "Generate random numbers within a chosen range",
+    "category": "Developer & utility tools",
+    "style": "utilities",
+    "blog": false
+  },
+  {
+    "slug": "compress-pdf",
+    "title": "Compress PDF",
+    "subtitle": "Reduce PDF file size with available compression settings",
+    "category": "PDF tools",
+    "style": "pdf-tools",
+    "blog": false
+  },
+  {
+    "slug": "unlock-pdf",
+    "title": "Unlock PDF",
+    "subtitle": "Process a password-protected PDF that you own or have permission to modify, using the available password and protection settings",
+    "category": "PDF tools",
+    "style": "pdf-tools",
+    "blog": false
+  },
+  {
+    "slug": "image-tools",
+    "title": "Image tools",
+    "subtitle": "Explore free image tools on Sohelix",
+    "category": "Tool collection",
+    "style": "image-tools",
+    "blog": false
+  },
+  {
+    "slug": "pdf-tools",
+    "title": "PDF tools",
+    "subtitle": "Explore free pdf tools on Sohelix",
+    "category": "Tool collection",
+    "style": "pdf-tools",
+    "blog": false
+  },
+  {
+    "slug": "text-tools",
+    "title": "Text tools",
+    "subtitle": "Explore free text tools on Sohelix",
+    "category": "Tool collection",
+    "style": "text-tools",
+    "blog": false
+  },
+  {
+    "slug": "seo-tools",
+    "title": "SEO tools",
+    "subtitle": "Explore free seo tools on Sohelix",
+    "category": "Tool collection",
+    "style": "seo-tools",
+    "blog": false
+  },
+  {
+    "slug": "utilities",
+    "title": "Developer & utility tools",
+    "subtitle": "Explore free developer & utility tools on Sohelix",
+    "category": "Tool collection",
+    "style": "utilities",
+    "blog": false
+  },
+  {
+    "slug": "calculator-tools",
+    "title": "Calculators",
+    "subtitle": "Explore free calculators on Sohelix",
+    "category": "Tool collection",
+    "style": "calculator-tools",
+    "blog": false
+  },
+  {
+    "slug": "finance-tools",
+    "title": "Finance tools",
+    "subtitle": "Explore free finance tools on Sohelix",
+    "category": "Tool collection",
+    "style": "finance-tools",
+    "blog": false
+  },
+  {
+    "slug": "bmi-calculator-guide",
+    "title": "Understanding BMI",
+    "subtitle": "A practical guide from Sohelix",
+    "category": "Sohelix guides",
+    "style": "calculator-tools",
+    "blog": true
+  },
+  {
+    "slug": "inflation-calculator-guide",
+    "title": "Understanding Inflation",
+    "subtitle": "A practical guide from Sohelix",
+    "category": "Sohelix guides",
+    "style": "finance-tools",
+    "blog": true
+  },
+  {
+    "slug": "age-calculator-guide",
+    "title": "Calculate Exact Age",
+    "subtitle": "A practical guide from Sohelix",
+    "category": "Sohelix guides",
+    "style": "calculator-tools",
+    "blog": true
+  },
+  {
+    "slug": "image-compressor-guide",
+    "title": "Image Compression Guide",
+    "subtitle": "A practical guide from Sohelix",
+    "category": "Sohelix guides",
+    "style": "image-tools",
+    "blog": true
+  },
+  {
+    "slug": "loan-calculator-guide",
+    "title": "Loan Repayment Guide",
+    "subtitle": "A practical guide from Sohelix",
+    "category": "Sohelix guides",
+    "style": "finance-tools",
+    "blog": true
+  },
+  {
+    "slug": "image-to-pdf-guide",
+    "title": "Convert Images to PDF",
+    "subtitle": "A practical guide from Sohelix",
+    "category": "Sohelix guides",
+    "style": "pdf-tools",
+    "blog": true
+  },
+  {
+    "slug": "jpg-to-png-guide",
+    "title": "Convert JPG to PNG",
+    "subtitle": "A practical guide from Sohelix",
+    "category": "Sohelix guides",
+    "style": "image-tools",
+    "blog": true
+  },
+  {
+    "slug": "image-watermark-guide",
+    "title": "Add Image Watermarks",
+    "subtitle": "A practical guide from Sohelix",
+    "category": "Sohelix guides",
+    "style": "image-tools",
+    "blog": true
+  },
+  {
+    "slug": "lorem-ipsum-generator-guide",
+    "title": "Lorem Ipsum Guide",
+    "subtitle": "A practical guide from Sohelix",
+    "category": "Sohelix guides",
+    "style": "text-tools",
+    "blog": true
+  },
+  {
+    "slug": "merge-pdf-guide",
+    "title": "Combine PDF Documents",
+    "subtitle": "A practical guide from Sohelix",
+    "category": "Sohelix guides",
+    "style": "pdf-tools",
+    "blog": true
+  },
+  {
+    "slug": "random-number-generator-guide",
+    "title": "Random Number Generators",
+    "subtitle": "A practical guide from Sohelix",
+    "category": "Sohelix guides",
+    "style": "utilities",
+    "blog": true
+  },
+  {
+    "slug": "currency-denomination-guide",
+    "title": "Count Cash Denominations",
+    "subtitle": "A practical guide from Sohelix",
+    "category": "Sohelix guides",
+    "style": "finance-tools",
+    "blog": true
+  },
+  {
+    "slug": "word-counter-guide",
+    "title": "Word Counter Guide",
+    "subtitle": "A practical guide from Sohelix",
+    "category": "Sohelix guides",
+    "style": "text-tools",
+    "blog": true
+  },
+  {
+    "slug": "how-to-split-pdf",
+    "title": "How to Split a PDF",
+    "subtitle": "A practical guide from Sohelix",
+    "category": "Sohelix guides",
+    "style": "pdf-tools",
+    "blog": true
+  },
+  {
+    "slug": "home",
+    "title": "Free Online Tools",
+    "subtitle": "Images, PDFs, text, SEO and calculators",
+    "category": "Sohelix",
+    "style": "utilities",
+    "blog": false
+  },
+  {
+    "slug": "default",
+    "title": "Sohelix Tools",
+    "subtitle": "Useful tools for your everyday workflow",
+    "category": "Sohelix",
+    "style": "utilities",
+    "blog": false
+  },
+  {
+    "slug": "blog",
+    "title": "Sohelix Guides",
+    "subtitle": "Learn how to use our free online tools",
+    "category": "Sohelix",
+    "style": "utilities",
+    "blog": false
+  },
+  {
+    "slug": "about",
+    "title": "About Sohelix",
+    "subtitle": "Browser-based tools for everyone",
+    "category": "Sohelix",
+    "style": "utilities",
+    "blog": false
+  },
+  {
+    "slug": "contact",
+    "title": "Contact Sohelix",
+    "subtitle": "Questions, feedback and support",
+    "category": "Sohelix",
+    "style": "utilities",
+    "blog": false
+  },
+  {
+    "slug": "faq",
+    "title": "Frequently Asked Questions",
+    "subtitle": "Answers about using Sohelix tools",
+    "category": "Sohelix",
+    "style": "utilities",
+    "blog": false
+  },
+  {
+    "slug": "privacy-policy",
+    "title": "Privacy Policy",
+    "subtitle": "How Sohelix handles information",
+    "category": "Sohelix",
+    "style": "utilities",
+    "blog": false
+  },
+  {
+    "slug": "terms",
+    "title": "Terms of Service",
+    "subtitle": "Guidelines for using Sohelix",
+    "category": "Sohelix",
+    "style": "utilities",
+    "blog": false
+  },
+  {
+    "slug": "disclaimer",
+    "title": "Disclaimer",
+    "subtitle": "Important information about our tools",
+    "category": "Sohelix",
+    "style": "utilities",
+    "blog": false
+  }
+]

@@ -13,7 +13,7 @@ import {
 import { cn, formatBytes } from '../../lib/utils';
 
 export const HTMLMinifier: React.FC = () => {
-  const [input, setInput] = useState('<!DOCTYPE html>\n<html>\n  <head>\n    <title>My Page</title>\n    <!-- This is a comment -->\n  </head>\n  <body>\n    <h1 class="title">Hello World</h1>\n    <p>  This is a   paragraph with   extra spaces.  </p>\n  </body>\n</html>');
+  const [input, setInput] = useState('<!DOCTYPE html>\n<html>\n  <head>\n    <title>My Page</title>\n    <!-- This is a comment -->\n  </head>\n  <body>\n    <h2 class="title">Hello World</h2>\n    <p>  This is a   paragraph with   extra spaces.  </p>\n  </body>\n</html>');
   const [output, setOutput] = useState('');
   const [copied, setCopied] = useState(false);
   const [options, setOptions] = useState({

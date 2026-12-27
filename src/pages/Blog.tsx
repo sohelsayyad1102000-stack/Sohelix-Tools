@@ -24,7 +24,7 @@ export const Blog: React.FC = () => {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
           >
@@ -41,11 +41,12 @@ export const Blog: React.FC = () => {
           {BLOG_POSTS.map((post, index) => (
             <motion.article
               key={post.id}
-              initial={{ opacity: 0, y: 20 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
               className="group flex flex-col bg-white dark:bg-gray-900 rounded-3xl border border-gray-100 dark:border-gray-800 overflow-hidden shadow-sm hover:shadow-xl transition-all hover:-translate-y-1"
             >
+              {post.image && <img src={post.image} alt="" width={1200} height={630} loading="lazy" decoding="async" className="w-full aspect-[1200/630] object-cover" />}
               <div className="p-8 flex flex-col h-full">
                 <div className="flex items-center gap-2 text-xs font-bold text-blue-600 dark:text-blue-400 uppercase tracking-wider mb-4">
                   <span className="bg-blue-50 dark:bg-blue-900/30 px-2 py-1 rounded-lg">{post.category}</span>

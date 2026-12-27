@@ -81,6 +81,7 @@ export const CalculatorInput: React.FC<CalculatorInputProps> = ({
       </div>
       <input
         type="range"
+        aria-label={label + " slider"}
         min={min}
         max={max}
         step={step}

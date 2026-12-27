@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { Unlock, Upload, Download, RefreshCcw, CheckCircle2, AlertCircle, Key } from 'lucide-react';
-import { PDFDocument } from 'pdf-lib';
-import { cn, formatBytes } from '../../lib/utils';
+import { formatBytes } from '../../lib/utils';
 
 export const UnlockPDFTool: React.FC = () => {
   const [file, setFile] = useState<File | null>(null);
@@ -12,7 +11,12 @@ export const UnlockPDFTool: React.FC = () => {
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files[0]) {
-      setFile(e.target.files[0]);
+      const selected = e.target.files[0];
+      if (selected.size > 50 * 1024 * 1024) {
+        setError('Please select a PDF smaller than 50 MB.');
+        return;
+      }
+      setFile(selected);
       setResult(null);
       setError(null);
       setPassword('');
@@ -23,27 +27,30 @@ export const UnlockPDFTool: React.FC = () => {
     if (!file) return;
     setIsProcessing(true);
     setError(null);
-
+    let worker: Worker | undefined;
+    let timeout: ReturnType<typeof setTimeout> | undefined;
     try {
-      const arrayBuffer = await file.arrayBuffer();
-      // pdf-lib does not support encrypted documents yet, so we catch the error
-      const pdfDoc = await PDFDocument.load(arrayBuffer);
-      
-      const unlockedBytes = await pdfDoc.save();
-      const blob = new Blob([unlockedBytes], { type: 'application/pdf' });
-
-      setResult({
-        blob,
-        name: `${file.name.split('.')[0]}_unlocked.pdf`
+      const bytes = await file.arrayBuffer();
+      worker = new Worker(new URL('../../workers/unlockPdf.worker.ts', import.meta.url), { type: 'module' });
+      const decrypted = await new Promise<ArrayBuffer>((resolve, reject) => {
+        timeout = setTimeout(() => reject(new Error('Processing timed out. Try a smaller PDF.')), 90000);
+        worker!.onmessage = ({ data }) => {
+          if (data.ok && data.bytes instanceof ArrayBuffer) resolve(data.bytes);
+          else reject(new Error(data.message || 'Failed to unlock PDF.'));
+        };
+        worker!.onerror = () => reject(new Error('The PDF engine could not load. Please try again.'));
+        worker!.postMessage({ bytes, password }, [bytes]);
       });
-    } catch (err: any) {
-      console.error(err);
-      if (err.message?.toLowerCase().includes('encrypted') || err.message?.toLowerCase().includes('password')) {
-        setError('This PDF is encrypted. Unfortunately, client-side unlocking is currently limited by browser capabilities. We are working on a fix!');
-      } else {
-        setError('Failed to process PDF. The file might be corrupted.');
-      }
+      setResult({
+        blob: new Blob([decrypted], { type: 'application/pdf' }),
+        name: `${file.name.replace(/\.pdf$/i, '')}_unlocked.pdf`
+      });
+      setPassword('');
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Failed to unlock PDF. Please check the document and password.');
     } finally {
+      if (timeout) clearTimeout(timeout);
+      worker?.terminate();
       setIsProcessing(false);
     }
   };
@@ -70,7 +77,7 @@ export const UnlockPDFTool: React.FC = () => {
               <Upload className="h-8 w-8 text-blue-600" />
             </div>
             <h3 className="mt-4 text-lg font-bold text-gray-900 dark:text-white">Select Locked PDF</h3>
-            <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">Click to browse or drag & drop</p>
+            <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">Click to browse · PDF up to 50 MB</p>
             <input 
               id="pdf-upload"
               type="file" 
@@ -92,7 +99,8 @@ export const UnlockPDFTool: React.FC = () => {
                 </div>
               </div>
               <button 
-                onClick={() => setFile(null)}
+                onClick={() => { setFile(null); setResult(null); setError(null); setPassword(''); }}
+                disabled={isProcessing}
                 className="text-sm text-red-600 hover:underline"
               >
                 Change File
@@ -109,6 +117,8 @@ export const UnlockPDFTool: React.FC = () => {
                   <input 
                     type="password"
                     value={password}
+                    disabled={isProcessing}
+                    autoComplete="off"
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="Document password"
                     className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:ring-2 focus:ring-blue-600 outline-none transition-all"
@@ -149,7 +159,7 @@ export const UnlockPDFTool: React.FC = () => {
                     <CheckCircle2 className="h-8 w-8 text-green-500" />
                   </div>
                   <h4 className="text-xl font-bold text-gray-900 dark:text-white">PDF Unlocked!</h4>
-                  <p className="text-sm text-gray-600 dark:text-gray-400 mt-2">All restrictions and password protection have been removed.</p>
+                  <p className="text-sm text-gray-600 dark:text-gray-400 mt-2">The PDF was processed successfully and is ready to download without password protection.</p>
                 </div>
 
                 <button
@@ -163,6 +173,7 @@ export const UnlockPDFTool: React.FC = () => {
             )}
           </div>
         )}
+        {!file && error && <p role="alert" className="mt-4 text-sm text-red-600 dark:text-red-400">{error}</p>}
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

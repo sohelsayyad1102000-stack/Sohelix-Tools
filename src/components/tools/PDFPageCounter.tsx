@@ -26,6 +26,7 @@ interface PDFPageCounterProps {
 interface PDFMetadata {
   pages: number;
   size: number;
+  version?: string;
   title?: string;
   author?: string;
   creator?: string;
@@ -52,10 +53,12 @@ export const PDFPageCounter: React.FC<PDFPageCounterProps> = ({ tool }) => {
     setIsLoading(true);
     setError(null);
     setFile(selectedFile);
+    setMetadata(null);
     
+    let loadingTask: ReturnType<typeof pdfjsLib.getDocument> | undefined;
     try {
       const arrayBuffer = await selectedFile.arrayBuffer();
-      const loadingTask = pdfjsLib.getDocument({ 
+      loadingTask = pdfjsLib.getDocument({ 
         data: arrayBuffer.slice(0),
         cMapUrl: 'https://unpkg.com/pdfjs-dist@5.6.205/cmaps/',
         cMapPacked: true,
@@ -64,10 +67,14 @@ export const PDFPageCounter: React.FC<PDFPageCounterProps> = ({ tool }) => {
       });
       const pdfDoc = await loadingTask.promise;
       const info = await pdfDoc.getMetadata();
+      const header = new TextDecoder().decode(arrayBuffer.slice(0, 1024));
+      const headerVersion = header.match(/%PDF-(\d+\.\d+)/)?.[1];
+      const reportedVersion = (info.info as { PDFFormatVersion?: string }).PDFFormatVersion;
       
       setMetadata({
         pages: pdfDoc.numPages,
         size: selectedFile.size,
+        version: reportedVersion || headerVersion,
         title: (info.info as any).Title,
         author: (info.info as any).Author,
         creator: (info.info as any).Creator,
@@ -77,6 +84,7 @@ export const PDFPageCounter: React.FC<PDFPageCounterProps> = ({ tool }) => {
     } catch (err) {
       setError('Failed to analyze PDF. Please try another file.');
     } finally {
+      await loadingTask?.destroy().catch(() => {});
       setIsLoading(false);
     }
   };
@@ -142,7 +150,7 @@ export const PDFPageCounter: React.FC<PDFPageCounterProps> = ({ tool }) => {
                     <Info className="h-5 w-5" />
                     <span className="text-xs font-bold uppercase tracking-wider">PDF Version</span>
                   </div>
-                  <p className="text-4xl font-black text-purple-900 dark:text-purple-100">1.7</p>
+                  <p className="text-4xl font-black text-purple-900 dark:text-purple-100">{metadata.version || 'Unknown'}</p>
                 </div>
               </div>
 

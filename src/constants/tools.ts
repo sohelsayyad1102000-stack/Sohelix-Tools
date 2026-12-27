@@ -11,8 +11,8 @@ export const TOOLS: Tool[] = [
     category: 'image-tools',
     isNew: true,
     seo: {
-      title: 'Free Online Image Compressor - Reduce Image Size Without Quality Loss',
-      description: 'Compress JPG, PNG, SVG, and GIF images online for free. Reduce file size by up to 90% while maintaining high quality. No upload required, 100% secure.',
+      title: "Compress Image Online – Reduce Image Size in KB",
+      description: "Compress JPG, PNG and WebP images with adjustable quality or a target file size. Preview the result and download smaller images from your browser.",
       keywords: ['image compressor', 'reduce image size', 'compress jpg', 'compress png', 'online image optimizer'],
     },
     features: [
@@ -61,20 +61,16 @@ export const TOOLS: Tool[] = [
     ],
     steps: [
       {
-        title: 'Upload Your Media',
-        description: 'Drag and drop your images into the secure upload zone or click "Select Image" to browse your local storage. You can batch upload up to 50 images simultaneously.'
+        "title": "Prepare your input",
+        "description": "Choose images from your device"
       },
       {
-        title: 'Choose Compression Mode',
-        description: 'Select "Quality Mode" to define a percentage (e.g., 80%) or "Target Size Mode" to shrink files under a specific limit like 20KB, 50KB, or 100KB.'
+        "title": "Set your options",
+        "description": "Select quality or target size and check the output format"
       },
       {
-        title: 'Configure Optional Settings',
-        description: 'Need to change dimensions? Enable "Resize Image" to adjust width/height. You can also change the output format (JPG, PNG, WebP) during compression.'
-      },
-      {
-        title: 'Download Optimized Results',
-        description: 'Click "Compress Images". Once finished, download your optimized files individually or as a single neatly organized ZIP archive.'
+        "title": "Review the result",
+        "description": "Compress and compare the original and final file sizes."
       }
     ],
     longContent: `
@@ -128,8 +124,8 @@ export const TOOLS: Tool[] = [
     slug: 'resize-image',
     category: 'image-tools',
     seo: {
-      title: 'Free Online Image Resizer - Resize in Pixels, CM, MM',
-      description: 'Resize JPG, PNG, and WebP images online for free. Change dimensions in pixels, cm, mm, or inches. Includes compression and format conversion.',
+      title: "Resize Image Online in Pixels, CM, MM or Inches",
+      description: "Resize photos by width and height in pixels or physical units. Set the aspect ratio and output format, then download the resized image.",
       keywords: ['image resizer', 'resize image online', 'resize image in cm', 'resize image in mm', 'resize image to 100x100', 'passport size photo resizer'],
     },
     features: [
@@ -178,20 +174,16 @@ export const TOOLS: Tool[] = [
     ],
     steps: [
       {
-        title: 'Load Your Media',
-        description: 'Drag and drop your images into the secure editor or click "Select Image". We support JPG, PNG, and WebP formats.'
+        "title": "Prepare your input",
+        "description": "Choose the photo or image to resize"
       },
       {
-        title: 'Define Dimensions',
-        description: 'Select your preferred unit (PX, CM, MM, or Inch) and enter the width/height. Use "Maintain Aspect Ratio" to prevent stretching.'
+        "title": "Set your options",
+        "description": "Set width, height, units and aspect ratio"
       },
       {
-        title: 'Configure Output',
-        description: 'Choose your desired format and optional compression level to reduce file size further while resizing.'
-      },
-      {
-        title: 'Instant Download',
-        description: 'Click "Resize Image" and save your optimized files individually or as a single neatly organized ZIP archive.'
+        "title": "Review the result",
+        "description": "Preview and download the resized image."
       }
     ],
     longContent: `
@@ -254,8 +246,8 @@ export const TOOLS: Tool[] = [
     slug: 'crop-image',
     category: 'image-tools',
     seo: {
-      title: 'Free Online Image Cropper - Precise Crop JPG, PNG, WebP',
-      description: 'Crop images online for free with precision selection. Support for aspect ratios, circle crop, and multi-format output. Instant, secure, and browser-based.',
+      title: "Crop Image Online – Custom Size and Aspect Ratio",
+      description: "Crop a JPG, PNG or WebP image to the area you need. Adjust the crop selection and aspect ratio, preview it and download the result.",
       keywords: ['image cropper', 'crop image online', 'free photo cropper', 'circle crop online', 'passport photo cropper', 'crop png online'],
     },
     features: [
@@ -295,6 +287,20 @@ export const TOOLS: Tool[] = [
         question: 'Does cropping reduce image quality?',
         answer: 'No, our tool uses high-quality canvas rendering to ensure that the cropped area retains its original sharpness and detail.',
       },
+    ],
+    steps: [
+      {
+        "title": "Prepare your input",
+        "description": "Open an image in the crop tool"
+      },
+      {
+        "title": "Set your options",
+        "description": "Position the crop box and adjust the aspect ratio"
+      },
+      {
+        "title": "Review the result",
+        "description": "Apply the crop and download the image."
+      }
     ],
     longContent: `
       <div class="space-y-12 text-gray-700 dark:text-gray-300">
@@ -394,8 +400,8 @@ export const TOOLS: Tool[] = [
     slug: 'jpg-to-png',
     category: 'image-tools',
     seo: {
-      title: 'Free Online JPG to PNG Converter - High Quality & Batch Conversion',
-      description: 'Convert JPG to PNG online for free. High-quality lossless output, batch processing support, and 100% secure client-side conversion. No download or registration required.',
+      title: "JPG to PNG Converter – Convert JPEG Online",
+      description: "Convert JPG or JPEG images to PNG online. Choose your images and download PNG copies without installing an editor.",
       keywords: ['jpg to png', 'convert jpg to png', 'online image converter', 'jpg to png free', 'batch jpg to png', 'lossless jpg to png'],
     },
     features: [
@@ -435,6 +441,20 @@ export const TOOLS: Tool[] = [
         question: 'Are my images stored on your server?',
         answer: 'Never. All processing happens locally in your browser. Your images are never uploaded or stored on our servers.',
       },
+    ],
+    steps: [
+      {
+        "title": "Prepare your input",
+        "description": "Choose one or more JPG images"
+      },
+      {
+        "title": "Set your options",
+        "description": "Review the available conversion settings"
+      },
+      {
+        "title": "Review the result",
+        "description": "Convert to PNG and download the result."
+      }
     ],
     longContent: `
       <div class="space-y-8">
@@ -575,8 +595,8 @@ export const TOOLS: Tool[] = [
     slug: 'webp-converter',
     category: 'image-tools',
     seo: {
-      title: 'Free WebP Converter - Convert JPG/PNG to WebP Online',
-      description: 'Convert your images to WebP format for faster website loading. Free online converter for JPG, PNG, and more.',
+      title: "Convert Images to WebP Online – JPG and PNG",
+      description: "Convert JPG and PNG images to WebP for web use. Adjust quality and review the output size before downloading.",
       keywords: ['webp converter', 'convert to webp', 'jpg to webp', 'png to webp', 'optimize for web'],
     },
     features: [
@@ -615,6 +635,20 @@ export const TOOLS: Tool[] = [
         answer: 'Absolutely. Our WebP converter works entirely in your browser. Your images are never uploaded to any server.'
       }
     ],
+    steps: [
+      {
+        "title": "Prepare your input",
+        "description": "Choose an image to convert"
+      },
+      {
+        "title": "Set your options",
+        "description": "Set the available WebP quality or size options"
+      },
+      {
+        "title": "Review the result",
+        "description": "Convert and download the WebP file."
+      }
+    ],
     longContent: 'WebP is the modern image format for the web. It provides superior lossless and lossy compression for images on the web. Using WebP, webmasters and web developers can create smaller, richer images that make the web faster.',
   },
   {
@@ -626,14 +660,28 @@ export const TOOLS: Tool[] = [
     slug: 'png-to-jpg',
     category: 'image-tools',
     seo: {
-      title: 'Convert PNG to JPG Online - Free & Fast',
-      description: 'Convert your PNG files to JPG format online for free. High quality conversion with adjustable quality settings.',
+      title: "PNG to JPG Converter – Free Online Image Tool",
+      description: "Convert PNG images to JPG with adjustable quality. Download a JPEG copy suitable for sharing, forms and websites.",
       keywords: ['png to jpg', 'convert png to jpg', 'online image converter'],
     },
     features: ['Fast conversion', 'Quality control', 'Batch support'],
     benefits: ['Reduce file size', 'Better compatibility'],
     useCases: ['Web optimization', 'Email attachments'],
     faqs: [],
+    steps: [
+      {
+        "title": "Prepare your input",
+        "description": "Choose a PNG image"
+      },
+      {
+        "title": "Set your options",
+        "description": "Adjust output quality if needed"
+      },
+      {
+        "title": "Review the result",
+        "description": "Convert to JPG and download the new file."
+      }
+    ],
     longContent: 'PNG files are great for transparency, but they can be large. Converting them to JPG is a great way to save space when transparency is not needed.',
   },
   {
@@ -645,14 +693,28 @@ export const TOOLS: Tool[] = [
     slug: 'image-to-base64',
     category: 'image-tools',
     seo: {
-      title: 'Image to Base64 Converter - Encode Images Online',
-      description: 'Convert images to Base64 strings online. Perfect for embedding images directly into HTML or CSS files.',
+      title: "Image to Base64 – Convert Images to Text Online",
+      description: "Encode an image as Base64 for use in data URLs and web projects. Review the encoded string and copy the result.",
       keywords: ['image to base64', 'base64 encoder', 'data uri generator'],
     },
     features: ['Instant encoding', 'Copy to clipboard', 'Data URI support'],
     benefits: ['Reduce HTTP requests', 'Embed images in code'],
     useCases: ['Web development', 'Email templates'],
     faqs: [],
+    steps: [
+      {
+        "title": "Prepare your input",
+        "description": "Choose the image to encode"
+      },
+      {
+        "title": "Set your options",
+        "description": "Wait for its Base64 representation"
+      },
+      {
+        "title": "Review the result",
+        "description": "Copy the result for your project."
+      }
+    ],
     longContent: 'Base64 encoding allows you to embed image data directly into your code. This can reduce the number of HTTP requests your website makes, potentially improving load times for small assets.',
   },
   {
@@ -664,14 +726,28 @@ export const TOOLS: Tool[] = [
     slug: 'image-watermark',
     category: 'image-tools',
     seo: {
-      title: 'Add Watermark to Image Online - Free & Secure',
-      description: 'Protect your photos by adding text or image watermarks online. Customize position, opacity, and size.',
+      title: "Add Watermark to Image Online – Text or Logo",
+      description: "Add a watermark to an image and adjust its placement and appearance. Preview the result before downloading.",
       keywords: ['add watermark', 'watermark image', 'protect photos', 'online watermark tool'],
     },
     features: ['Text & Image watermarks', 'Custom positioning', 'Opacity control'],
     benefits: ['Protect copyright', 'Brand your images'],
     useCases: ['Photographers', 'Content creators'],
     faqs: [],
+    steps: [
+      {
+        "title": "Prepare your input",
+        "description": "Choose your image"
+      },
+      {
+        "title": "Set your options",
+        "description": "Configure the watermark and position with available controls"
+      },
+      {
+        "title": "Review the result",
+        "description": "Preview and download the watermarked image."
+      }
+    ],
     longContent: 'Watermarking is essential for protecting your creative work online. Sohelix allows you to add custom text or your own logo as a watermark to any image, all within your browser.',
   },
   {
@@ -683,14 +759,28 @@ export const TOOLS: Tool[] = [
     slug: 'image-rotate',
     category: 'image-tools',
     seo: {
-      title: 'Rotate Image Online - Free & Instant',
-      description: 'Rotate your images 90, 180, or 270 degrees online. Free tool for JPG, PNG, and WebP.',
+      title: "Rotate Image Online – Turn Photos and Pictures",
+      description: "Rotate a photo or image to the orientation you need. Preview the change and download a new copy from your browser.",
       keywords: ['rotate image', 'turn image', 'image rotation tool'],
     },
     features: ['90° increments', 'Custom rotation', 'Instant preview'],
     benefits: ['Fix orientation', 'Creative adjustments'],
     useCases: ['Fixing mobile photos', 'Design work'],
     faqs: [],
+    steps: [
+      {
+        "title": "Prepare your input",
+        "description": "Choose an image"
+      },
+      {
+        "title": "Set your options",
+        "description": "Select the rotation angle"
+      },
+      {
+        "title": "Review the result",
+        "description": "Apply and download the rotated copy."
+      }
+    ],
     longContent: 'Sometimes images come out sideways or upside down. Our rotation tool lets you fix the orientation of your photos quickly and easily.',
   },
   {
@@ -702,14 +792,28 @@ export const TOOLS: Tool[] = [
     slug: 'blur-image',
     category: 'image-tools',
     seo: {
-      title: 'Blur Image Online - Free Blur Effect Tool',
-      description: 'Apply professional blur effects to your images online. Adjust blur intensity and focus.',
+      title: "Blur Image Online – Adjust Photo Blur",
+      description: "Apply a blur effect to an image, adjust the intensity, and preview the result before downloading a new copy.",
       keywords: ['blur image', 'image blur tool', 'soften photo'],
     },
     features: ['Adjustable intensity', 'Gaussian blur', 'Fast processing'],
     benefits: ['Hide sensitive info', 'Creative depth of field'],
     useCases: ['Privacy protection', 'Design aesthetics'],
     faqs: [],
+    steps: [
+      {
+        "title": "Prepare your input",
+        "description": "Choose the image to blur"
+      },
+      {
+        "title": "Set your options",
+        "description": "Adjust blur intensity and review the preview"
+      },
+      {
+        "title": "Review the result",
+        "description": "Apply the effect and download the image."
+      }
+    ],
     longContent: 'Blurring can be used for both privacy and artistic effect. Whether you need to hide a face or create a soft background for text, our blur tool is here to help.',
   },
   {
@@ -722,8 +826,8 @@ export const TOOLS: Tool[] = [
     category: 'utilities',
     isNew: true,
     seo: {
-      title: 'Free QR Code Generator – Create QR Codes Instantly',
-      description: 'Generate QR codes instantly for URLs, text, and more. Fast, secure, and 100% free.',
+      title: "QR Code Generator – Create Custom QR Codes",
+      description: "Create a QR code for a URL, text or other supported data. Customize its appearance and download a code to test before sharing.",
       keywords: ['qr code generator', 'create qr code', 'custom qr code', 'qr code with logo', 'free qr generator'],
     },
     features: [
@@ -764,6 +868,20 @@ export const TOOLS: Tool[] = [
       {
         question: 'Does your tool track my scan data?',
         answer: 'Absolutely not. Sohelix is a privacy-first platform. Our QR generation process happens 100% in your browser. We do not track who scans your codes or what data you encode. This is a major advantage over "dynamic" QR generators that store your data on their servers.'
+      }
+    ],
+    steps: [
+      {
+        "title": "Prepare your input",
+        "description": "Select the data type and enter your content"
+      },
+      {
+        "title": "Set your options",
+        "description": "Customize the QR code appearance if needed"
+      },
+      {
+        "title": "Review the result",
+        "description": "Download and scan the code to confirm it works."
       }
     ],
     longContent: `
@@ -837,8 +955,8 @@ export const TOOLS: Tool[] = [
     category: 'image-tools',
     isNew: true,
     seo: {
-      title: 'Free Online Favicon Generator - Create Favicons for All Devices',
-      description: 'Generate all standard favicon sizes from a single image. Support for 16x16, 32x32, Apple Touch icons, and more. Download as a ZIP file.',
+      title: "Favicon Generator – Create Website Icons Online",
+      description: "Generate website favicon images from a source image. Preview the available icon sizes and download the files for your website.",
       keywords: ['favicon generator', 'create favicon', 'ico converter', 'apple touch icon generator', 'website icon maker'],
     },
     features: [
@@ -864,6 +982,20 @@ export const TOOLS: Tool[] = [
         answer: 'We generate 16x16, 32x32, 48x48, 64x64, and 180x180 (Apple Touch Icon) sizes.'
       }
     ],
+    steps: [
+      {
+        "title": "Prepare your input",
+        "description": "Choose a clear square source image"
+      },
+      {
+        "title": "Set your options",
+        "description": "Review the generated icon sizes"
+      },
+      {
+        "title": "Review the result",
+        "description": "Download the files and use them in your website."
+      }
+    ],
     longContent: 'A favicon is a small but vital part of your website\'s identity. It helps users identify your site among many open tabs and provides a professional touch to your branding. Our <a href="/tools/favicon-generator" class="underline hover:text-blue-200">favicon generator</a> takes the hassle out of creating multiple icon sizes. Just upload your logo, and we\'ll handle the rest, providing you with a ready-to-use ZIP file containing all the necessary formats.'
   },
   {
@@ -876,8 +1008,8 @@ export const TOOLS: Tool[] = [
     category: 'calculator-tools',
     isNew: true,
     seo: {
-      title: 'Free Online Age Calculator - Find Your Exact Age',
-      description: 'Calculate your exact age from your date of birth. Get results in years, months, days, hours, and seconds. See your next birthday countdown.',
+      title: "Age Calculator – Find Exact Age from Date of Birth",
+      description: "Calculate the elapsed years, months and days between dates. Check an age breakdown or time until a birthday using your browser.",
       keywords: ['age calculator', 'calculate age', 'how old am i', 'birthday calculator', 'age in days'],
     },
     features: [
@@ -901,6 +1033,20 @@ export const TOOLS: Tool[] = [
       {
         question: 'Is the calculation accurate?',
         answer: 'Yes, our calculator accounts for leap years and varying month lengths to give you the most precise result possible.'
+      }
+    ],
+    steps: [
+      {
+        "title": "Prepare your input",
+        "description": "Enter the date of birth"
+      },
+      {
+        "title": "Set your options",
+        "description": "Choose the comparison date if available"
+      },
+      {
+        "title": "Review the result",
+        "description": "Read the age breakdown and birthday information."
       }
     ],
     longContent: `
@@ -940,8 +1086,8 @@ export const TOOLS: Tool[] = [
     category: 'pdf-tools',
     isNew: true,
     seo: {
-      title: 'Free Online Image to PDF Converter - Convert JPG, PNG to PDF',
-      description: 'Convert your images to PDF online for free. Support for JPG, PNG, and WebP. Reorder images, set page size, and orientation. 100% secure and client-side.',
+      title: "Image to PDF Converter – Combine Photos into PDF",
+      description: "Convert JPG, PNG or WebP images into a PDF document. Arrange pages, choose available page settings and download the PDF.",
       keywords: ['image to pdf', 'convert jpg to pdf', 'png to pdf', 'online pdf maker', 'images to pdf'],
     },
     features: [
@@ -965,6 +1111,20 @@ export const TOOLS: Tool[] = [
       {
         question: 'Are my images uploaded to a server?',
         answer: 'No, all processing happens locally in your browser. Your images never leave your device.'
+      }
+    ],
+    steps: [
+      {
+        "title": "Prepare your input",
+        "description": "Choose the images for your PDF"
+      },
+      {
+        "title": "Set your options",
+        "description": "Arrange them in the desired order and select page settings"
+      },
+      {
+        "title": "Review the result",
+        "description": "Generate the PDF and inspect the downloaded pages."
       }
     ],
     longContent: `
@@ -1009,8 +1169,8 @@ export const TOOLS: Tool[] = [
     category: 'pdf-tools',
     isNew: true,
     seo: {
-      title: 'Free Online PDF Merger - Combine PDF Files Instantly',
-      description: 'Merge multiple PDF files into one online for free. Easy drag-and-drop reordering. Fast, secure, and works entirely in your browser.',
+      title: "Merge PDF Online – Combine PDF Files",
+      description: "Combine multiple PDF documents in a chosen order. Arrange the files and download one merged PDF from your browser.",
       keywords: ['merge pdf', 'combine pdf', 'join pdf files', 'pdf merger online', 'free pdf tools'],
     },
     features: [
@@ -1034,6 +1194,20 @@ export const TOOLS: Tool[] = [
       {
         question: 'Is there a file size limit?',
         answer: 'The limit depends on your browser\'s memory, but typically you can merge files up to several hundred MBs.'
+      }
+    ],
+    steps: [
+      {
+        "title": "Prepare your input",
+        "description": "Select the PDF files to combine"
+      },
+      {
+        "title": "Set your options",
+        "description": "Arrange the files in reading order"
+      },
+      {
+        "title": "Review the result",
+        "description": "Merge and download the combined document."
       }
     ],
     longContent: `
@@ -1077,8 +1251,8 @@ export const TOOLS: Tool[] = [
     category: 'pdf-tools',
     isNew: true,
     seo: {
-      title: 'Free Online PDF Splitter - Extract Pages from PDF',
-      description: 'Split your PDF files online for free. Extract specific page ranges or individual pages easily. Fast and secure client-side processing.',
+      title: "Split PDF Online – Extract Selected Pages",
+      description: "Separate a PDF or extract selected pages into new documents. Choose the pages you need and download the output.",
       keywords: ['split pdf', 'extract pages from pdf', 'pdf splitter online', 'separate pdf pages', 'free pdf tools'],
     },
     features: [
@@ -1102,6 +1276,20 @@ export const TOOLS: Tool[] = [
       {
         question: 'Can I split a password-protected PDF?',
         answer: 'Currently, you need to remove the password before splitting. We prioritize security and do not store or process passwords.'
+      }
+    ],
+    steps: [
+      {
+        "title": "Prepare your input",
+        "description": "Open your PDF"
+      },
+      {
+        "title": "Set your options",
+        "description": "Choose the pages or page ranges to extract"
+      },
+      {
+        "title": "Review the result",
+        "description": "Split the document and check the new PDF."
       }
     ],
     longContent: `
@@ -1145,8 +1333,8 @@ export const TOOLS: Tool[] = [
     category: 'calculator-tools',
     isNew: true,
     seo: {
-      title: 'Free Online BMI Calculator - Instant Results & Health Insights',
-      description: 'Calculate your BMI online for free. Get instant visual feedback, ideal weight range, and health insights. Supports metric and imperial units. 100% private.',
+      title: "BMI Calculator – Calculate Body Mass Index",
+      description: "Calculate body mass index from height and weight in metric or imperial units. BMI is a screening measure, not a diagnosis.",
       keywords: ['bmi calculator', 'body mass index', 'calculate bmi online', 'ideal weight calculator', 'health calculator', 'bmi calculator for men', 'bmi calculator for women'],
     },
     features: [
@@ -1186,6 +1374,20 @@ export const TOOLS: Tool[] = [
         question: 'What is a healthy BMI range?',
         answer: 'For most adults, a healthy BMI range is between 18.5 and 24.9. Below 18.5 is considered underweight, 25.0-29.9 is overweight, and 30.0 or above is obese.',
       },
+    ],
+    steps: [
+      {
+        "title": "Prepare your input",
+        "description": "Select the measurement units"
+      },
+      {
+        "title": "Set your options",
+        "description": "Enter height and weight"
+      },
+      {
+        "title": "Review the result",
+        "description": "Review the BMI result as a general screening measure."
+      }
     ],
     longContent: `
       <div class="space-y-12 text-gray-700 dark:text-gray-300">
@@ -1307,8 +1509,8 @@ export const TOOLS: Tool[] = [
     category: 'calculator-tools',
     isNew: true,
     seo: {
-      title: 'Free Online Calorie Calculator - Daily Calorie Needs & Goals',
-      description: 'Calculate your daily calorie needs for weight loss, maintenance, or gain. Includes BMR, TDEE, and macronutrient breakdown. 100% private.',
+      title: "Calorie Calculator – Estimate Daily Energy Needs",
+      description: "Explore an estimate of daily energy needs based on personal inputs and activity. Results are general estimates, not a dietary prescription.",
       keywords: ['calorie calculator', 'daily calorie needs', 'tdee calculator', 'weight loss calculator', 'calorie deficit calculator'],
     },
     features: [
@@ -1341,6 +1543,20 @@ export const TOOLS: Tool[] = [
         answer: 'To lose about 0.5kg per week, a deficit of 500 calories per day from your TDEE is generally recommended.',
       },
     ],
+    steps: [
+      {
+        "title": "Prepare your input",
+        "description": "Choose the applicable units"
+      },
+      {
+        "title": "Set your options",
+        "description": "Enter the requested information and activity setting"
+      },
+      {
+        "title": "Review the result",
+        "description": "Review the estimate and discuss individual needs with a qualified professional."
+      }
+    ],
     longContent: `
       <div class="space-y-8">
         <section>
@@ -1364,8 +1580,8 @@ export const TOOLS: Tool[] = [
     category: 'calculator-tools',
     isNew: true,
     seo: {
-      title: 'Free Online BMR Calculator - Basal Metabolic Rate Finder',
-      description: 'Calculate your BMR online for free. Understand your resting metabolism and daily energy needs. Supports metric and imperial units.',
+      title: "BMR Calculator – Estimate Basal Metabolic Rate",
+      description: "Estimate basal metabolic rate from the requested measurements. Learn what resting energy expenditure represents and its limitations.",
       keywords: ['bmr calculator', 'basal metabolic rate', 'resting metabolism', 'calorie burn at rest', 'metabolic rate calculator'],
     },
     features: [
@@ -1391,6 +1607,20 @@ export const TOOLS: Tool[] = [
         answer: 'BMR (Basal Metabolic Rate) is the number of calories your body needs to accomplish its most basic (basal) life-sustaining functions, such as breathing and circulation, while at rest.',
       },
     ],
+    steps: [
+      {
+        "title": "Prepare your input",
+        "description": "Select your measurement units"
+      },
+      {
+        "title": "Set your options",
+        "description": "Enter the requested measurements and details"
+      },
+      {
+        "title": "Review the result",
+        "description": "Review the estimated resting energy expenditure."
+      }
+    ],
     longContent: `
       <div class="space-y-8">
         <section>
@@ -1410,8 +1640,8 @@ export const TOOLS: Tool[] = [
     category: 'calculator-tools',
     isNew: true,
     seo: {
-      title: 'Free Online Ideal Weight Calculator - Find Your Target Weight',
-      description: 'Calculate your ideal body weight using Devine, Robinson, Miller, and Hamwi formulas. Get a healthy weight range for your height.',
+      title: "Ideal Weight Calculator – Compare Formula Estimates",
+      description: "Compare historical body-weight formula estimates using height and other requested inputs. Results are not personalized health targets.",
       keywords: ['ideal weight calculator', 'target weight', 'healthy weight for height', 'weight goal calculator', 'devine formula'],
     },
     features: [
@@ -1436,6 +1666,20 @@ export const TOOLS: Tool[] = [
         answer: 'The Devine formula is one of the most commonly used methods for determining ideal body weight in clinical settings.',
       },
     ],
+    steps: [
+      {
+        "title": "Prepare your input",
+        "description": "Select the measurement units"
+      },
+      {
+        "title": "Set your options",
+        "description": "Enter the requested information"
+      },
+      {
+        "title": "Review the result",
+        "description": "Compare the formula estimates without treating them as a prescribed target."
+      }
+    ],
     longContent: `
       <div class="space-y-8">
         <section>
@@ -1455,8 +1699,8 @@ export const TOOLS: Tool[] = [
     category: 'calculator-tools',
     isNew: true,
     seo: {
-      title: 'Free Online Body Fat Calculator - US Navy Method',
-      description: 'Calculate your body fat percentage online for free. Uses US Navy Method with neck, waist, and hip measurements. Accurate and private.',
+      title: "Body Fat Calculator – Measurement-Based Estimate",
+      description: "Estimate body fat using measurements and the available formula. Results are approximate and cannot replace an individual clinical assessment.",
       keywords: ['body fat calculator', 'calculate body fat percentage', 'us navy body fat method', 'lean body mass calculator', 'fat mass calculator'],
     },
     features: [
@@ -1481,6 +1725,20 @@ export const TOOLS: Tool[] = [
         answer: 'While not as accurate as a DEXA scan, the US Navy Method is considered one of the most reliable measurement-based methods for estimating body fat percentage.',
       },
     ],
+    steps: [
+      {
+        "title": "Prepare your input",
+        "description": "Select the correct measurement units"
+      },
+      {
+        "title": "Set your options",
+        "description": "Enter the requested measurements"
+      },
+      {
+        "title": "Review the result",
+        "description": "Read the estimate and its limitations."
+      }
+    ],
     longContent: `
       <div class="space-y-8">
         <section>
@@ -1500,8 +1758,8 @@ export const TOOLS: Tool[] = [
     category: 'calculator-tools',
     isNew: true,
     seo: {
-      title: 'Free Online Interest Calculator - Simple & Compound',
-      description: 'Calculate simple and compound interest online. Compare different compounding frequencies and see your total savings grow.',
+      title: "Simple and Compound Interest Calculator",
+      description: "Compare simple and compound interest using principal, interest rate and time. See estimated interest and the resulting balance.",
       keywords: ['interest calculator', 'simple interest', 'compound interest', 'savings calculator', 'finance tool'],
     },
     features: [
@@ -1525,6 +1783,20 @@ export const TOOLS: Tool[] = [
       {
         question: 'What is compound interest?',
         answer: 'Compound interest is interest calculated on the initial principal and also on the accumulated interest of previous periods.'
+      }
+    ],
+    steps: [
+      {
+        "title": "Prepare your input",
+        "description": "Enter principal, rate and time"
+      },
+      {
+        "title": "Set your options",
+        "description": "Choose simple or compound interest and compounding frequency"
+      },
+      {
+        "title": "Review the result",
+        "description": "Review estimated interest and total amount."
       }
     ],
     longContent: `
@@ -1572,8 +1844,8 @@ export const TOOLS: Tool[] = [
     category: 'calculator-tools',
     isNew: true,
     seo: {
-      title: 'Free Online EMI Calculator - Loan Repayment Calculator',
-      description: 'Calculate your monthly loan EMI, total interest, and total payment. Plan your home, car, or personal loans effectively.',
+      title: "EMI Calculator – Estimate Monthly Loan Payments",
+      description: "Estimate monthly loan installments, total interest and repayment from loan amount, interest rate and tenure. Compare repayment scenarios.",
       keywords: ['emi calculator', 'loan calculator', 'mortgage calculator', 'monthly payment', 'finance tool'],
     },
     features: [
@@ -1609,6 +1881,20 @@ export const TOOLS: Tool[] = [
       {
         question: 'Does the calculator show how much total interest I will pay?',
         answer: 'Absolutely. Along with your monthly payment, the tool displays the total interest payable and the total amount (principal + interest) you will pay over the entire tenure of the loan.'
+      }
+    ],
+    steps: [
+      {
+        "title": "Prepare your input",
+        "description": "Enter the loan amount and interest rate"
+      },
+      {
+        "title": "Set your options",
+        "description": "Choose the repayment duration"
+      },
+      {
+        "title": "Review the result",
+        "description": "Compare estimated EMI, total interest and payment."
       }
     ],
     longContent: `
@@ -1657,8 +1943,8 @@ export const TOOLS: Tool[] = [
     category: 'seo-tools',
     isNew: true,
     seo: {
-      title: 'Free Meta Tag Generator - Create SEO Meta Tags Online',
-      description: 'Generate HTML meta tags, Open Graph, and Twitter cards for better SEO and social sharing. Free online meta tag generator.',
+      title: "Meta Tag Generator – SEO and Social Metadata",
+      description: "Generate HTML title, description, Open Graph and social card metadata from your page details. Copy and review the resulting code.",
       keywords: ['meta tag generator', 'seo tags', 'open graph generator', 'twitter card generator'],
     },
     features: [
@@ -1684,6 +1970,20 @@ export const TOOLS: Tool[] = [
         answer: 'Meta tags provide search engines and social media platforms with information about your page, affecting how it appears in search results and when shared.'
       }
     ],
+    steps: [
+      {
+        "title": "Prepare your input",
+        "description": "Enter page title, description and URL"
+      },
+      {
+        "title": "Set your options",
+        "description": "Fill in relevant social sharing details"
+      },
+      {
+        "title": "Review the result",
+        "description": "Review and copy the generated HTML tags."
+      }
+    ],
     longContent: 'Our <a href="/tools/meta-tag-generator" class="underline hover:text-blue-200">Meta Tag Generator</a> helps you create perfectly formatted HTML meta tags for your website. It includes standard SEO tags, Open Graph tags for Facebook and LinkedIn, and Twitter Card tags to ensure your links look great when shared on social media.'
   },
   {
@@ -1696,8 +1996,8 @@ export const TOOLS: Tool[] = [
     category: 'seo-tools',
     isNew: true,
     seo: {
-      title: 'Free Robots.txt Generator - Create SEO Robots File Online',
-      description: 'Generate a robots.txt file for your website to control search engine crawlers. Easy to use, free online tool.',
+      title: "Robots.txt Generator – Create Crawler Rules",
+      description: "Create robots.txt directives for your website using user-agent, allow, disallow and sitemap settings. Review before publishing.",
       keywords: ['robots.txt generator', 'create robots.txt', 'seo crawler control'],
     },
     features: [
@@ -1722,6 +2022,20 @@ export const TOOLS: Tool[] = [
         answer: 'A robots.txt file tells search engine crawlers which URLs the crawler can access on your site.'
       }
     ],
+    steps: [
+      {
+        "title": "Prepare your input",
+        "description": "Specify the crawler user-agent"
+      },
+      {
+        "title": "Set your options",
+        "description": "Add allowed or disallowed paths and sitemap URL"
+      },
+      {
+        "title": "Review the result",
+        "description": "Review and export the rules without blocking important pages."
+      }
+    ],
     longContent: 'Use our <a href="/tools/robots-txt-generator" class="underline hover:text-blue-200">Robots.txt Generator</a> to easily create a valid robots.txt file for your website. Control which parts of your site search engines like Google and Bing are allowed to crawl and index.'
   },
   {
@@ -1734,8 +2048,8 @@ export const TOOLS: Tool[] = [
     category: 'seo-tools',
     isNew: true,
     seo: {
-      title: 'Free XML Sitemap Generator - Create Sitemaps Online',
-      description: 'Generate an XML sitemap for your website instantly. Add URLs, set priority and frequency, and download the XML file.',
+      title: "XML Sitemap Generator – Create a Website Sitemap",
+      description: "Enter your canonical page URLs and generate an XML sitemap to help search engines discover pages. Download the resulting XML file.",
       keywords: ['sitemap generator', 'xml sitemap maker', 'create sitemap online'],
     },
     features: [
@@ -1760,6 +2074,20 @@ export const TOOLS: Tool[] = [
         answer: 'An XML sitemap acts as a roadmap of your website that leads Google to all your important pages.'
       }
     ],
+    steps: [
+      {
+        "title": "Prepare your input",
+        "description": "Enter the URLs to include"
+      },
+      {
+        "title": "Set your options",
+        "description": "Review the sitemap options"
+      },
+      {
+        "title": "Review the result",
+        "description": "Generate and download the XML file."
+      }
+    ],
     longContent: 'Our <a href="/tools/sitemap-generator" class="underline hover:text-blue-200">XML Sitemap Generator</a> allows you to quickly build a sitemap by entering your URLs. You can specify the priority and change frequency for each URL to guide search engines on how to crawl your site.'
   },
   {
@@ -1772,8 +2100,8 @@ export const TOOLS: Tool[] = [
     category: 'seo-tools',
     isNew: true,
     seo: {
-      title: 'Free URL Slug Generator - Create SEO Friendly Links',
-      description: 'Convert text and titles into SEO-friendly URL slugs. Removes special characters, spaces, and stop words.',
+      title: "URL Slug Generator – Create Clean URL Slugs",
+      description: "Convert text or a page title into a readable URL slug. Customize stop-word removal and lowercase formatting before copying.",
       keywords: ['slug generator', 'url slug maker', 'seo friendly url', 'text to slug'],
     },
     features: [
@@ -1798,6 +2126,20 @@ export const TOOLS: Tool[] = [
         answer: 'A good URL slug is short, descriptive, uses hyphens to separate words, and contains the primary keyword for the page.'
       }
     ],
+    steps: [
+      {
+        "title": "Prepare your input",
+        "description": "Enter the title or text"
+      },
+      {
+        "title": "Set your options",
+        "description": "Choose slug formatting options"
+      },
+      {
+        "title": "Review the result",
+        "description": "Copy the resulting URL slug."
+      }
+    ],
     longContent: 'The <a href="/tools/slug-generator" class="underline hover:text-blue-200">URL Slug Generator</a> takes any text string and converts it into a clean, SEO-friendly URL slug. It automatically handles spaces, special characters, and can even remove common stop words to keep your URLs concise.'
   },
   {
@@ -1810,8 +2152,8 @@ export const TOOLS: Tool[] = [
     category: 'seo-tools',
     isNew: true,
     seo: {
-      title: 'Free Google SERP Preview Tool - Check Meta Tags',
-      description: 'Preview your website title and meta description in Google search results. Check character limits and optimize for higher CTR.',
+      title: "Google SERP Preview – Title and Description Tool",
+      description: "Preview a possible Google search snippet using a page title, URL and description. Check readability on desktop and mobile layouts.",
       keywords: ['serp preview', 'google search preview', 'meta description checker', 'title tag preview'],
     },
     features: [
@@ -1836,6 +2178,20 @@ export const TOOLS: Tool[] = [
         answer: 'Google typically truncates meta descriptions around 155-160 characters on desktop, and ~120 characters on mobile.'
       }
     ],
+    steps: [
+      {
+        "title": "Prepare your input",
+        "description": "Enter the page title and URL"
+      },
+      {
+        "title": "Set your options",
+        "description": "Add your meta description"
+      },
+      {
+        "title": "Review the result",
+        "description": "Review the simulated snippet and revise the text."
+      }
+    ],
     longContent: 'Use the <a href="/tools/serp-preview" class="underline hover:text-blue-200">SERP Preview Tool</a> to see exactly how your page will appear in Google search results. By optimizing your title and description to fit within Google\'s pixel limits, you can improve your click-through rate and drive more organic traffic.'
   },
   {
@@ -1848,8 +2204,8 @@ export const TOOLS: Tool[] = [
     category: 'text-tools',
     isNew: true,
     seo: {
-      title: 'Free Online Word Counter - Count Words, Characters & Sentences',
-      description: 'Advanced word counter tool. Count words, characters, sentences, paragraphs, and analyze keyword density. Free, fast, and secure.',
+      title: "Word Counter – Count Words and Characters Online",
+      description: "Count words, characters, sentences and paragraphs as you type. Review reading time and keyword frequency for your sample text.",
       keywords: ['word counter', 'character count', 'keyword density', 'reading time', 'text analysis'],
     },
     features: [
@@ -1884,6 +2240,20 @@ export const TOOLS: Tool[] = [
       {
         question: 'What is "Keyword Density"?',
         answer: 'Keyword density tells you how often a specific word appears as a percentage of the total word count. This is a vital metric for SEO (Search Engine Optimization) to ensure you aren\'t "keyword stuffing" or to verify you\'re hitting your target keywords enough.'
+      }
+    ],
+    steps: [
+      {
+        "title": "Prepare your input",
+        "description": "Type or paste text"
+      },
+      {
+        "title": "Set your options",
+        "description": "Review the live word and character counts"
+      },
+      {
+        "title": "Review the result",
+        "description": "Use the additional statistics to check your writing."
       }
     ],
     longContent: `
@@ -1934,8 +2304,8 @@ export const TOOLS: Tool[] = [
     category: 'text-tools',
     isNew: true,
     seo: {
-      title: 'Free Case Converter - Change Text to Uppercase, Lowercase & More',
-      description: 'Convert text between uppercase, lowercase, title case, sentence case, and alternating case. Free online text formatting tool.',
+      title: "Case Converter – Uppercase, Lowercase and Title Case",
+      description: "Change the letter case of text online, including uppercase, lowercase and title case. Copy the formatted result for your work.",
       keywords: ['case converter', 'uppercase to lowercase', 'title case generator', 'sentence case', 'text formatting'],
     },
     features: [
@@ -1960,6 +2330,20 @@ export const TOOLS: Tool[] = [
         answer: 'Title Case capitalizes the first letter of most words, except for minor words like "and", "or", "the", etc., depending on the style guide.'
       }
     ],
+    steps: [
+      {
+        "title": "Prepare your input",
+        "description": "Paste or enter text"
+      },
+      {
+        "title": "Set your options",
+        "description": "Choose the desired letter case"
+      },
+      {
+        "title": "Review the result",
+        "description": "Review and copy the formatted text."
+      }
+    ],
     longContent: 'Easily format your text with our <a href="/tools/case-converter" class="underline hover:text-blue-200">Case Converter</a>. Whether you accidentally left caps lock on or need to format a title perfectly for your blog, this tool handles it instantly in your browser.'
   },
   {
@@ -1972,8 +2356,8 @@ export const TOOLS: Tool[] = [
     category: 'text-tools',
     isNew: true,
     seo: {
-      title: 'Free Line Sorter - Sort Text Alphabetically or by Length',
-      description: 'Sort lines of text A-Z, Z-A, or by length. Remove duplicates and empty lines instantly. Free online text sorting tool.',
+      title: "Line Sorter – Sort Text Lines Online",
+      description: "Sort lines alphabetically, by length or in reverse order. Use available cleanup options to prepare lists and text data.",
       keywords: ['line sorter', 'alphabetize list', 'sort text', 'remove duplicates', 'randomize lines'],
     },
     features: [
@@ -1998,6 +2382,20 @@ export const TOOLS: Tool[] = [
         answer: 'Yes, there is a built-in option to automatically remove duplicate lines while sorting.'
       }
     ],
+    steps: [
+      {
+        "title": "Prepare your input",
+        "description": "Paste text with one item per line"
+      },
+      {
+        "title": "Set your options",
+        "description": "Select the sort order and optional cleanup"
+      },
+      {
+        "title": "Review the result",
+        "description": "Review and copy the sorted lines."
+      }
+    ],
     longContent: 'The <a href="/tools/line-sorter" class="underline hover:text-blue-200">Line Sorter</a> is a powerful utility for organizing lists. Sort alphabetically, reverse alphabetically, or by length. You can also clean up your lists by removing duplicates and empty lines with a single click.'
   },
   {
@@ -2010,8 +2408,8 @@ export const TOOLS: Tool[] = [
     category: 'text-tools',
     isNew: true,
     seo: {
-      title: 'Free Whitespace Remover - Clean Up Text Formatting',
-      description: 'Remove extra spaces, tabs, and empty lines from your text. Clean up messy formatting instantly with this free online tool.',
+      title: "Whitespace Remover – Clean Extra Spaces and Lines",
+      description: "Remove unwanted spaces, tabs and line breaks from text using available cleanup options. Review the formatting before copying.",
       keywords: ['whitespace remover', 'remove extra spaces', 'trim text', 'remove line breaks', 'clean text'],
     },
     features: [
@@ -2036,6 +2434,20 @@ export const TOOLS: Tool[] = [
         answer: 'You can choose to remove all line breaks or just empty lines depending on your needs.'
       }
     ],
+    steps: [
+      {
+        "title": "Prepare your input",
+        "description": "Paste the text to clean"
+      },
+      {
+        "title": "Set your options",
+        "description": "Choose how spaces, tabs and lines should be handled"
+      },
+      {
+        "title": "Review the result",
+        "description": "Check the result and copy the cleaned text."
+      }
+    ],
     longContent: 'Copying text from PDFs or older websites often results in messy formatting with extra spaces and weird line breaks. Our <a href="/tools/whitespace-remover" class="underline hover:text-blue-200">Whitespace Remover</a> instantly cleans up your text, making it ready for use in your documents or code.'
   },
   {
@@ -2048,8 +2460,8 @@ export const TOOLS: Tool[] = [
     category: 'text-tools',
     isNew: true,
     seo: {
-      title: 'Free Lorem Ipsum Generator - Placeholder Text Maker',
-      description: 'Generate Lorem Ipsum placeholder text in words, sentences, or paragraphs. Copy as plain text or HTML. Free online tool for designers.',
+      title: "Lorem Ipsum Generator – Placeholder Text Online",
+      description: "Generate placeholder text by word, sentence or paragraph count for design mockups and layouts. Copy text in the available format.",
       keywords: ['lorem ipsum generator', 'placeholder text', 'dummy text', 'html lorem ipsum'],
     },
     features: [
@@ -2074,6 +2486,20 @@ export const TOOLS: Tool[] = [
         answer: 'Lorem Ipsum is dummy text used by the design and typesetting industry to demonstrate the visual form of a document without relying on meaningful content.'
       }
     ],
+    steps: [
+      {
+        "title": "Prepare your input",
+        "description": "Select words, sentences or paragraphs"
+      },
+      {
+        "title": "Set your options",
+        "description": "Enter the desired quantity and format"
+      },
+      {
+        "title": "Review the result",
+        "description": "Generate and copy the placeholder text."
+      }
+    ],
     longContent: 'Need placeholder text for your next design project? The <a href="/tools/lorem-ipsum-generator" class="underline hover:text-blue-200">Lorem Ipsum Generator</a> creates custom lengths of dummy text. You can even generate it wrapped in HTML paragraph tags for easy pasting into your code.'
   },
   {
@@ -2086,8 +2512,8 @@ export const TOOLS: Tool[] = [
     category: 'text-tools',
     isNew: true,
     seo: {
-      title: 'Text to Hex Converter - Free Online Encoding Tool',
-      description: 'Convert plain text to hexadecimal (Hex) format online. Supports UTF-8 encoding. Fast, free, and secure client-side conversion.',
+      title: "Text to Hex Converter – Encode UTF-8 Text",
+      description: "Convert text into hexadecimal bytes for debugging and data inspection. Choose the available output formatting and copy the result.",
       keywords: ['text to hex', 'string to hex', 'hex encoder', 'utf8 to hex'],
     },
     features: [
@@ -2112,6 +2538,20 @@ export const TOOLS: Tool[] = [
         answer: 'Yes, our converter fully supports UTF-8, meaning emojis and special characters will be correctly converted to their hex values.'
       }
     ],
+    steps: [
+      {
+        "title": "Prepare your input",
+        "description": "Enter plain text"
+      },
+      {
+        "title": "Set your options",
+        "description": "Choose hex formatting options"
+      },
+      {
+        "title": "Review the result",
+        "description": "Review and copy the encoded bytes."
+      }
+    ],
     longContent: 'Convert any text string into its hexadecimal representation with our <a href="/tools/text-to-hex" class="underline hover:text-blue-200">Text to Hex Converter</a>. This tool is essential for developers and engineers working with low-level data encoding, debugging, or cryptography. It fully supports UTF-8 characters.'
   },
   {
@@ -2124,8 +2564,8 @@ export const TOOLS: Tool[] = [
     category: 'text-tools',
     isNew: true,
     seo: {
-      title: 'Hex to Text Converter - Free Online Decoding Tool',
-      description: 'Convert hexadecimal (Hex) strings back to plain text online. Auto-cleans broken hex and supports UTF-8. Free and secure.',
+      title: "Hex to Text Converter – Decode Hexadecimal",
+      description: "Decode hexadecimal byte strings into readable text. Check the input for valid characters and review the conversion result.",
       keywords: ['hex to text', 'hex decoder', 'hex to string', 'decode hex'],
     },
     features: [
@@ -2150,6 +2590,20 @@ export const TOOLS: Tool[] = [
         answer: 'Our tool automatically cleans the input, removing spaces, commas, and "0x" prefixes before decoding.'
       }
     ],
+    steps: [
+      {
+        "title": "Prepare your input",
+        "description": "Paste hexadecimal bytes"
+      },
+      {
+        "title": "Set your options",
+        "description": "Check spacing and input validity"
+      },
+      {
+        "title": "Review the result",
+        "description": "Decode and copy the readable text."
+      }
+    ],
     longContent: 'Easily decode hexadecimal data back into readable text with the <a href="/tools/hex-to-text" class="underline hover:text-blue-200">Hex to Text Converter</a>. The tool is smart enough to ignore common formatting characters like spaces or "0x" prefixes, giving you the clean text output you need instantly.'
   },
   {
@@ -2162,8 +2616,8 @@ export const TOOLS: Tool[] = [
     category: 'image-tools',
     isNew: true,
     seo: {
-      title: 'Free Image Color Palette Generator - Extract Colors from Photos',
-      description: 'Extract professional color palettes from your images. Get HEX and RGB codes instantly. Free online tool for designers.',
+      title: "Image Color Palette Generator – Extract Colors",
+      description: "Extract a color palette from an image and inspect the resulting color codes for design projects.",
       keywords: ['color palette generator', 'extract colors from image', 'image color extractor', 'hex code finder', 'design tool'],
     },
     features: [
@@ -2188,6 +2642,20 @@ export const TOOLS: Tool[] = [
         answer: 'The tool extracts the top 6-8 dominant colors from your image to create a balanced palette.'
       }
     ],
+    steps: [
+      {
+        "title": "Prepare your input",
+        "description": "Choose an image"
+      },
+      {
+        "title": "Set your options",
+        "description": "Review the colors extracted from the image"
+      },
+      {
+        "title": "Review the result",
+        "description": "Copy the color codes for your design."
+      }
+    ],
     longContent: 'Our <a href="/tools/color-palette-generator" class="underline hover:text-blue-200">Color Palette Generator</a> uses advanced algorithms to analyze your images and extract the most prominent colors. Perfect for designers and artists looking to build cohesive color schemes from real-world inspiration.'
   },
   {
@@ -2200,8 +2668,8 @@ export const TOOLS: Tool[] = [
     category: 'image-tools',
     isNew: true,
     seo: {
-      title: 'Free Online Image Color Picker - Get HEX from Image',
-      description: 'Pick any color from your images with precision. Get HEX codes instantly. Free, fast, and secure client-side tool.',
+      title: "Image Color Picker – Find HEX Colors from Photos",
+      description: "Select a point on an image to identify its color. Copy the resulting color code for web design and editing.",
       keywords: ['image color picker', 'hex color finder', 'get color from image', 'eyedropper tool', 'online color picker'],
     },
     features: [
@@ -2226,6 +2694,20 @@ export const TOOLS: Tool[] = [
         answer: 'No, your image is processed entirely in your browser. We never see or store your files.'
       }
     ],
+    steps: [
+      {
+        "title": "Prepare your input",
+        "description": "Choose an image"
+      },
+      {
+        "title": "Set your options",
+        "description": "Select a pixel or area in the preview"
+      },
+      {
+        "title": "Review the result",
+        "description": "Read and copy the color code."
+      }
+    ],
     longContent: 'Need the exact HEX code of a color in a photo? Our <a href="/tools/image-color-picker" class="underline hover:text-blue-200">Image Color Picker</a> lets you click anywhere on an uploaded image to retrieve its precise color value instantly.'
   },
   {
@@ -2238,8 +2720,8 @@ export const TOOLS: Tool[] = [
     category: 'image-tools',
     isNew: true,
     seo: {
-      title: 'Free WebP to JPG Converter - High Quality Conversion',
-      description: 'Convert WebP images to JPG format online for free. Maintain high quality and convert multiple files at once.',
+      title: "WebP to JPG Converter – Convert Images Online",
+      description: "Convert WebP images into JPEG files for applications that need JPG. Preview the converted result and download it.",
       keywords: ['webp to jpg', 'convert webp to jpeg', 'webp converter', 'image conversion'],
     },
     features: [
@@ -2264,6 +2746,20 @@ export const TOOLS: Tool[] = [
         answer: 'We use high-quality conversion settings to ensure your JPGs look as close to the original WebP as possible.'
       }
     ],
+    steps: [
+      {
+        "title": "Prepare your input",
+        "description": "Choose WebP images"
+      },
+      {
+        "title": "Set your options",
+        "description": "Review the conversion options"
+      },
+      {
+        "title": "Review the result",
+        "description": "Convert and download JPEG copies."
+      }
+    ],
     longContent: 'The <a href="/tools/webp-to-jpg" class="underline hover:text-blue-200">WebP to JPG Converter</a> is a fast and secure way to change your image formats. While WebP is great for the web, JPG is more widely compatible with older software and devices.'
   },
   {
@@ -2276,8 +2772,8 @@ export const TOOLS: Tool[] = [
     category: 'utilities',
     isNew: true,
     seo: {
-      title: 'Free Unix Timestamp Converter - Epoch Time Converter',
-      description: 'Convert Unix timestamps to human-readable dates and vice versa. Supports seconds, milliseconds, and multiple timezones.',
+      title: "Unix Timestamp Converter – Epoch to Date",
+      description: "Convert Unix timestamps to readable dates and dates to timestamps. Check the time unit and timezone for accurate interpretation.",
       keywords: ['timestamp converter', 'unix timestamp', 'epoch converter', 'date to timestamp', 'time utility'],
     },
     features: [
@@ -2302,6 +2798,20 @@ export const TOOLS: Tool[] = [
         answer: 'A Unix timestamp is the number of seconds that have elapsed since January 1, 1970 (UTC), not counting leap seconds.'
       }
     ],
+    steps: [
+      {
+        "title": "Prepare your input",
+        "description": "Enter a timestamp or select a date"
+      },
+      {
+        "title": "Set your options",
+        "description": "Choose the unit or timezone where available"
+      },
+      {
+        "title": "Review the result",
+        "description": "Review the converted date or timestamp."
+      }
+    ],
     longContent: 'Our <a href="/tools/timestamp-converter" class="underline hover:text-blue-200">Unix Timestamp Converter</a> makes it easy to work with epoch time. Whether you are a developer debugging a database or an analyst reading logs, this tool provides instant, accurate conversions between raw timestamps and readable dates.'
   },
   {
@@ -2314,8 +2824,8 @@ export const TOOLS: Tool[] = [
     category: 'utilities',
     isNew: true,
     seo: {
-      title: 'Free Online JSON Formatter - Beautify & Validate JSON',
-      description: 'Beautify, minify, and validate JSON data online. Fix messy JSON and detect syntax errors instantly. Free and secure.',
+      title: "JSON Formatter – Beautify, Minify and Validate",
+      description: "Format JSON with readable indentation, minify it or check syntax. Paste JSON and review the generated output locally in your browser.",
       keywords: ['json formatter', 'beautify json', 'minify json', 'json validator', 'json editor'],
     },
     features: [
@@ -2346,6 +2856,20 @@ export const TOOLS: Tool[] = [
       {
         question: 'What happens if my JSON is invalid?',
         answer: 'The tool will display a clear error message indicating where the syntax error is located, helping you debug your data quickly.'
+      }
+    ],
+    steps: [
+      {
+        "title": "Prepare your input",
+        "description": "Paste the JSON data"
+      },
+      {
+        "title": "Set your options",
+        "description": "Choose indentation and beautify or minify"
+      },
+      {
+        "title": "Review the result",
+        "description": "Review syntax feedback and copy the result."
       }
     ],
     longContent: `
@@ -2393,8 +2917,8 @@ export const TOOLS: Tool[] = [
     category: 'utilities',
     isNew: true,
     seo: {
-      title: 'Free Base64 Encoder & Decoder - Online Encoding Tool',
-      description: 'Encode or decode text and images to Base64 format online. Fast, secure, and runs entirely in your browser.',
+      title: "Base64 Encoder and Decoder – Online Tool",
+      description: "Encode text into Base64 or decode a Base64 string back to text. Useful for inspecting encoded values and web development.",
       keywords: ['base64 encoder', 'base64 decoder', 'base64 converter', 'string to base64', 'base64 to string'],
     },
     features: [
@@ -2417,6 +2941,20 @@ export const TOOLS: Tool[] = [
       {
         question: 'Is Base64 encryption?',
         answer: 'No, Base64 is an encoding scheme, not encryption. It is used to represent binary data in an ASCII string format.'
+      }
+    ],
+    steps: [
+      {
+        "title": "Prepare your input",
+        "description": "Choose encoding or decoding"
+      },
+      {
+        "title": "Set your options",
+        "description": "Enter the text or Base64 value"
+      },
+      {
+        "title": "Review the result",
+        "description": "Review and copy the converted output."
       }
     ],
     longContent: `
@@ -2453,20 +2991,20 @@ export const TOOLS: Tool[] = [
   {
     id: 'currency-converter',
     name: 'Currency Converter',
-    title: 'Real-Time Currency Converter',
-    description: 'Convert between global currencies instantly with real-time exchange rates.',
+    title: 'Currency Converter',
+    description: 'Estimate conversions between 10 supported currencies using dated reference rates.',
     icon: 'Coins',
     slug: 'currency-converter',
     category: 'finance-tools',
     isNew: true,
     seo: {
-      title: 'Free Online Currency Converter - Real-Time Exchange Rates',
-      description: 'Convert USD, INR, EUR, GBP, and more instantly. Get real-time exchange rates and historical trends. Free online finance tool.',
+      title: "Currency Converter – Estimate Exchange Values",
+      description: "Convert amounts between supported currencies and review the exchange rate shown. Rates can change and actual provider charges may differ.",
       keywords: ['currency converter', 'exchange rates', 'usd to inr', 'forex converter', 'money converter'],
     },
     features: [
-      'Real-time exchange rates',
-      'Support for 150+ currencies',
+      'Dated daily reference rates',
+      '10 selectable currencies; availability varies by provider',
       'Historical rate charts',
       'Instant conversion'
     ],
@@ -2478,15 +3016,29 @@ export const TOOLS: Tool[] = [
     useCases: [
       'Travelers and tourists',
       'E-commerce businesses',
-      'Forex traders'
+      'International price comparisons'
     ],
     faqs: [
       {
         question: 'How often are rates updated?',
-        answer: 'Rates are updated every hour to ensure you have the most accurate conversion data available.'
+        answer: 'Providers typically update daily on working days. The converter displays the source and date; actual bank rates and fees may differ.'
       }
     ],
-    longContent: 'The <a href="/tools/currency-converter" class="underline hover:text-blue-200">Real-Time Currency Converter</a> is your go-to tool for global money conversion. Whether you are shopping online from a foreign store or planning your next international trip, our tool provides instant and accurate exchange rates for over 150 currencies.'
+    steps: [
+      {
+        "title": "Prepare your input",
+        "description": "Enter the amount"
+      },
+      {
+        "title": "Set your options",
+        "description": "Select the source and destination currencies"
+      },
+      {
+        "title": "Review the result",
+        "description": "Review the available exchange rate and estimated result."
+      }
+    ],
+    longContent: 'The <a href="/tools/currency-converter" class="underline hover:text-blue-200">Currency Converter</a> is your go-to tool for global money conversion. Whether you are shopping online from a foreign store or planning your next international trip, our tool estimates conversions between ten major currencies when provider data is available. Rates are indicative, not trading quotes.'
   },
   {
     id: 'currency-denomination',
@@ -2498,8 +3050,8 @@ export const TOOLS: Tool[] = [
     category: 'finance-tools',
     isNew: true,
     seo: {
-      title: 'Free Currency Denomination Calculator - Cash Counter',
-      description: 'Calculate total cash value easily. Supports multiple currencies and custom denominations. Perfect for businesses and cash handling.',
+      title: "Currency Denomination Calculator – Count Cash",
+      description: "Enter quantities of notes and coins by denomination to calculate a cash total for cash handling and reconciliation.",
       keywords: ['denomination calculator', 'cash counter', 'money counter', 'currency calculator', 'cash management'],
     },
     features: [
@@ -2524,6 +3076,20 @@ export const TOOLS: Tool[] = [
         answer: 'Yes, you can add or remove denominations to match your specific currency or needs.'
       }
     ],
+    steps: [
+      {
+        "title": "Prepare your input",
+        "description": "Select the currency or denomination set"
+      },
+      {
+        "title": "Set your options",
+        "description": "Enter the quantity of each note and coin"
+      },
+      {
+        "title": "Review the result",
+        "description": "Review the calculated total against your cash count."
+      }
+    ],
     longContent: 'Tired of counting cash manually? Our <a href="/tools/currency-denomination" class="underline hover:text-blue-200">Currency Denomination Calculator</a> simplifies the process. Just enter the count for each note or coin, and the tool instantly calculates the total value, providing a clear breakdown for your records.'
   },
   {
@@ -2536,8 +3102,8 @@ export const TOOLS: Tool[] = [
     category: 'finance-tools',
     isNew: true,
     seo: {
-      title: 'Free SIP Calculator - Mutual Fund Investment Projections',
-      description: 'Calculate the future value of your SIP investments. Compare step-up SIPs and inflation-adjusted returns. Free online investment tool.',
+      title: "SIP Calculator – Estimate Investment Growth",
+      description: "Estimate the future value of recurring investments using your contribution amount, duration and assumed return. Returns are not guaranteed.",
       keywords: ['sip calculator', 'mutual fund calculator', 'investment planner', 'wealth generator', 'step-up sip'],
     },
     features: [
@@ -2562,6 +3128,20 @@ export const TOOLS: Tool[] = [
         answer: 'A Step-up SIP allows you to increase your monthly investment amount by a fixed percentage or amount every year as your income grows.'
       }
     ],
+    steps: [
+      {
+        "title": "Prepare your input",
+        "description": "Enter the contribution and investment duration"
+      },
+      {
+        "title": "Set your options",
+        "description": "Set an assumed annual return and optional adjustments"
+      },
+      {
+        "title": "Review the result",
+        "description": "Review the projection and compare assumptions."
+      }
+    ],
     longContent: 'The <a href="/tools/sip-calculator" class="underline hover:text-blue-200">SIP Investment Calculator</a> helps you visualize the power of compounding. By investing a fixed amount regularly in mutual funds, you can build significant wealth over time. Our tool provides detailed projections, including the impact of inflation and annual step-ups.'
   },
   {
@@ -2574,8 +3154,8 @@ export const TOOLS: Tool[] = [
     category: 'finance-tools',
     isNew: true,
     seo: {
-      title: 'Advanced Loan Calculator - Detailed Amortization Schedule',
-      description: 'Calculate EMI, total interest, and amortization schedule instantly with our advanced loan calculator.',
+      title: "Loan Calculator – EMI and Amortization Schedule",
+      description: "Estimate monthly loan repayments and total interest, and inspect how payments change the outstanding balance over time.",
       keywords: ['loan calculator', 'mortgage calculator', 'amortization schedule', 'loan comparison', 'debt planner'],
     },
     features: [
@@ -2600,6 +3180,20 @@ export const TOOLS: Tool[] = [
         answer: 'An amortization schedule is a table detailing each periodic payment on a loan, showing the amount of principal and interest that make up each payment.'
       }
     ],
+    steps: [
+      {
+        "title": "Prepare your input",
+        "description": "Enter the loan amount, rate and term"
+      },
+      {
+        "title": "Set your options",
+        "description": "Adjust any available extra-payment options"
+      },
+      {
+        "title": "Review the result",
+        "description": "Review the estimated repayment schedule and cost."
+      }
+    ],
     longContent: 'Take full control of your debt with the <a href="/tools/advanced-loan-calculator" class="underline hover:text-blue-200">Advanced Loan Calculator</a>. Beyond just calculating EMIs, this tool provides a complete month-by-month breakdown of your loan, helping you see exactly how much interest you are paying and how extra payments can shorten your tenure.'
   },
   {
@@ -2612,8 +3206,8 @@ export const TOOLS: Tool[] = [
     category: 'finance-tools',
     isNew: true,
     seo: {
-      title: 'Free Online Percentage Calculator - Increase & Decrease',
-      description: 'Calculate percentages easily. Find percentage of a value, percentage change, and percentage difference. Free online math tool.',
+      title: "Percentage Calculator – Percent Change and Difference",
+      description: "Calculate a percentage of a value, percentage change, difference or reverse percentage using the appropriate calculation mode.",
       keywords: ['percentage calculator', 'percent change', 'percentage increase', 'math tool', 'discount calculator'],
     },
     features: [
@@ -2638,6 +3232,20 @@ export const TOOLS: Tool[] = [
         answer: 'Subtract the original value from the new value, divide by the original value, and multiply by 100.'
       }
     ],
+    steps: [
+      {
+        "title": "Prepare your input",
+        "description": "Choose the percentage calculation mode"
+      },
+      {
+        "title": "Set your options",
+        "description": "Enter the values requested"
+      },
+      {
+        "title": "Review the result",
+        "description": "Review the result and check the selected mode."
+      }
+    ],
     longContent: 'The <a href="/tools/percentage-calculator" class="underline hover:text-blue-200">Percentage Calculator</a> is a versatile tool for everyday math. Whether you are calculating a tip at a restaurant, a discount during a sale, or a year-over-year growth rate for your business, this tool provides instant and accurate results.'
   },
   {
@@ -2650,8 +3258,8 @@ export const TOOLS: Tool[] = [
     category: 'finance-tools',
     isNew: true,
     seo: {
-      title: 'Free Inflation Calculator - Purchasing Power Over Time',
-      description: 'See how the value of money has changed over the years. Calculate inflation-adjusted prices and purchasing power loss.',
+      title: "Inflation Calculator – Estimate Purchasing Power",
+      description: "Estimate how prices or purchasing power may change over a period using an assumed inflation rate. Compare different scenarios.",
       keywords: ['inflation calculator', 'purchasing power', 'money value over time', 'inflation adjustment', 'economic tool'],
     },
     features: [
@@ -2676,6 +3284,20 @@ export const TOOLS: Tool[] = [
         answer: 'Inflation is the rate at which the general level of prices for goods and services is rising, and, subsequently, purchasing power is falling.'
       }
     ],
+    steps: [
+      {
+        "title": "Prepare your input",
+        "description": "Enter the starting amount"
+      },
+      {
+        "title": "Set your options",
+        "description": "Set the period and inflation assumption"
+      },
+      {
+        "title": "Review the result",
+        "description": "Compare the estimated value and purchasing power."
+      }
+    ],
     longContent: 'Understand the real impact of rising prices with our <a href="/tools/inflation-calculator" class="underline hover:text-blue-200">Inflation Calculator</a>. By adjusting for inflation, you can see what a certain amount of money from the past would be worth today, or project how much you will need in the future to maintain your current lifestyle.'
   },
   {
@@ -2688,8 +3310,8 @@ export const TOOLS: Tool[] = [
     category: 'pdf-tools',
     isNew: true,
     seo: {
-      title: 'Free Online PDF to PNG Converter - High Quality Images',
-      description: 'Convert PDF to PNG online for free. Extract pages as high-quality PNG images. No file upload, 100% secure client-side processing.',
+      title: "PDF to PNG Converter – Export PDF Pages",
+      description: "Convert PDF pages into PNG images for sharing or editing. Select the pages and view the generated image files.",
       keywords: ['pdf to png', 'convert pdf to png', 'extract images from pdf', 'pdf to image converter'],
     },
     features: [
@@ -2715,6 +3337,20 @@ export const TOOLS: Tool[] = [
         answer: 'Yes, all processing happens in your browser. Your files are never uploaded to any server.'
       }
     ],
+    steps: [
+      {
+        "title": "Prepare your input",
+        "description": "Choose a PDF document"
+      },
+      {
+        "title": "Set your options",
+        "description": "Select the required page range and settings"
+      },
+      {
+        "title": "Review the result",
+        "description": "Convert pages and download the PNG images."
+      }
+    ],
     longContent: 'Our <a href="/tools/pdf-to-png" class="underline hover:text-blue-200">PDF to PNG converter</a> allows you to transform your PDF documents into high-quality image files. Whether you need to share a single page on social media or extract all pages for a presentation, our tool provides a fast and secure way to do it without compromising your privacy.'
   },
   {
@@ -2727,8 +3363,8 @@ export const TOOLS: Tool[] = [
     category: 'pdf-tools',
     isNew: true,
     seo: {
-      title: 'Free Online PDF to JPG Converter - Optimized Images',
-      description: 'Convert PDF to JPG online for free. Adjust quality settings and extract pages as JPG images. Fast, secure, and client-side.',
+      title: "PDF to JPG Converter – Convert PDF Pages to Images",
+      description: "Export PDF pages as JPG images with available quality settings. Select the pages and download the generated JPEG files.",
       keywords: ['pdf to jpg', 'convert pdf to jpg', 'pdf to jpeg', 'online pdf converter'],
     },
     features: [
@@ -2754,6 +3390,20 @@ export const TOOLS: Tool[] = [
         answer: 'Yes, you can select between low, medium, and high quality to balance file size and clarity.'
       }
     ],
+    steps: [
+      {
+        "title": "Prepare your input",
+        "description": "Choose a PDF document"
+      },
+      {
+        "title": "Set your options",
+        "description": "Select page range and image quality"
+      },
+      {
+        "title": "Review the result",
+        "description": "Convert and download the JPG results."
+      }
+    ],
     longContent: 'Transform your PDF files into universally compatible JPG images with our <a href="/tools/pdf-to-jpg" class="underline hover:text-blue-200">PDF to JPG tool</a>. This tool is perfect for when you need smaller file sizes for web use or email while maintaining control over the final image quality.'
   },
   {
@@ -2766,8 +3416,8 @@ export const TOOLS: Tool[] = [
     category: 'pdf-tools',
     isNew: true,
     seo: {
-      title: 'Free Online PDF Reader - View & Search PDF Documents',
-      description: 'Read PDF files online for free. Features include page navigation, zoom, search, and dark mode. 100% secure and private.',
+      title: "Online PDF Reader – View PDF Documents",
+      description: "Open and read a PDF document in your browser. Navigate its pages and use available viewing controls without installing a reader.",
       keywords: ['pdf reader', 'view pdf online', 'pdf viewer', 'search pdf text', 'online document reader'],
     },
     features: [
@@ -2793,6 +3443,20 @@ export const TOOLS: Tool[] = [
         answer: 'Yes, you can search for specific text strings within your PDF document.'
       }
     ],
+    steps: [
+      {
+        "title": "Prepare your input",
+        "description": "Choose a PDF to open"
+      },
+      {
+        "title": "Set your options",
+        "description": "Navigate through the pages"
+      },
+      {
+        "title": "Review the result",
+        "description": "Adjust the zoom or view options as needed."
+      }
+    ],
     longContent: 'Experience a seamless reading experience with our <a href="/tools/pdf-reader" class="underline hover:text-blue-200">Online PDF Reader</a>. Designed for speed and ease of use, it provides all the essential features of a desktop viewer right in your browser, including full-text search and a comfortable dark mode for late-night reading.'
   },
   {
@@ -2805,8 +3469,8 @@ export const TOOLS: Tool[] = [
     category: 'pdf-tools',
     isNew: true,
     seo: {
-      title: 'Free Online PDF Page Counter - Check PDF Page Count',
-      description: 'Count PDF pages instantly online. Get total page count, file size, and basic metadata without uploading your file.',
+      title: "PDF Page Counter – Check Number of Pages",
+      description: "Find the page count of a PDF and inspect available basic file information. Useful for checking documents before sharing or printing.",
       keywords: ['pdf page counter', 'count pdf pages', 'check pdf length', 'pdf metadata viewer'],
     },
     features: [
@@ -2832,6 +3496,20 @@ export const TOOLS: Tool[] = [
         answer: 'It is nearly instant, as it only reads the necessary header information from your PDF file.'
       }
     ],
+    steps: [
+      {
+        "title": "Prepare your input",
+        "description": "Choose a PDF file"
+      },
+      {
+        "title": "Set your options",
+        "description": "Wait for the document information"
+      },
+      {
+        "title": "Review the result",
+        "description": "Review the reported number of pages."
+      }
+    ],
     longContent: 'Need to know how many pages are in a PDF without opening it? Our <a href="/tools/pdf-page-counter" class="underline hover:text-blue-200">PDF Page Counter</a> provides the answer in milliseconds. It also displays the file size and other basic information, making it an essential tool for quick document audits.'
   },
   {
@@ -2844,8 +3522,8 @@ export const TOOLS: Tool[] = [
     category: 'pdf-tools',
     isNew: true,
     seo: {
-      title: 'Free Online PDF Page Rotator - Rotate PDF Pages Fast',
-      description: 'Rotate PDF pages 90, 180, or 270 degrees online for free. Apply to specific pages or the whole document. 100% secure.',
+      title: "Rotate PDF Pages Online – Change Orientation",
+      description: "Rotate selected PDF pages or an entire document to the desired orientation and download the modified PDF.",
       keywords: ['rotate pdf', 'turn pdf pages', 'pdf orientation fixer', 'online pdf editor'],
     },
     features: [
@@ -2871,6 +3549,20 @@ export const TOOLS: Tool[] = [
         answer: 'Yes, you can specify a single page or a range of pages to rotate.'
       }
     ],
+    steps: [
+      {
+        "title": "Prepare your input",
+        "description": "Open the PDF document"
+      },
+      {
+        "title": "Set your options",
+        "description": "Choose the pages and rotation angle"
+      },
+      {
+        "title": "Review the result",
+        "description": "Apply rotation and check the downloaded document."
+      }
+    ],
     longContent: 'Fix oriented issues in your documents with our <a href="/tools/pdf-page-rotator" class="underline hover:text-blue-200">PDF Page Rotator</a>. Whether you have a single page that was scanned sideways or an entire document that needs a 180-degree flip, our tool makes it simple and secure to get the right orientation.'
   },
   {
@@ -2883,8 +3575,8 @@ export const TOOLS: Tool[] = [
     category: 'utilities',
     isNew: true,
     seo: {
-      title: 'Free Online UUID Generator - Generate v4 UUIDs Instantly',
-      description: 'Generate unique UUIDs (v1, v4, v3, v5) online for free. Support for bulk generation, multiple versions, and instant copy. 100% secure.',
+      title: "UUID Generator – Generate Unique Identifier Values",
+      description: "Generate UUIDs for development and testing using available versions. Set the quantity and copy the generated identifiers.",
       keywords: ['uuid generator', 'guid generator', 'generate uuid v4', 'online unique id maker', 'bulk uuid generator'],
     },
     features: [
@@ -2914,6 +3606,20 @@ export const TOOLS: Tool[] = [
         answer: 'Yes, UUID v4 is generated using random or pseudo-random numbers, providing a extremely high degree of uniqueness.'
       }
     ],
+    steps: [
+      {
+        "title": "Prepare your input",
+        "description": "Choose an available UUID version"
+      },
+      {
+        "title": "Set your options",
+        "description": "Set the number of identifiers"
+      },
+      {
+        "title": "Review the result",
+        "description": "Generate and copy the values."
+      }
+    ],
     longContent: 'Our <a href="/tools/uuid-generator" class="underline hover:text-blue-200">UUID Generator</a> is a professional tool for developers who need reliable unique identifiers. Whether you need a single v4 UUID for a test case or a hundred v1 IDs for a migration script, our tool provides them instantly. Everything is generated in your browser, ensuring your IDs are never exposed to any server.'
   },
   {
@@ -2926,8 +3632,8 @@ export const TOOLS: Tool[] = [
     category: 'utilities',
     isNew: true,
     seo: {
-      title: 'Free Online Regex Tester - Test Regular Expressions Live',
-      description: 'Test and debug regular expressions online with real-time highlighting and match details. Supports all JS regex flags. Free and secure.',
+      title: "Regex Tester Online – Check Regular Expressions",
+      description: "Test JavaScript regular expressions against sample text. Set flags, inspect matches and revise the pattern as needed.",
       keywords: ['regex tester', 'regular expression debugger', 'online regex tool', 'regex highlighter', 'javascript regex test'],
     },
     features: [
@@ -2953,6 +3659,20 @@ export const TOOLS: Tool[] = [
         answer: 'This tool uses the native JavaScript RegExp engine, making it perfect for web developers.'
       }
     ],
+    steps: [
+      {
+        "title": "Prepare your input",
+        "description": "Enter a regular expression"
+      },
+      {
+        "title": "Set your options",
+        "description": "Select applicable flags and paste sample text"
+      },
+      {
+        "title": "Review the result",
+        "description": "Review matches and adjust the pattern."
+      }
+    ],
     longContent: 'The <a href="/tools/regex-tester" class="underline hover:text-blue-200">Regex Tester</a> provides a powerful environment for building and debugging regular expressions. With live highlighting and detailed match breakdowns, you can ensure your patterns work exactly as intended before implementing them in your code.'
   },
   {
@@ -2965,8 +3685,8 @@ export const TOOLS: Tool[] = [
     category: 'utilities',
     isNew: true,
     seo: {
-      title: 'Free Online URL Encoder & Decoder - Percent Encoding Tool',
-      description: 'Encode or decode URLs and strings online for free. Convert special characters to percent-encoded format. Fast and secure.',
+      title: "URL Encoder and Decoder – Percent Encoding",
+      description: "Encode text for URL components or decode percent-encoded strings. Review the conversion before using it in a link.",
       keywords: ['url encoder', 'url decoder', 'percent encoding', 'uri component converter', 'online url tool'],
     },
     features: [
@@ -2992,6 +3712,20 @@ export const TOOLS: Tool[] = [
         answer: 'URLs can only contain certain characters. Encoding ensures that special characters like spaces or symbols are safely transmitted.'
       }
     ],
+    steps: [
+      {
+        "title": "Prepare your input",
+        "description": "Choose encode or decode"
+      },
+      {
+        "title": "Set your options",
+        "description": "Enter the URL component or text"
+      },
+      {
+        "title": "Review the result",
+        "description": "Review and copy the converted string."
+      }
+    ],
     longContent: 'Our <a href="/tools/url-encoder-decoder" class="underline hover:text-blue-200">URL Encoder / Decoder</a> is an essential utility for web developers. It handles percent-encoding for URI components, ensuring your data is correctly formatted for the web. Like all Sohelix tools, it runs entirely in your browser.'
   },
   {
@@ -3004,8 +3738,8 @@ export const TOOLS: Tool[] = [
     category: 'utilities',
     isNew: true,
     seo: {
-      title: 'Free CSV to JSON Converter - Online Data Conversion',
-      description: 'Convert CSV files to JSON format online for free. Includes table preview, automatic header detection, and JSON export. 100% secure.',
+      title: "CSV to JSON Converter – Convert Tabular Data",
+      description: "Convert CSV data into JSON for development and data workflows. Review the parsed rows and headings, then export or copy the output.",
       keywords: ['csv to json', 'convert csv to json', 'csv parser', 'online data converter', 'csv to json table'],
     },
     features: [
@@ -3031,6 +3765,20 @@ export const TOOLS: Tool[] = [
         answer: 'Yes, our tool uses high-performance parsing to handle large CSV files efficiently in your browser.'
       }
     ],
+    steps: [
+      {
+        "title": "Prepare your input",
+        "description": "Paste or choose CSV data"
+      },
+      {
+        "title": "Set your options",
+        "description": "Check the detected columns and options"
+      },
+      {
+        "title": "Review the result",
+        "description": "Convert and review the JSON structure."
+      }
+    ],
     longContent: 'The <a href="/tools/csv-to-json" class="underline hover:text-blue-200">CSV to JSON Converter</a> makes data transformation simple. Paste your CSV or upload a file to see an instant table preview and get the formatted JSON output. It is perfect for developers who need to clean and convert data for their applications.'
   },
   {
@@ -3043,8 +3791,8 @@ export const TOOLS: Tool[] = [
     category: 'utilities',
     isNew: true,
     seo: {
-      title: 'Free JSON to CSV Converter - Online Data Export',
-      description: 'Convert JSON data to CSV format online for free. Support for nested objects, table preview, and CSV download. Secure and fast.',
+      title: "JSON to CSV Converter – Export Tabular Data",
+      description: "Convert JSON records into CSV for spreadsheets and data workflows. Check the resulting columns and download or copy your output.",
       keywords: ['json to csv', 'convert json to csv', 'json to spreadsheet', 'online json converter', 'json to excel'],
     },
     features: [
@@ -3070,6 +3818,20 @@ export const TOOLS: Tool[] = [
         answer: 'Yes, the tool automatically handles both single objects and arrays of objects.'
       }
     ],
+    steps: [
+      {
+        "title": "Prepare your input",
+        "description": "Enter JSON data"
+      },
+      {
+        "title": "Set your options",
+        "description": "Review the detected records and columns"
+      },
+      {
+        "title": "Review the result",
+        "description": "Convert to CSV and check the resulting rows."
+      }
+    ],
     longContent: 'Our <a href="/tools/json-to-csv" class="underline hover:text-blue-200">JSON to CSV Converter</a> is the fastest way to turn your JSON data into a spreadsheet-ready format. Whether you are exporting data from a database or an API, this tool provides a clean CSV output instantly.'
   },
   {
@@ -3082,8 +3844,8 @@ export const TOOLS: Tool[] = [
     category: 'utilities',
     isNew: true,
     seo: {
-      title: 'Free Online HTML Minifier - Optimize HTML Code',
-      description: 'Minify and optimize your HTML code online for free. Remove comments, whitespace, and unnecessary attributes to boost performance.',
+      title: "HTML Minifier – Reduce HTML File Size",
+      description: "Minify HTML by removing eligible whitespace and comments. Compare the original and minified output, then test before publishing.",
       keywords: ['html minifier', 'compress html', 'optimize html', 'html compressor', 'online code optimizer'],
     },
     features: [
@@ -3109,6 +3871,20 @@ export const TOOLS: Tool[] = [
         answer: 'No, minification only removes unnecessary characters. Your HTML will function exactly the same but load faster.'
       }
     ],
+    steps: [
+      {
+        "title": "Prepare your input",
+        "description": "Paste the HTML source"
+      },
+      {
+        "title": "Set your options",
+        "description": "Select available minification options"
+      },
+      {
+        "title": "Review the result",
+        "description": "Minify and test the result in its intended page."
+      }
+    ],
     longContent: 'The <a href="/tools/html-minifier" class="underline hover:text-blue-200">HTML Minifier</a> is a powerful tool for web performance optimization. By removing comments, extra spaces, and redundant attributes, you can significantly reduce the size of your HTML files, leading to faster load times and better user experience.'
   },
   {
@@ -3121,8 +3897,8 @@ export const TOOLS: Tool[] = [
     category: 'utilities',
     isNew: true,
     seo: {
-      title: 'Free Online CSS Minifier - Compress CSS Code',
-      description: 'Minify and optimize your CSS code online for free. Remove comments and whitespace to reduce file size and speed up your site.',
+      title: "CSS Minifier – Compress Stylesheet Code",
+      description: "Minify CSS source for web projects. Review the output and size change, then test that styling behaves as expected.",
       keywords: ['css minifier', 'compress css', 'optimize css', 'css compressor', 'online style optimizer'],
     },
     features: [
@@ -3148,6 +3924,20 @@ export const TOOLS: Tool[] = [
         answer: 'Yes, minification is a standard practice in web development to improve performance without changing functionality.'
       }
     ],
+    steps: [
+      {
+        "title": "Prepare your input",
+        "description": "Paste the CSS source"
+      },
+      {
+        "title": "Set your options",
+        "description": "Select any available formatting options"
+      },
+      {
+        "title": "Review the result",
+        "description": "Minify and test the resulting stylesheet."
+      }
+    ],
     longContent: 'Our <a href="/tools/css-minifier" class="underline hover:text-blue-200">CSS Minifier</a> takes your stylesheets and strips away all non-essential characters. This results in a much smaller file that browsers can download and parse more quickly, giving your website a performance boost.'
   },
   {
@@ -3160,8 +3950,8 @@ export const TOOLS: Tool[] = [
     category: 'utilities',
     isNew: true,
     seo: {
-      title: 'Free Online JavaScript Minifier - Compress JS Code',
-      description: 'Minify and optimize your JavaScript code online for free. Uses Terser for advanced compression and variable mangling.',
+      title: "JavaScript Minifier – Compress JS Code",
+      description: "Minify JavaScript source with available compression options. Review the size change and test behavior before deploying the code.",
       keywords: ['js minifier', 'javascript compressor', 'minify js', 'terser online', 'optimize javascript'],
     },
     features: [
@@ -3187,6 +3977,20 @@ export const TOOLS: Tool[] = [
         answer: 'Terser is the industry-standard JavaScript minifier used by tools like Webpack and Vite.'
       }
     ],
+    steps: [
+      {
+        "title": "Prepare your input",
+        "description": "Paste the JavaScript source"
+      },
+      {
+        "title": "Set your options",
+        "description": "Select compression options"
+      },
+      {
+        "title": "Review the result",
+        "description": "Minify and test the result before deployment."
+      }
+    ],
     longContent: 'The <a href="/tools/js-minifier" class="underline hover:text-blue-200">JavaScript Minifier</a> uses advanced compression algorithms to shrink your JS files. By mangling variable names and removing dead code, it ensures your scripts are as small and fast as possible.'
   },
   {
@@ -3199,8 +4003,8 @@ export const TOOLS: Tool[] = [
     category: 'utilities',
     isNew: true,
     seo: {
-      title: 'Free Online Color Converter - HEX to RGB & HSL',
-      description: 'Convert color codes between HEX, RGB, and HSL formats online for free. Includes color preview and history. Perfect for designers.',
+      title: "Color Code Converter – HEX, RGB and HSL",
+      description: "Convert color values between HEX, RGB and HSL and inspect a preview for web design or graphics projects.",
       keywords: ['color converter', 'hex to rgb', 'rgb to hsl', 'color code finder', 'design utility'],
     },
     features: [
@@ -3226,6 +4030,20 @@ export const TOOLS: Tool[] = [
         answer: 'HSL stands for Hue, Saturation, and Lightness, and is often more intuitive for designers than RGB.'
       }
     ],
+    steps: [
+      {
+        "title": "Prepare your input",
+        "description": "Enter a supported color value"
+      },
+      {
+        "title": "Set your options",
+        "description": "Review the converted color formats"
+      },
+      {
+        "title": "Review the result",
+        "description": "Copy the code you need."
+      }
+    ],
     longContent: 'Our <a href="/tools/color-converter" class="underline hover:text-blue-200">Color Code Converter</a> is a simple but powerful tool for anyone working with digital colors. It provides instant conversions between the most common web color formats, helping you maintain consistency across your projects.'
   },
   {
@@ -3238,8 +4056,8 @@ export const TOOLS: Tool[] = [
     category: 'pdf-tools',
     isNew: true,
     seo: {
-      title: 'Free PDF to Text Converter - Extract Text From PDF Online',
-      description: 'Extract text from PDF files online for free. Supports multi-page PDFs, custom page ranges, and instant .txt download. No upload required.',
+      title: "PDF to Text Converter – Extract Document Text",
+      description: "Extract available text from PDF pages into a readable result. Check the output carefully, especially for scanned or complex documents.",
       keywords: ['free pdf to text converter', 'extract text from pdf online', 'pdf to txt', 'convert pdf to text', 'pdf text extractor'],
     },
     features: [
@@ -3281,6 +4099,20 @@ export const TOOLS: Tool[] = [
       {
         question: 'Will it preserve the layout?',
         answer: 'The tool extracts plain text while attempting to maintain basic line structures. Complex tables and multi-column layouts may vary.'
+      }
+    ],
+    steps: [
+      {
+        "title": "Prepare your input",
+        "description": "Choose a PDF"
+      },
+      {
+        "title": "Set your options",
+        "description": "Select relevant pages if offered"
+      },
+      {
+        "title": "Review the result",
+        "description": "Extract and review the text before copying or downloading."
       }
     ],
     longContent: `
@@ -3328,8 +4160,8 @@ export const TOOLS: Tool[] = [
     category: 'pdf-tools',
     isNew: true,
     seo: {
-      title: 'Free PDF Metadata Viewer - Extract PDF Info Online',
-      description: 'View and extract PDF metadata online. Discover author, creator, version, and security info. Free, private, and no upload required.',
+      title: "PDF Metadata Viewer – Inspect Document Properties",
+      description: "Inspect available PDF document properties such as title, author and dates. Review the metadata reported by the file.",
       keywords: ['pdf metadata viewer', 'check pdf author', 'extract pdf info', 'pdf properties viewer', 'view pdf hidden data'],
     },
     features: [
@@ -3362,6 +4194,20 @@ export const TOOLS: Tool[] = [
       {
         question: 'Is it safe to upload sensitive PDFs?',
         answer: 'Your files are NOT uploaded. Our tool reads the metadata directly in your browser, so your documents never leave your computer.'
+      }
+    ],
+    steps: [
+      {
+        "title": "Prepare your input",
+        "description": "Choose a PDF file"
+      },
+      {
+        "title": "Set your options",
+        "description": "Wait for the available document properties"
+      },
+      {
+        "title": "Review the result",
+        "description": "Review or export the metadata if available."
       }
     ],
     longContent: `
@@ -3406,8 +4252,8 @@ export const TOOLS: Tool[] = [
     category: 'image-tools',
     isNew: true,
     seo: {
-      title: 'Free Image to Text OCR - Online OCR Converter',
-      description: 'Convert JPG, PNG, and WebP images to text online. High accuracy OCR with support for 10+ languages. Extract text from images instantly and free.',
+      title: "Image to Text Converter – Online OCR",
+      description: "Extract text from an image using optical character recognition. Choose the recognition language and review the extracted text for errors.",
       keywords: ['ocr image to text', 'extract text from image', 'online ocr free', 'img to text', 'jpg to word text'],
     },
     features: [
@@ -3445,6 +4291,20 @@ export const TOOLS: Tool[] = [
       {
         question: 'Can it recognize handwriting?',
         answer: 'Handwriting recognition is complex. Our tool works best with typed or printed text. Clear handwriting may work, but accuracy varies.'
+      }
+    ],
+    steps: [
+      {
+        "title": "Prepare your input",
+        "description": "Choose an image with legible text"
+      },
+      {
+        "title": "Set your options",
+        "description": "Select the recognition language if available"
+      },
+      {
+        "title": "Review the result",
+        "description": "Run OCR and proofread the extracted text."
       }
     ],
     longContent: `
@@ -3489,8 +4349,8 @@ export const TOOLS: Tool[] = [
     category: 'image-tools',
     isNew: true,
     seo: {
-      title: 'Free Image to Word Converter - Convert Image to DOCX Online',
-      description: 'Convert images to Word documents for free. High accuracy OCR conversion to professional .docx format. Combine multiple images into one Word file.',
+      title: "Image to Word Converter – OCR to DOCX",
+      description: "Extract text from images into a Word document using OCR. Review recognition accuracy and formatting after conversion.",
       keywords: ['convert image to word', 'image to docx online', 'jpg to word free', 'png to word editable', 'ocr image to word'],
     },
     features: [
@@ -3523,6 +4383,20 @@ export const TOOLS: Tool[] = [
       {
         question: 'Is my data safe?',
         answer: 'Yes, like all Sohelix tools, the conversion happens in your browser. No data is sent to our servers.'
+      }
+    ],
+    steps: [
+      {
+        "title": "Prepare your input",
+        "description": "Choose the image or images"
+      },
+      {
+        "title": "Set your options",
+        "description": "Select available OCR settings"
+      },
+      {
+        "title": "Review the result",
+        "description": "Convert to DOCX and proofread the document."
       }
     ],
     longContent: `
@@ -3567,8 +4441,8 @@ export const TOOLS: Tool[] = [
     category: 'utilities',
     isNew: true,
     seo: {
-      title: 'Free Base64 to Image Converter - Decode Base64 Online',
-      description: 'Decode Base64 strings into images instantly. Free online tool to convert base64 to JPG, PNG, and SVG. Supports auto-detection and live preview.',
+      title: "Base64 to Image Converter – Decode and Preview",
+      description: "Decode a Base64 image string into an image preview. Check the result and download the decoded file when supported.",
       keywords: ['base64 to image', 'decode base64 string', 'base64 to png', 'base64 to jpg', 'base64 to svg', 'online base64 decoder'],
     },
     features: [
@@ -3606,6 +4480,20 @@ export const TOOLS: Tool[] = [
       {
         question: 'Is my data secure?',
         answer: 'Yes. The decoding happens entirely within your browser window. Your base64 strings are never transmitted to any server.'
+      }
+    ],
+    steps: [
+      {
+        "title": "Prepare your input",
+        "description": "Paste a Base64 image string or data URL"
+      },
+      {
+        "title": "Set your options",
+        "description": "Review the decoded image preview"
+      },
+      {
+        "title": "Review the result",
+        "description": "Download the image if the conversion is valid."
       }
     ],
     longContent: `
@@ -3650,8 +4538,8 @@ export const TOOLS: Tool[] = [
     category: 'pdf-tools',
     isNew: true,
     seo: {
-      title: 'Free PDF to Word Converter Online - Convert PDF to DOCX Instantly',
-      description: 'Convert PDF to Word online for free with high accuracy. Our tool supports multi-page PDFs, OCR for scanned documents, and preserves formatting. No software required.',
+      title: "PDF to Word Converter – Convert PDF to DOCX",
+      description: "Convert a PDF into an editable Word document. Review extracted text, layout and any scanned pages for conversion limitations.",
       keywords: ['PDF to Word converter', 'free PDF to Word online', 'convert PDF to DOCX', 'PDF to Word without software', 'OCR PDF to Word', 'pdf to doc', 'online pdf converter'],
     },
     features: [
@@ -3699,15 +4587,29 @@ export const TOOLS: Tool[] = [
         answer: 'Yes, even if your PDF consists only of images, our OCR feature will detect and extract the text for you.'
       }
     ],
+    steps: [
+      {
+        "title": "Prepare your input",
+        "description": "Choose a PDF document"
+      },
+      {
+        "title": "Set your options",
+        "description": "Select available conversion settings"
+      },
+      {
+        "title": "Review the result",
+        "description": "Download the DOCX and check text and formatting."
+      }
+    ],
     longContent: `
       <div class="space-y-8">
         <section>
-          <h1 class="text-3xl font-bold text-gray-900 dark:text-white mb-6">Free PDF to Word Converter Online</h1>
-          <p class="text-lg text-gray-600 dark:text-gray-400 mb-6">Need to edit a PDF but don't know where to start? Our <strong>free PDF to Word converter online</strong> is the ultimate solution for turning static PDF documents into fully editable Microsoft Word (.docx) files. Whether you're working with simple text files or complex layouts, our browser-based tool ensures that your formatting is preserved, making the transition from PDF to Word seamless and efficient.</p>
+          <h2 class="text-3xl font-bold text-gray-900 dark:text-white mb-6">Convert PDF documents to editable Word files</h2>
+          <p class="text-lg text-gray-600 dark:text-gray-400 mb-6">Need to edit a PDF but don't know where to start? Our <strong>free PDF to Word converter online</strong> is the ultimate solution for turning static PDF documents into fully editable Microsoft Word (.docx) files. Whether you're working with simple text files or complex layouts, our browser-based tool extracts text and attempts to preserve structure. Complex layouts and scanned documents may require manual formatting corrections.</p>
           
           <div class="bg-blue-50 dark:bg-blue-900/10 p-6 rounded-2xl border border-blue-100 dark:border-blue-900/20 mb-8">
             <h2 class="text-xl font-bold text-blue-900 dark:text-blue-400 mb-3">What is a PDF to Word Converter?</h2>
-            <p class="text-gray-700 dark:text-gray-300">A PDF to Word converter is a specialized utility that analyzes the structure of a PDF file—including text, images, and layout—and reconstructs it within a Word document format. Unlike simple copy-pasting, which often loses formatting and alignment, our tool uses advanced algorithms to ensure that paragraphs, headings, and images stay exactly where they belong.</p>
+            <p class="text-gray-700 dark:text-gray-300">A PDF to Word converter is a specialized utility that analyzes the structure of a PDF file—including text, images, and layout—and reconstructs it within a Word document format. Unlike simple copy-pasting, which often loses formatting and alignment, conversion results vary with the source PDF; review paragraphs, headings, images and layout after export.</p>
           </div>
         </section>
 
@@ -3826,8 +4728,8 @@ export const TOOLS: Tool[] = [
     category: 'utilities',
     isNew: true,
     seo: {
-      title: 'Free Random Number Generator - Generate Random Numbers Online',
-      description: 'Generate random numbers instantly. Custom ranges, secure algorithms, and zero predictable patterns. Free online RNG tool.',
+      title: "Random Number Generator – Custom Number Range",
+      description: "Generate random numbers within a chosen range. Set the count and use the available uniqueness option for your needs.",
       keywords: ['random number generator', 'rng online', 'generate random number', 'custom range rng', 'picker wheel alternate'],
     },
     features: [
@@ -3856,6 +4758,20 @@ export const TOOLS: Tool[] = [
         answer: 'This version focuses on integer generation, but stay tuned for updates supporting floating-point results.'
       }
     ],
+    steps: [
+      {
+        "title": "Prepare your input",
+        "description": "Set the minimum and maximum values"
+      },
+      {
+        "title": "Set your options",
+        "description": "Choose the number of results and duplicate preference"
+      },
+      {
+        "title": "Review the result",
+        "description": "Generate and review the numbers."
+      }
+    ],
     longContent: 'Our <a href="/tools/random-number-generator" class="underline hover:text-blue-200">Random Number Generator</a> provides a clean and simple interface for all your randomness needs. Whether you need a single number between 1 and 100 or a list of 50 unique numbers for a lottery, our tool handles it with ease.'
   },
   {
@@ -3868,8 +4784,8 @@ export const TOOLS: Tool[] = [
     category: 'pdf-tools',
     isNew: true,
     seo: {
-      title: 'Compress PDF Online - Reduce PDF Size Without Losing Quality',
-      description: 'Shrink your PDF files for easier emailing and faster uploading. High quality compression, 100% private, and works in your browser.',
+      title: "Compress PDF Online – Reduce Document Size",
+      description: "Reduce PDF file size with available compression settings. Compare file sizes and check the document quality after processing.",
       keywords: ['compress pdf', 'reduce pdf size', 'shrink pdf online', 'pdf optimizer free', 'small pdf'],
     },
     features: [
@@ -3898,6 +4814,20 @@ export const TOOLS: Tool[] = [
         answer: 'Since processing is client-side, the limit depends on your device memory. Most standard documents up to 50MB compress smoothly.'
       }
     ],
+    steps: [
+      {
+        "title": "Prepare your input",
+        "description": "Choose the PDF file"
+      },
+      {
+        "title": "Set your options",
+        "description": "Select a compression setting"
+      },
+      {
+        "title": "Review the result",
+        "description": "Download the result and check readability and file size."
+      }
+    ],
     longContent: 'Use our <a href="/tools/compress-pdf" class="underline hover:text-blue-200">PDF Compressor</a> to optimize your documents for the web. By reducing redundant data and downsizing high-resolution images within the file, we can significantly cut the file size without compromising the readability of your content.'
   },
   {
@@ -3910,8 +4840,8 @@ export const TOOLS: Tool[] = [
     category: 'pdf-tools',
     isNew: true,
     seo: {
-      title: 'Unlock PDF Online - Remove Password Protection Easily',
-      description: 'Remove PDF passwords and restrictions for free. Access secured documents instantly. No file upload required, all processing is local.',
+      title: "Unlock PDF Online – Authorized PDF Access",
+      description: "Process a password-protected PDF that you own or have permission to modify, using the available password and protection settings.",
       keywords: ['unlock pdf', 'remove pdf password', 'pdf restriction remover', 'decrypt pdf online', 'free pdf unlocker'],
     },
     features: [
@@ -3934,6 +4864,20 @@ export const TOOLS: Tool[] = [
       {
         question: 'Does this tool "crack" unknown passwords?',
         answer: 'No, you must know the password to remove it. This tool is for authorized access only.'
+      }
+    ],
+    steps: [
+      {
+        "title": "Prepare your input",
+        "description": "Select a PDF you are authorized to modify"
+      },
+      {
+        "title": "Set your options",
+        "description": "Enter the correct password if required"
+      },
+      {
+        "title": "Review the result",
+        "description": "Process and check the resulting document."
       }
     ],
     longContent: 'Our <a href="/tools/unlock-pdf" class="underline hover:text-blue-200">Unlock PDF Tool</a> allows you to regain full control over your documents. If you have a password-protected file and want to remove the unlock prompt forever, just enter the password once here.'

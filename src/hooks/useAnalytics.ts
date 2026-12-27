@@ -6,6 +6,6 @@ export const useAnalytics = () => {
   const location = useLocation();
 
   useEffect(() => {
-    trackPageView(location.pathname + location.search);
+    trackPageView(location.pathname);
   }, [location]);
 };

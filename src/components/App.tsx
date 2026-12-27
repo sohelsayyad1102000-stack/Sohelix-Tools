@@ -2,10 +2,9 @@ import { useRoutes, useLocation, useNavigate } from 'react-router-dom';
 import { Navbar } from './Navbar';
 import { Footer } from './Footer';
 import { routes } from '../routes';
-import { AnimatePresence, motion } from 'motion/react';
-import { ClientOnly } from './ClientOnly';
 import { useAnalytics } from '../hooks/useAnalytics';
-import { useEffect } from 'react';
+import { Fragment, useEffect } from 'react';
+import { CookiePreferences } from './CookiePreferences';
 import { normalizeInternalLink } from '../lib/utils';
 
 export default function App() {
@@ -27,21 +26,13 @@ export default function App() {
 
   return (
     <div className="flex min-h-screen flex-col bg-gray-50 dark:bg-gray-950">
+      <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:bg-white focus:text-blue-700 focus:p-3">Skip to main content</a>
       <Navbar />
-      <main className="flex-1">
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.div
-            key={location.pathname}
-            initial={{ opacity: 0, x: 10 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: -10 }}
-            transition={{ duration: 0.2 }}
-          >
-            {content}
-          </motion.div>
-        </AnimatePresence>
+      <main id="main-content" className="flex-1 min-w-0 min-h-[calc(100vh-4rem)]">
+        <Fragment key={normalizeInternalLink(location.pathname)}>{content}</Fragment>
       </main>
       <Footer />
+      <CookiePreferences />
     </div>
   );
 }

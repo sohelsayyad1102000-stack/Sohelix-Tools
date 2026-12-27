@@ -1,21 +1,19 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
-import { Tool } from '../types';
-import { motion } from 'motion/react';
+import type { ToolSummary } from '../constants/directory';
 import { DynamicIcon } from './DynamicIcon';
 
 interface ToolCardProps {
-  tool: Tool;
+  tool: ToolSummary;
 }
 
 export const ToolCard = React.memo<ToolCardProps>(({ tool }) => {
   return (
-    <motion.div
-      whileHover={{ y: -8, shadow: "0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1)" }}
-      className="group relative flex flex-col overflow-hidden rounded-2xl border border-gray-100 bg-white p-6 transition-all hover:border-blue-200 dark:border-gray-800 dark:bg-gray-900 dark:hover:border-blue-900/50"
+    <div
+      className="group relative flex flex-col overflow-hidden rounded-2xl border border-gray-100 bg-white p-6 transition-all motion-safe:hover:-translate-y-2 hover:shadow-xl hover:border-blue-200 dark:border-gray-800 dark:bg-gray-900 dark:hover:border-blue-900/50"
     >
-      <Link to={`/tools/${tool.slug}/`} className="absolute inset-0 z-10" />
+      <Link to={`/tools/${tool.slug}/`} aria-label={tool.name} className="absolute inset-0 z-10" />
       
       <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-50 text-blue-600 transition-all group-hover:bg-blue-600 group-hover:text-white dark:bg-blue-900/20 dark:text-blue-400">
         <DynamicIcon name={tool.icon} className="h-7 w-7" />
@@ -41,6 +39,6 @@ export const ToolCard = React.memo<ToolCardProps>(({ tool }) => {
         </div>
         <div className="h-1.5 w-1.5 rounded-full bg-gray-200 dark:bg-gray-700 group-hover:bg-blue-600 dark:group-hover:bg-blue-400 transition-colors" />
       </div>
-    </motion.div>
+    </div>
   );
 });

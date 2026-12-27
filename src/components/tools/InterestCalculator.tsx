@@ -91,10 +91,10 @@ Rate: ${rate}% for ${time} years`;
   return (
     <article className="space-y-8">
       <header className="flex flex-col md:flex-row md:items-center justify-between gap-4 no-print">
-        <h1 className="text-3xl font-black text-gray-900 dark:text-white flex items-center gap-3">
+        <h2 className="text-3xl font-black text-gray-900 dark:text-white flex items-center gap-3">
           <Calculator className="h-8 w-8 text-blue-600" />
           {tool.title || 'Interest Calculator'}
-        </h1>
+        </h2>
         <div className="flex items-center gap-3">
           <select 
             value={currency} 
@@ -125,7 +125,7 @@ Rate: ${rate}% for ${time} years`;
 
       {/* Print Header */}
       <div className="hidden print:block text-center mb-8">
-        <h1 className="text-2xl font-black text-gray-900">{tool.title || 'Interest Calculator'} Report</h1>
+        <h2 className="text-2xl font-black text-gray-900">{tool.title || 'Interest Calculator'} Report</h2>
         <ClientOnly>
           <p className="text-gray-500">Generated on {new Date().toLocaleDateString()}</p>
         </ClientOnly>

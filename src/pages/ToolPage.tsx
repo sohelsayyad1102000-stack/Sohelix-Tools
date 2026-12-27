@@ -3,14 +3,16 @@ import { useParams, Link, useLocation } from 'react-router-dom';
 import { TOOLS } from '../constants/tools';
 import { CATEGORY_INFO } from '../constants/categories';
 import { SEO } from '../components/SEO';
+import { NotFound } from './NotFound';
+import { TOOL_GUIDES } from '../constants/toolGuides';
 import { RelatedTools } from '../components/RelatedTools';
 import { generateMeta } from '../lib/seo';
 import { cn, formatBytes } from '../lib/utils';
-import { 
-  Upload, 
-  Download, 
-  RefreshCcw, 
-  CheckCircle2, 
+import {
+  Upload,
+  Download,
+  RefreshCcw,
+  CheckCircle2,
   ChevronRight,
   Settings2,
   Trash2,
@@ -24,19 +26,7 @@ import {
   Calculator,
   Zap as ZapIcon
 } from 'lucide-react';
-import { motion } from 'motion/react';
 import { DynamicIcon } from '../components/DynamicIcon';
-import { 
-  compressImage, 
-  resizeImage, 
-  convertFormat, 
-  toBase64, 
-  rotateImage, 
-  blurImage, 
-  watermarkImage, 
-  cropImage
-} from '../lib/image-processing';
-
 // Heavy Tool Components - Dynamically Imported
 const CompressorTool = React.lazy(() => import('../components/tools/CompressorTool').then(m => ({ default: m.CompressorTool })));
 const CropperTool = React.lazy(() => import('../components/tools/CropperTool').then(m => ({ default: m.CropperTool })));
@@ -106,8 +96,6 @@ const CompressPDFTool = React.lazy(() => import('../components/tools/CompressPDF
 const UnlockPDFTool = React.lazy(() => import('../components/tools/UnlockPDFTool').then(m => ({ default: m.UnlockPDFTool })));
 const InterestCalculatorVariant = React.lazy(() => import('../components/tools/InterestCalculator').then(m => ({ default: m.InterestCalculator })));
 const EMICalculatorVariant = React.lazy(() => import('../components/tools/EMICalculator').then(m => ({ default: m.EMICalculator })));
-import JSZip from 'jszip';
-import FileSaver from 'file-saver';
 import { useLocalStorage } from '../hooks/useLocalStorage';
 import { useToolHistory } from '../hooks/useToolHistory';
 import { AnalyticsTracker } from '../components/AnalyticsTracker';
@@ -137,6 +125,8 @@ const ToolSkeleton = () => (
 export const ToolPage: React.FC<{ slug?: string }> = ({ slug: propSlug }) => {
   const { slug: paramSlug } = useParams<{ slug: string }>();
   const location = useLocation();
+  const [mounted, setMounted] = useState(false);
+  React.useEffect(() => setMounted(true), []);
   const slug = propSlug || paramSlug;
   const tool = TOOLS.find(t => t.slug === slug);
   const { addToHistory } = useToolHistory();
@@ -154,14 +144,14 @@ export const ToolPage: React.FC<{ slug?: string }> = ({ slug: propSlug }) => {
       });
     }
   }, [tool, addToHistory]);
-  
+
   const [files, setFiles] = useState<File[]>([]);
   const [previews, setPreviews] = useState<string[]>([]);
   const [isProcessing, setIsProcessing] = useState(false);
   const [progress, setProgress] = useState(0);
   const [results, setResults] = useState<{ blob: Blob | string; name: string; size: number; originalSize: number }[]>([]);
   const [error, setError] = useState<string | null>(null);
-  
+
   // Tool specific settings
   const [quality, setQuality] = useLocalStorage('tool-quality', 0.8);
   const [width, setWidth] = useLocalStorage<number | ''>('tool-width', '');
@@ -170,7 +160,7 @@ export const ToolPage: React.FC<{ slug?: string }> = ({ slug: propSlug }) => {
   const [rotationAngle, setRotationAngle] = useLocalStorage('tool-rotation', 90);
   const [blurAmount, setBlurAmount] = useLocalStorage('tool-blur', 5);
   const [autoDownload, setAutoDownload] = useLocalStorage('tool-autodownload', false);
-  
+
   // Crop settings
   const [cropX, setCropX] = useLocalStorage('tool-cropx', 10);
   const [cropY, setCropY] = useLocalStorage('tool-cropy', 10);
@@ -181,15 +171,15 @@ export const ToolPage: React.FC<{ slug?: string }> = ({ slug: propSlug }) => {
 
   const relatedTools = useMemo(() => {
     if (!tool) return [];
-    
+
     // Explicitly defined related tools
     if (tool.relatedTools && tool.relatedTools.length > 0) {
       const explicitRelated = TOOLS.filter(t => tool.relatedTools?.includes(t.id));
       if (explicitRelated.length > 0) {
         // If we have explicit ones, we can still fill up to 4 with category matches
-        const others = TOOLS.filter(t => 
-          t.id !== tool.id && 
-          t.category === tool.category && 
+        const others = TOOLS.filter(t =>
+          t.id !== tool.id &&
+          t.category === tool.category &&
           !tool.relatedTools?.includes(t.id)
         ).slice(0, 4 - explicitRelated.length);
         return [...explicitRelated, ...others];
@@ -206,7 +196,7 @@ export const ToolPage: React.FC<{ slug?: string }> = ({ slug: propSlug }) => {
       previews.forEach(url => URL.revokeObjectURL(url));
       results.forEach(res => {
         if (typeof res.blob !== 'string') {
-          // No direct way to clean up here if we don't store URLs, 
+          // No direct way to clean up here if we don't store URLs,
           // but we do create URLs in downloadAll.
         }
       });
@@ -217,7 +207,7 @@ export const ToolPage: React.FC<{ slug?: string }> = ({ slug: propSlug }) => {
     if (e.target.files) {
       const newFiles = Array.from(e.target.files) as File[];
       setFiles(prev => [...prev, ...newFiles]);
-      
+
       const newPreviews = newFiles.map(file => URL.createObjectURL(file));
       setPreviews(prev => [...prev, ...newPreviews]);
       setResults([]);
@@ -243,6 +233,7 @@ export const ToolPage: React.FC<{ slug?: string }> = ({ slug: propSlug }) => {
     const newResults: { blob: Blob | string; name: string; size: number; originalSize: number }[] = [];
 
     try {
+      const { compressImage, resizeImage, convertFormat, toBase64, rotateImage, blurImage, watermarkImage, cropImage } = await import('../lib/image-processing');
       for (let i = 0; i < files.length; i++) {
         const file = files[i];
         let processedBlob: Blob | string;
@@ -285,11 +276,11 @@ export const ToolPage: React.FC<{ slug?: string }> = ({ slug: propSlug }) => {
           size: size,
           originalSize: file.size
         });
-        
+
         setProgress(Math.round(((i + 1) / files.length) * 100));
       }
       setResults(newResults);
-      
+
       if (autoDownload) {
         downloadAll(newResults);
       }
@@ -317,6 +308,7 @@ export const ToolPage: React.FC<{ slug?: string }> = ({ slug: propSlug }) => {
       a.click();
       URL.revokeObjectURL(url);
     } else if (res.length > 1) {
+      const [{ default: JSZip }, { default: FileSaver }] = await Promise.all([import('jszip'), import('file-saver')]);
       const zip = new JSZip();
       res.forEach(result => {
         if (typeof result.blob === 'string') {
@@ -336,25 +328,7 @@ export const ToolPage: React.FC<{ slug?: string }> = ({ slug: propSlug }) => {
     setResults([]);
   };
 
-  if (!tool) {
-    return (
-      <div className="min-h-[60vh] flex flex-col items-center justify-center px-4 text-center">
-        <div className="h-20 w-20 rounded-3xl bg-gray-100 dark:bg-gray-800 flex items-center justify-center mb-6">
-          <Calculator className="h-10 w-10 text-gray-400" />
-        </div>
-        <h1 className="text-3xl font-black text-gray-900 dark:text-white mb-4">Tool Not Found</h1>
-        <p className="text-gray-500 dark:text-gray-400 max-w-md mb-8">
-          The tool you are looking for might have been moved or renamed. Explore our collection of 60+ professional tools.
-        </p>
-        <Link 
-          to="/"
-          className="px-8 py-3 rounded-2xl bg-blue-600 text-white font-bold shadow-xl shadow-blue-500/30 hover:bg-blue-700 transition-all"
-        >
-          Browse All Tools
-        </Link>
-      </div>
-    );
-  }
+  if (!tool) return <NotFound />;
 
   const faqSchema = {
     "@context": "https://schema.org",
@@ -374,8 +348,8 @@ export const ToolPage: React.FC<{ slug?: string }> = ({ slug: propSlug }) => {
     "@type": "SoftwareApplication",
     "name": tool.name,
     "description": tool.description,
-    "applicationCategory": tool.category === 'finance-tools' ? 'FinanceApplication' : 
-                          tool.category === 'calculator-tools' ? 'HealthApplication' :
+    "applicationCategory": tool.category === 'finance-tools' ? 'FinanceApplication' :
+
                           tool.category === 'image-tools' ? 'MultimediaApplication' :
                           'UtilityApplication',
     "operatingSystem": "Any",
@@ -419,10 +393,10 @@ export const ToolPage: React.FC<{ slug?: string }> = ({ slug: propSlug }) => {
     ]
   };
 
-  const { title: seoTitle, metaDescription } = generateMeta({ 
-    type: 'tool', 
-    name: tool.name, 
-    description: tool.description 
+  const { title: seoTitle, metaDescription } = generateMeta({
+    type: 'tool',
+    name: tool.name,
+    description: tool.description
   });
 
   return (
@@ -440,7 +414,7 @@ export const ToolPage: React.FC<{ slug?: string }> = ({ slug: propSlug }) => {
 
       {/* Breadcrumbs */}
       <div className="mx-auto max-w-7xl px-4 pt-8 sm:px-6 lg:px-8">
-        <nav className="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400">
+        <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-sm text-gray-500 dark:text-gray-400">
           <Link to="/" className="hover:text-blue-600">Home</Link>
           <ChevronRight className="h-4 w-4" />
           <Link to={`/categories/${tool.category}/`} className="hover:text-blue-600">
@@ -452,27 +426,24 @@ export const ToolPage: React.FC<{ slug?: string }> = ({ slug: propSlug }) => {
       </div>
 
       {/* Hero Section */}
-      <section className="px-4 py-16 sm:px-6 lg:px-8 border-b border-gray-100 dark:border-gray-900 bg-white dark:bg-gray-950">
+      <section className="px-4 pt-7 pb-12 sm:py-12 sm:px-6 lg:px-8 border-b border-gray-100 dark:border-gray-900 bg-white dark:bg-gray-950">
         <div className="mx-auto max-w-4xl text-center">
-          <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-          >
+          <div>
             {tool.isNew && (
               <span className="mb-4 inline-flex items-center gap-1 rounded-full bg-blue-50 px-2.5 py-0.5 text-xs font-black uppercase tracking-wider text-blue-600 dark:bg-blue-900/30 dark:text-blue-400">
                 <ZapIcon className="h-3 w-3" /> New Tool
               </span>
             )}
-            <h1 className="text-4xl font-black tracking-tight text-gray-900 sm:text-6xl dark:text-white leading-[1.1] mb-6">
+            <h1 className="text-3xl font-black tracking-tight text-gray-900 sm:text-5xl dark:text-white leading-[1.1] mb-6">
               {tool.title}
             </h1>
-            <p className="mx-auto max-w-2xl text-xl text-gray-500 dark:text-gray-400 leading-relaxed">
+            <p className="mx-auto max-w-2xl text-base sm:text-lg text-gray-500 dark:text-gray-400 leading-relaxed">
               {tool.description}
             </p>
-          </motion.div>
-          
-          <div className="mt-10 flex flex-wrap justify-center gap-3">
-            {['Privacy-First', '100% Secure', 'No Upload', 'Instant'].map(badge => (
+          </div>
+
+          <div className="mt-5 flex flex-wrap justify-center gap-2">
+            {['Privacy-First', 'Browser-Based', 'No Upload', 'Instant'].map(badge => (
               <span key={badge} className="inline-flex items-center gap-1.5 rounded-xl bg-gray-50 px-4 py-2 text-xs font-black uppercase tracking-widest text-gray-600 border border-gray-100 dark:bg-gray-900 dark:text-gray-400 dark:border-gray-800 transition-all hover:border-blue-200 hover:text-blue-600">
                 <CheckCircle2 className="h-3.5 w-3.5 text-green-500" />
                 {badge}
@@ -480,15 +451,15 @@ export const ToolPage: React.FC<{ slug?: string }> = ({ slug: propSlug }) => {
             ))}
           </div>
 
-          <div className="mt-12 flex justify-center">
+          <div className="mt-5 hidden sm:flex justify-center">
             <div className="flex items-center gap-6 overflow-x-auto pb-4 no-scrollbar">
               <div className="flex items-center gap-2 shrink-0">
                 <Shield className="h-5 w-5 text-green-500" />
-                <span className="text-[10px] font-black text-gray-400 uppercase tracking-widest">AES-256 Browser Security</span>
+                <span className="text-[10px] font-black text-gray-400 uppercase tracking-widest">Local File Processing</span>
               </div>
               <div className="flex items-center gap-2 shrink-0">
                 <Zap className="h-5 w-5 text-yellow-500" />
-                <span className="text-[10px] font-black text-gray-400 uppercase tracking-widest">WASM Speed</span>
+                <span className="text-[10px] font-black text-gray-400 uppercase tracking-widest">Fast Processing</span>
               </div>
               <div className="flex items-center gap-2 shrink-0">
                 <Lock className="h-5 w-5 text-blue-500" />
@@ -500,9 +471,9 @@ export const ToolPage: React.FC<{ slug?: string }> = ({ slug: propSlug }) => {
       </section>
 
       {/* Tool Interface */}
-      <section className="relative z-10 -mt-12 mx-auto max-w-5xl px-4 pb-24 sm:px-6 lg:px-8">
+      <section className="relative z-10 -mt-5 sm:-mt-8 mx-auto max-w-5xl px-4 pb-12 sm:px-6 lg:px-8">
         <React.Suspense fallback={<ToolSkeleton />}>
-          {tool.id === 'compress-image' ? (
+          {!mounted ? <ToolSkeleton /> : tool.id === 'compress-image' ? (
             <CompressorTool tool={tool} />
           ) : tool.id === 'resize-image' ? (
             <ResizeImageTool tool={tool} />
@@ -642,7 +613,7 @@ export const ToolPage: React.FC<{ slug?: string }> = ({ slug: propSlug }) => {
         <section className="mt-24 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-4 gap-16">
             <div className="lg:col-span-3 space-y-24">
-              
+
               {/* Professional Overview / Benefits */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
                 <div className="prose prose-blue dark:prose-invert max-w-none">
@@ -659,11 +630,11 @@ export const ToolPage: React.FC<{ slug?: string }> = ({ slug: propSlug }) => {
                 <div className="rounded-3xl bg-blue-600 p-8 text-white shadow-2xl shadow-blue-500/20">
                   <h3 className="text-xl font-bold mb-4">Privacy Assurance</h3>
                   <p className="text-blue-100 leading-relaxed italic border-l-4 border-blue-400 pl-4">
-                    "Sohelix is committed to digital safety. Since all processing is browser-based, we never have access to your data. Your privacy is our priority."
+                    Sohelix designs its file tools to process files in your browser. See our privacy policy for information about analytics and third-party services.
                   </p>
                   <div className="mt-6 flex items-center gap-3">
                     <Shield className="h-6 w-6 text-blue-200" />
-                    <span className="text-xs font-black uppercase tracking-widest text-blue-200">128-bit Local Processing</span>
+                    <span className="text-xs font-black uppercase tracking-widest text-blue-200">Browser-Based Processing</span>
                   </div>
                 </div>
               </div>
@@ -673,10 +644,10 @@ export const ToolPage: React.FC<{ slug?: string }> = ({ slug: propSlug }) => {
                 <h2 className="text-3xl font-black text-gray-900 dark:text-white tracking-tight mb-10">Step-by-Step Guide</h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                   {(tool.steps || [
-                    { title: 'Select Files', description: 'Upload the images or documents you want to process from your device.' },
-                    { title: 'Configure Settings', description: 'Adjust the quality, dimensions, or parameters to your specific needs.' },
-                    { title: 'Local Processing', description: 'Click the action button to process everything instantly in your browser.' },
-                    { title: 'Instant Download', description: 'Save your optimized files individually or as a single ZIP archive.' }
+                    { title: 'Enter your input', description: `Open the ${tool.name} tool and provide the requested input in its interface.` },
+                    { title: 'Choose settings', description: 'Adjust the available options, if needed, to suit your task.' },
+                    { title: 'View the result', description: 'Follow the on-screen controls and review the result before using it.' },
+                    { title: 'Save if needed', description: 'Copy or download the result if the tool provides that option.' }
                   ]).map((step, i) => (
                     <div key={i} className="group relative rounded-3xl border border-gray-100 bg-white p-8 shadow-sm transition-all hover:border-blue-200 hover:shadow-xl dark:border-gray-800 dark:bg-gray-950">
                       <span className="absolute -top-4 -left-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-600 text-xl font-black text-white shadow-lg transition-transform group-hover:scale-110">
@@ -750,7 +721,7 @@ export const ToolPage: React.FC<{ slug?: string }> = ({ slug: propSlug }) => {
                   </div>
                 </div>
               )}
-              
+
               {/* Final CTA */}
               <div className="rounded-[3rem] bg-gradient-to-br from-blue-600 to-blue-800 p-12 text-center text-white shadow-2xl relative overflow-hidden group">
                 <div className="absolute top-0 right-0 -mr-12 -mt-12 bg-white/10 h-64 w-64 rounded-full blur-3xl group-hover:bg-white/20 transition-all duration-700"></div>
@@ -758,7 +729,7 @@ export const ToolPage: React.FC<{ slug?: string }> = ({ slug: propSlug }) => {
                 <p className="relative z-10 text-xl text-blue-100 mb-10 max-w-2xl mx-auto">
                   Experience fast, secure, and professional browser-based processing. 100% private, no registration required.
                 </p>
-                <button 
+                <button
                   onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
                   className="relative z-10 inline-flex items-center gap-2 rounded-2xl bg-white px-10 py-5 text-lg font-black text-blue-600 shadow-xl transition-all hover:scale-105 active:scale-95"
                 >
@@ -777,8 +748,8 @@ export const ToolPage: React.FC<{ slug?: string }> = ({ slug: propSlug }) => {
                 </h3>
                 <div className="space-y-3">
                   {TOOLS.filter(t => t.id !== tool.id).slice(0, 6).map(t => (
-                    <Link 
-                      key={t.id} 
+                    <Link
+                      key={t.id}
                       to={`/tools/${t.slug}/`}
                       className="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors group"
                     >
@@ -794,8 +765,8 @@ export const ToolPage: React.FC<{ slug?: string }> = ({ slug: propSlug }) => {
               <div className="rounded-2xl border border-gray-200 bg-blue-600 p-6 text-white shadow-lg shadow-blue-500/20">
                 <h3 className="text-lg font-bold mb-2">Need Help?</h3>
                 <p className="text-sm text-blue-100 mb-4">Our tools are free and secure. If you have any questions, feel free to contact us.</p>
-                <Link 
-                  to="/contact/" 
+                <Link
+                  to="/contact/"
                   className="block w-full py-2 text-center bg-white text-blue-600 rounded-lg font-bold text-sm hover:bg-blue-50 transition-colors"
                 >
                   Contact Support
@@ -805,10 +776,19 @@ export const ToolPage: React.FC<{ slug?: string }> = ({ slug: propSlug }) => {
           </div>
         </section>
 
+        {TOOL_GUIDES[tool.id] && <section className="mx-auto max-w-5xl rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6 my-10">
+          <h2 className="text-2xl font-bold mb-3">{TOOL_GUIDES[tool.id].title}</h2>
+          <p className="text-gray-700 dark:text-gray-300">{TOOL_GUIDES[tool.id].example}</p>
+          <p className="mt-3 text-sm text-gray-600 dark:text-gray-400">{TOOL_GUIDES[tool.id].note}</p>
+          <div className="mt-4 flex flex-wrap gap-4">
+            {TOOL_GUIDES[tool.id].preset && <a href={'/tools/' + tool.slug + '/' + TOOL_GUIDES[tool.id].preset!.query} className="font-semibold text-blue-700 dark:text-blue-300 underline">{TOOL_GUIDES[tool.id].preset!.label}</a>}
+            {TOOL_GUIDES[tool.id].article && <Link to={'/blog/' + TOOL_GUIDES[tool.id].article + '/'} className="font-semibold text-blue-700 dark:text-blue-300 underline">Read the full guide</Link>}
+          </div>
+        </section>}
         {/* Related Tools Section */}
-        <RelatedTools 
-          currentToolId={tool.id} 
-          category={tool.category} 
+        <RelatedTools
+          currentToolId={tool.id}
+          category={tool.category}
           categoryName={CATEGORY_INFO[tool.category]?.title?.replace('Free ', '').replace(' Online', '') || tool.category}
         />
 

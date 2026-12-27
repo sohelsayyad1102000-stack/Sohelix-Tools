@@ -111,7 +111,6 @@ ${sitemapRoutes.map(route => {
   const loc = `${BASE_URL}${normalizedPath.startsWith('//') ? normalizedPath.slice(1) : normalizedPath}`;
   return `  <url>
     <loc>${loc}</loc>
-    <lastmod>${new Date().toISOString().split('T')[0]}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>${route === '' ? '1.0' : (route.startsWith('/tools') ? '0.8' : '0.5')}</priority>
   </url>`;
@@ -122,28 +121,8 @@ ${sitemapRoutes.map(route => {
     console.log('✅ sitemap.xml generated with', sitemapRoutes.length, 'high-value routes (filtered from', routes.length, 'total)');
   }
 
-  // 2. Generate robots.txt
-  const robots = `User-agent: *
-Allow: /
-
-# Block programmatic / low-value variant URLs
-Disallow: /*-to-*
-Disallow: /*-for-*
-Disallow: /*-in-*
-Disallow: /*-kb*
-Disallow: /*-transparent*
-Disallow: /*-high-quality*
-
-# Block internal/system paths
-Disallow: /api/
-Disallow: /admin/
-Disallow: /login/
-
-# Allow framework assets
-Allow: /_next/static/
-
-# Sitemap
-Sitemap: ${BASE_URL}/sitemap.xml`;
+  // 2. Use the tracked robots.txt as the single source of truth.
+  const robots = fs.readFileSync(path.resolve(root, 'public/robots.txt'), 'utf-8');
 
   if (!fs.existsSync(DIST_DIR)) {
     console.log('🏗️ Creating dist directory as it does not exist...');
@@ -163,13 +142,7 @@ Sitemap: ${BASE_URL}/sitemap.xml`;
   // Create a sentinel file
   fs.writeFileSync(path.join(DIST_DIR, '.build-complete'), new Date().toISOString());
 
-  // Also write robots.txt to public for local dev/context
-  const publicDir = path.resolve(root, 'public');
-  if (fs.existsSync(publicDir)) {
-     fs.writeFileSync(path.join(publicDir, 'robots.txt'), robots);
-     console.log('✅ robots.txt generated in public');
-  }
-
 } catch (error) {
   console.error('Error generating SEO files:', error);
+  process.exitCode = 1;
 }

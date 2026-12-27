@@ -1,6 +1,7 @@
 import React, { lazy, Suspense } from 'react';
 import { RouteObject, Navigate } from 'react-router-dom';
 import { Loader2 } from 'lucide-react';
+import { NotFound } from './pages/NotFound';
 
 const Home = lazy(() => import('./pages/Home').then(m => ({ default: m.Home })));
 const ToolPage = lazy(() => import('./pages/ToolPage').then(m => ({ default: m.ToolPage })));
@@ -88,4 +89,5 @@ export const routes: RouteObject[] = [
   { path: '/terms/', element: <SuspenseWrapper><Terms /></SuspenseWrapper> },
   { path: '/disclaimer/', element: <SuspenseWrapper><Disclaimer /></SuspenseWrapper> },
   { path: '/admin/og-generator', element: <SuspenseWrapper><OGPreview /></SuspenseWrapper> },
+  { path: '*', element: <NotFound /> },
 ];

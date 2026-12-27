@@ -150,9 +150,9 @@ ${breakdown}`;
               <Banknote className="h-7 w-7" />
             </div>
             <div>
-              <h1 className="text-4xl font-black tracking-tight text-gray-900 dark:text-white">
+              <h2 className="text-4xl font-black tracking-tight text-gray-900 dark:text-white">
                 {tool.title || 'Cash Counter'}
-              </h1>
+              </h2>
               <p className="text-sm font-medium text-gray-500 dark:text-gray-400">Professional currency denomination & tracking</p>
             </div>
           </div>
@@ -183,7 +183,7 @@ ${breakdown}`;
 
       {/* Print-only Header */}
       <div className="hidden print:block text-center mb-10 pb-10 border-b-2 border-gray-100">
-        <h1 className="text-4xl font-black mb-4 text-gray-900">{tool.title || 'Cash Denomination Report'}</h1>
+        <h2 className="text-4xl font-black mb-4 text-gray-900">{tool.title || 'Cash Denomination Report'}</h2>
         <div className="flex justify-center gap-8 text-sm text-gray-500 font-medium">
           <span>Date: {new Date().toLocaleDateString()}</span>
           <span>Time: {new Date().toLocaleTimeString()}</span>

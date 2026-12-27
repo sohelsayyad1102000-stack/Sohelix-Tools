@@ -1,19 +1,25 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useParams, Link, Navigate } from 'react-router-dom';
 import { BLOG_POSTS } from '../constants/blog';
+import { TOOL_GUIDES } from '../constants/toolGuides';
+import { TOOLS } from '../constants/tools';
 import { SEO } from '../components/SEO';
+import { NotFound } from './NotFound';
 import { generateMeta } from '../lib/seo';
 import { Calendar, User, ArrowLeft, Share2, Clock } from 'lucide-react';
 import { motion } from 'motion/react';
 
 export const BlogPost: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
+  const [shareStatus, setShareStatus] = useState('');
   const post = BLOG_POSTS.find(p => p.slug === slug);
 
   if (!post) {
-    return <Navigate to="/blog/" replace />;
+    return <NotFound />;
   }
 
+  const related = BLOG_POSTS.filter(item => item.slug !== post.slug && item.category === post.category).slice(0, 3);
+  const guideTool = TOOLS.find(tool => TOOL_GUIDES[tool.id]?.article === post.slug);
   const { title: seoTitle, metaDescription } = generateMeta({
     type: 'blog',
     name: post.title,
@@ -25,21 +31,21 @@ export const BlogPost: React.FC = () => {
     "@type": "BlogPosting",
     "headline": post.title,
     "description": post.description,
-    "image": post.image || "https://sohelix.com/og-image.png",
+    "image": new URL(post.image || "/og/default.png", "https://sohelix.com").href,
     "author": {
-      "@type": "Person",
-      "name": post.author
+      "@type": "Organization",
+      "name": post.author,
+      "url": "https://sohelix.com/about/"
     },
     "publisher": {
       "@type": "Organization",
       "name": "Sohelix",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://sohelix.com/logo.png"
+        "url": "https://sohelix.com/favicon.svg"
       }
     },
-    "datePublished": "2026-04-16T09:00:00+00:00",
-    "dateModified": "2026-04-16T09:00:00+00:00",
+    "datePublished": new Date(post.date + " UTC").toISOString().slice(0,10),
     "mainEntityOfPage": {
       "@type": "WebPage",
       "@id": `https://sohelix.com/blog/${post.slug}/`
@@ -100,7 +106,7 @@ export const BlogPost: React.FC = () => {
 
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         <motion.div
-          initial={{ opacity: 0, x: -20 }}
+          initial={false}
           animate={{ opacity: 1, x: 0 }}
           className="mb-8"
         >
@@ -116,7 +122,7 @@ export const BlogPost: React.FC = () => {
         <article>
           <header className="mb-12">
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
             >
@@ -127,7 +133,7 @@ export const BlogPost: React.FC = () => {
                 <span className="text-gray-300 dark:text-gray-700">•</span>
                 <div className="flex items-center gap-1 text-sm text-gray-500 dark:text-gray-400">
                   <Clock className="h-4 w-4" />
-                  5 min read
+                  {Math.max(1, Math.ceil(post.content.replace(/<[^>]*>/g, " ").trim().split(/\s+/).length / 220))} min read
                 </div>
               </div>
 
@@ -149,22 +155,38 @@ export const BlogPost: React.FC = () => {
                   </div>
                 </div>
                 
-                <button className="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-400 transition-colors">
+                <button type="button" aria-label="Share article" onClick={async () => {
+                  const url = "https://sohelix.com/blog/" + post.slug + "/";
+                  try {
+                    if (navigator.share) await navigator.share({ title: post.title, url });
+                    else { await navigator.clipboard.writeText(url); setShareStatus("Link copied"); }
+                  } catch (error) { if (!(error instanceof DOMException && error.name === "AbortError")) setShareStatus(url); }
+                }} className="p-3 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-600 dark:text-gray-300 transition-colors">
                   <Share2 className="h-5 w-5" />
                 </button>
               </div>
+              <p role="status" className="text-sm break-all">{shareStatus}</p>
             </motion.div>
           </header>
 
+          {post.image && <img src={post.image} alt={post.title} width={1200} height={630} decoding="async" fetchPriority="high" className="mb-10 w-full h-auto rounded-2xl" />}
+
           <motion.div
-            initial={{ opacity: 0 }}
+            initial={false}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.5, delay: 0.2 }}
             className="prose prose-lg prose-blue dark:prose-invert max-w-none"
           >
-            <div dangerouslySetInnerHTML={{ __html: post.content }} />
+            <div dangerouslySetInnerHTML={{ __html: post.content.replace(/href="(\/(?:tools|blog)\/[^"\/?#]+)"/g, 'href="$1/"') }} />
           </motion.div>
 
+          {guideTool && <section className="mt-8 rounded-2xl border border-gray-200 dark:border-gray-800 p-6">
+            <h2 className="text-xl font-bold">{TOOL_GUIDES[guideTool.id].title}</h2>
+            <p className="my-3">{TOOL_GUIDES[guideTool.id].example}</p>
+            <p className="text-sm text-gray-600 dark:text-gray-400">{TOOL_GUIDES[guideTool.id].note}</p>
+            <Link className="inline-block mt-4 font-bold text-blue-700 dark:text-blue-300 underline" to={'/tools/' + guideTool.slug + '/'}>Open {guideTool.name}</Link>
+          </section>}
+          {related.length > 0 && <section className="mt-8"><h2 className="text-xl font-bold mb-3">Related guides</h2><ul className="space-y-2">{related.map(item => <li key={item.slug}><Link className="text-blue-700 dark:text-blue-300 underline" to={'/blog/' + item.slug + '/'}>{item.title}</Link></li>)}</ul></section>}
           <footer className="mt-16 pt-12 border-t border-gray-100 dark:border-gray-800">
             <div className="bg-gray-50 dark:bg-gray-900 rounded-3xl p-8 text-center">
               <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-4">Enjoyed this article?</h3>

@@ -6,6 +6,7 @@ import { cn, downloadCSV } from '../../lib/utils';
 import { CalculatorInput } from '../CalculatorInput';
 import { getCurrencySymbol, formatCurrency } from '../../lib/finance';
 import { ClientOnly } from '../ClientOnly';
+import { calculateLoanAmortization } from '../../lib/loanAmortization.js';
 
 interface AdvancedLoanCalculatorProps {
   tool: any;
@@ -20,50 +21,9 @@ export const AdvancedLoanCalculator: React.FC<AdvancedLoanCalculatorProps> = ({ 
   const [currency, setCurrency] = useState('INR');
   const [copied, setCopied] = useState(false);
 
-  const results = useMemo(() => {
-    const p = loanAmount;
-    const r = interestRate / 12 / 100;
-    const n = tenureUnit === 'years' ? loanTenure * 12 : loanTenure;
-
-    if (r === 0) {
-      const emi = p / n;
-      return {
-        emi: Math.round(emi),
-        totalInterest: 0,
-        totalPayment: p,
-        interestPercentage: "0.0",
-        schedule: []
-      };
-    }
-
-    const emi = (p * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
-    const totalPayment = emi * n;
-    const totalInterest = totalPayment - p;
-
-    const schedule = [];
-    let balance = p;
-    for (let i = 1; i <= n; i++) {
-      const interest = balance * r;
-      const principal = emi - interest;
-      balance -= principal;
-      if (i % 12 === 0 || i === n) {
-        schedule.push({
-          period: i / 12,
-          principal: Math.round(principal * 12),
-          interest: Math.round(interest * 12),
-          balance: Math.max(0, Math.round(balance))
-        });
-      }
-    }
-
-    return {
-      emi: Math.round(emi),
-      totalInterest: Math.round(totalInterest),
-      totalPayment: Math.round(totalPayment),
-      interestPercentage: ((totalInterest / totalPayment) * 100).toFixed(1),
-      schedule
-    };
-  }, [loanAmount, interestRate, loanTenure, tenureUnit]);
+  const results = useMemo(() => calculateLoanAmortization(
+    loanAmount, interestRate, tenureUnit === 'years' ? loanTenure * 12 : loanTenure
+  ), [loanAmount, interestRate, loanTenure, tenureUnit]);
 
   const pieData = [
     { name: 'Principal Amount', value: loanAmount },
@@ -75,6 +35,7 @@ export const AdvancedLoanCalculator: React.FC<AdvancedLoanCalculatorProps> = ({ 
   const handleExportCSV = () => {
     const data = results.schedule.map(row => ({
       Year: row.period,
+      Months: row.months,
       'Principal Paid': row.principal,
       'Interest Paid': row.interest,
       'Remaining Balance': row.balance
@@ -101,10 +62,10 @@ Loan Amount: ${formatCurrency(loanAmount, currency)} at ${interestRate}% for ${l
   return (
     <article className="space-y-8">
       <header className="flex flex-col md:flex-row md:items-center justify-between gap-4 no-print">
-        <h1 className="text-3xl font-black text-gray-900 dark:text-white flex items-center gap-3">
+        <h2 className="text-3xl font-black text-gray-900 dark:text-white flex items-center gap-3">
           <Calculator className="h-8 w-8 text-blue-600" />
           {tool.title || 'Advanced Loan Calculator'}
-        </h1>
+        </h2>
         <div className="flex items-center gap-3">
           <select 
             value={currency} 
@@ -187,7 +148,7 @@ Loan Amount: ${formatCurrency(loanAmount, currency)} at ${interestRate}% for ${l
               label="Interest Rate (p.a)"
               value={interestRate}
               onChange={setInterestRate}
-              min={1}
+              min={0}
               max={25}
               step={0.1}
               suffix="%"
@@ -318,7 +279,7 @@ Loan Amount: ${formatCurrency(loanAmount, currency)} at ${interestRate}% for ${l
             <tbody className="divide-y divide-gray-100 dark:divide-gray-800">
               {results.schedule.map((row) => (
                 <tr key={row.period} className="hover:bg-gray-50 dark:hover:bg-gray-800/30 transition-colors">
-                  <td className="px-8 py-5 font-bold text-gray-900 dark:text-white">Year {row.period}</td>
+                  <td className="px-8 py-5 font-bold text-gray-900 dark:text-white">Year {row.period}{row.months < 12 ? ` (${row.months} mo)` : ''}</td>
                   <td className="px-8 py-5 text-blue-600 dark:text-blue-400">{formatCurrency(row.principal, currency)}</td>
                   <td className="px-8 py-5 text-red-600 dark:text-red-400">{formatCurrency(row.interest, currency)}</td>
                   <td className="px-8 py-5 font-mono text-gray-600 dark:text-gray-400">{formatCurrency(row.balance, currency)}</td>

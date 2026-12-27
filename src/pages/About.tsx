@@ -15,21 +15,21 @@ export const About: React.FC = () => {
         {/* Story Section */}
         <div className="text-center mb-16">
           <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
+            initial={false}
             animate={{ opacity: 1, scale: 1 }}
             className="inline-block px-4 py-1.5 rounded-full bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 text-xs font-bold uppercase tracking-widest mb-6"
           >
             Our Story
           </motion.div>
           <motion.h1 
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             className="text-4xl md:text-5xl font-black text-gray-900 dark:text-white mb-6 tracking-tight"
           >
             Tools Built for <span className="text-blue-600">Privacy</span> and Speed
           </motion.h1>
           <motion.p 
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
             className="text-xl text-gray-600 dark:text-gray-400 max-w-2xl mx-auto leading-relaxed"
@@ -47,10 +47,10 @@ export const About: React.FC = () => {
                 As digital creators and developers, we were tired of "free" online tools that forced you to upload sensitive files to their servers, limited your usage, or bombarded you with intrusive ads.
               </p>
               <p>
-                We built <strong>Sohelix</strong> to be different. Our platform provides professional-grade utilities for images, PDFs, and data conversion that run 100% in your browser.
+                We built <strong>Sohelix</strong> to be different. Our platform provides professional-grade utilities for images, PDFs, and data conversion that are designed for browser-based processing.
               </p>
               <p>
-                By using cutting-edge client-side technology, your files never leave your device. We don't see them, we don't store them, and we certainly don't sell them.
+                By using cutting-edge client-side technology, most file tools process files locally without server uploads. Tools that fetch external information may make network requests.
               </p>
             </div>
           </div>
@@ -82,7 +82,7 @@ export const About: React.FC = () => {
           <div className="relative z-10">
             <h2 className="text-3xl font-bold mb-6">The Creator's Vision</h2>
             <p className="text-blue-100 text-lg leading-relaxed mb-8">
-              "Sohelix (formerly sohelix.com) started as a small internal project to help our team optimize web assets faster. We quickly realized that the need for secure, browser-based tools was universal. Today, Sohelix serves thousands of users daily, from web developers and students to photographers and office administrators."
+              "Sohelix (formerly sohelix.com) started as a small internal project to help our team optimize web assets faster. We quickly realized that the need for secure, browser-based tools was universal. Sohelix is designed for web developers, students, photographers and office administrators."
             </p>
             <div className="flex items-center gap-4">
               <div className="h-12 w-12 rounded-full bg-blue-500 flex items-center justify-center font-bold text-xl border-2 border-blue-400">
