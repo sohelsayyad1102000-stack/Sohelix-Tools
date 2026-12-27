@@ -46,3 +46,8 @@ for (const old of ['/privacy','/terms-and-conditions','/contact-us','/about-us',
 }
 assert.doesNotMatch(read('dist/index.html'),/<script[^>]+googletagmanager/);
 console.log('Validated '+urls.length+' canonical sitemap URLs, static HTML, JSON-LD, 404, redirects, cache headers and opt-in analytics.');
+const manifest=JSON.parse(read('dist/indexnow-manifest.json'));
+assert.deepEqual(Object.keys(manifest.pages).sort(),urls.sort());
+assert.ok(Object.values(manifest.pages).every(x=>/^[0-9a-f]{64}$/.test(x)));
+const indexNowKey=read('scripts/indexnow-key.txt').trim();
+assert.equal(read('dist/'+indexNowKey+'.txt').trim(),indexNowKey);

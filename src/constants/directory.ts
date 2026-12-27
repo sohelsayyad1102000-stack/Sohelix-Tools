@@ -3,10 +3,30 @@ import type { Tool, BlogPost } from "../types";
 export type ToolSummary = Pick<Tool, "id" | "name" | "title" | "description" | "icon" | "slug" | "category" | "isNew">;
 export const TOOL_DIRECTORY: ToolSummary[] = [
   {
+    "id": "exam-photo-resizer",
+    "name": "Exam Photo Resizer",
+    "title": "Exam Photo Resizer in Pixels and KB",
+    "description": "Prepare an application photo at the exact pixel dimensions and maximum file size you enter. Preview and download a JPG on your device.",
+    "icon": "FileImage",
+    "slug": "exam-photo-resizer",
+    "category": "image-tools",
+    "isNew": true
+  },
+  {
+    "id": "signature-resizer",
+    "name": "Signature Resizer",
+    "title": "Resize Signature in Pixels and KB",
+    "description": "Fit a handwritten signature into a custom pixel canvas without stretching. Set maximum KB, inspect the result and download a JPEG.",
+    "icon": "FileImage",
+    "slug": "signature-resizer",
+    "category": "image-tools",
+    "isNew": true
+  },
+  {
     "id": "compress-image",
     "name": "Compress Image",
     "title": "Compress Image Online",
-    "description": "Reduce image file size without losing quality. Perfect for web optimization.",
+    "description": "Reduce JPG, PNG and WebP file size using quality or target-size settings. Compare the actual result.",
     "icon": "Minimize2",
     "slug": "compress-image",
     "category": "image-tools",

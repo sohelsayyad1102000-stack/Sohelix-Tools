@@ -798,5 +798,21 @@
     "category": "Sohelix",
     "style": "utilities",
     "blog": false
+  },
+  {
+    "slug": "exam-photo-resizer",
+    "title": "Exam Photo Resizer",
+    "subtitle": "Resize pixels and check JPEG file size",
+    "category": "Image tools",
+    "style": "image-tools",
+    "blog": false
+  },
+  {
+    "slug": "signature-resizer",
+    "title": "Signature Resizer",
+    "subtitle": "Preserve signature shape and check KB",
+    "category": "Image tools",
+    "style": "image-tools",
+    "blog": false
   }
 ]

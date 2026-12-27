@@ -2,25 +2,61 @@ import { Tool } from '../types';
 
 export const TOOLS: Tool[] = [
   {
+    id: 'exam-photo-resizer',
+    name: "Exam Photo Resizer",
+    title: "Exam Photo Resizer in Pixels and KB",
+    description: "Prepare an application photo at the exact pixel dimensions and maximum file size you enter. Preview and download a JPG on your device.",
+    icon: 'FileImage',
+    slug: 'exam-photo-resizer',
+    category: 'image-tools',
+    isNew: true,
+    seo: {"title": "Exam Photo Resizer – 200×230 Pixels & 20–50 KB", "description": "Resize an application photo to 200×230 pixels or custom dimensions. Set a maximum KB, preview the crop and download a JPG locally.", "keywords": ["exam photo resizer", "resize photo 200x230 pixels", "photo 20 to 50 kb", "application photo size", "photo resize pixels and kb"]},
+    features: ["Custom width and height in pixels", "Maximum JPEG file size in KB", "Crop positioning or white margins", "Actual file size and dimensions shown", "JPG, PNG and WebP input; JPEG output"],
+    benefits: ["Keep the original file", "Check dimensions and file size together", "No account or image upload required"],
+    useCases: ["Exam application photographs", "Online job application photos", "Forms asking for a small JPG"],
+    faqs: [{"question": "Can I resize a photo to 200×230 pixels and 20–50 KB?", "answer": "Choose that example preset, select your photo, adjust the crop and process it. The result reports actual bytes and warns if it is below the minimum. A maximum that cannot be reached is reported instead of silently changing the dimensions."}, {"question": "Does 413×531 pixels mean 3.5×4.5 cm at 300 DPI?", "answer": "Approximately: multiply centimetres by 300 and divide by 2.54, then round to a whole pixel. This tool writes pixel dimensions, not a guaranteed 300 DPI print metadata tag."}, {"question": "Are these official exam requirements?", "answer": "No. These are example dimensions and file-size limits. Check the current application notice and use the actual requirements."}],
+    steps: [{"title": "Select a photo", "description": "Choose a JPG, PNG or WebP from your device."}, {"title": "Set dimensions and file size", "description": "Pick an example or enter the numbers in the form. Adjust the crop if needed."}, {"title": "Preview and download", "description": "Check the face, background, pixel dimensions and actual KB before downloading."}],
+    relatedTools: ["signature-resizer", "resize-image", "compress-image", "crop-image", "image-to-pdf"],
+    longContent: "<section class=\"space-y-3\"><h2 class=\"text-2xl font-bold\">Photo dimensions and KB are two different checks</h2><p>A form may require 200 × 230 pixels and a file size no larger than 50 KB. The first requirement controls the number of pixels; the second limits the number of bytes in the JPEG. A generic compressor might reduce dimensions, so this tool keeps the requested canvas size while varying JPEG quality.</p><p>For a rectangular portrait, use Crop to fill and adjust the crop position so the face stays inside the frame. Keep whole image adds white margins instead. Neither option stretches the face. Review the saved image before submitting.</p></section><section class=\"space-y-3\"><h2 class=\"text-2xl font-bold\">Worked example: 200 × 230 pixels</h2><p>Select the example preset, then choose a photo. If output reads 28.40 KB (28,400 bytes) at 200 × 230 pixels, it fits a 20–50 KB example range. If the result is 8 KB, it is below that minimum even though it is under 50 KB. Do not assume a portal will accept it.</p><p>For other physical-size calculations use the <a class=\"text-blue-600 underline dark:text-blue-300\" href=\"/tools/resize-image/\">general image resizer</a>. To prepare your handwritten signature separately, open the <a class=\"text-blue-600 underline dark:text-blue-300\" href=\"/tools/signature-resizer/\">signature resizer</a>.</p></section><section class=\"space-y-3\"><h2 class=\"text-2xl font-bold\">Before submitting an application</h2><p>Confirm the current official instructions for dimensions, format, file-size range, background, lighting and recency. This utility does not verify identity, biometric suitability or official acceptance. The output is JPEG, and files are processed locally in your browser.</p></section>",
+  },
+  {
+    id: 'signature-resizer',
+    name: "Signature Resizer",
+    title: "Resize Signature in Pixels and KB",
+    description: "Fit a handwritten signature into a custom pixel canvas without stretching. Set maximum KB, inspect the result and download a JPEG.",
+    icon: 'FileImage',
+    slug: 'signature-resizer',
+    category: 'image-tools',
+    isNew: true,
+    seo: {"title": "Signature Resizer – 140×60 Pixels, 10–20 KB", "description": "Resize a signature to 140×60 pixels or another size with a white background. Check actual JPEG bytes and preserve the complete signature.", "keywords": ["signature resize 140x60", "signature resize 10 to 20 kb", "resize signature online", "signature size in pixels and kb"]},
+    features: ["Custom signature canvas in pixels", "White margins to preserve the entire signature", "Optional crop positioning", "Maximum JPEG file size and minimum-size warning", "Output preview and actual byte count"],
+    benefits: ["Preserve signature shape", "Check a form’s size limit before upload", "Process sensitive signature images locally"],
+    useCases: ["Scanned handwritten signatures", "Exam and employment application forms", "Forms requesting small JPEG signatures"],
+    faqs: [{"question": "How do I resize a signature to 140×60 pixels?", "answer": "Use the first example preset, upload your signature photo and select Keep whole image. Review the white margins and check that every stroke is present before downloading."}, {"question": "Will the result always be 10–20 KB?", "answer": "No. A simple signature may produce a JPEG smaller than 10 KB. The tool reports the actual size and warns when it is below the minimum. It never artificially pads the file."}, {"question": "Can I use this for my exam form?", "answer": "Use the examples only as a starting point. Confirm the current notice, including the required dimensions, file size and permitted background."}],
+    steps: [{"title": "Photograph the signature", "description": "Use plain paper, even light and a sharp image of your own signature."}, {"title": "Choose fit and limits", "description": "Enter the pixel dimensions and KB range. Select Keep whole image to preserve strokes."}, {"title": "Check and save", "description": "Confirm the signature is legible, all strokes are visible and the actual JPEG size meets the form."}],
+    relatedTools: ["exam-photo-resizer", "crop-image", "resize-image", "compress-image"],
+    longContent: "<section class=\"space-y-3\"><h2 class=\"text-2xl font-bold\">Fit a signature without distorting it</h2><p>A handwritten signature is usually wider than it is tall. A 140 × 60 pixel canvas has a 7:3 aspect ratio. Stretching a signature from a differently shaped source changes the handwriting. This tool instead fits the image onto a white canvas while preserving its proportions.</p><p>Photograph your own signature in even light. Trim excessive blank paper with the <a class=\"text-blue-600 underline dark:text-blue-300\" href=\"/tools/crop-image/\">image cropper</a> before using the signature resizer if necessary. Keep all strokes visible.</p></section><section class=\"space-y-3\"><h2 class=\"text-2xl font-bold\">Worked example: 10–20 KB</h2><p>Choose 140 × 60 px and 10–20 KB. A result of 15,200 bytes (15.20 KB) satisfies this example. A result of 4 KB is too small for a form that has a 10 KB minimum; the tool warns you. A different source or a different permitted size may be needed.</p><p>Very small maximum sizes are not always possible at fixed dimensions. The tool does not secretly resize the canvas or add fake bytes to meet a minimum.</p></section><section class=\"space-y-3\"><h2 class=\"text-2xl font-bold\">Prepare the rest of your application</h2><p>Check the form’s actual requirements before submitting. For a separate portrait, use the <a class=\"text-blue-600 underline dark:text-blue-300\" href=\"/tools/exam-photo-resizer/\">exam photo resizer</a>. Keep your original signature image secure. This tool edits image dimensions and JPEG compression; it does not sign a document for you.</p></section>",
+  },
+  {
     id: 'compress-image',
     name: 'Compress Image',
     title: 'Compress Image Online',
-    description: 'Reduce image file size without losing quality. Perfect for web optimization.',
+    description: 'Reduce JPG, PNG and WebP file size using quality or target-size settings. Compare the actual result.',
     icon: 'Minimize2',
     slug: 'compress-image',
     category: 'image-tools',
     isNew: true,
     seo: {
-      title: "Compress Image Online – Reduce Image Size in KB",
-      description: "Compress JPG, PNG and WebP images with adjustable quality or a target file size. Preview the result and download smaller images from your browser.",
+      title: "Compress Image to 20 KB, 50 KB or 100 KB Online",
+      description: "Reduce JPG, PNG and WebP image size with a KB target or quality setting. Compare original and compressed sizes before downloading.",
       keywords: ['image compressor', 'reduce image size', 'compress jpg', 'compress png', 'online image optimizer'],
     },
     features: [
-      'Industrial-grade client-side compression',
+      'Browser-based image compression',
       'Absolute privacy (No file uploads required)',
       'Adjustable quality and target size modes',
       'Batch processing (Up to 50 images at once)',
-      'Universal support: JPG, PNG, WebP, SVG, and HEIC',
+      'JPG, PNG and WebP input',
       'Built-in image resizing and metadata removal',
     ],
     benefits: [
@@ -28,7 +64,7 @@ export const TOOLS: Tool[] = [
       'Drastically reduce storage costs and bandwidth usage',
       'Maintain professional visual quality with tiny file sizes',
       'Comply with strict image size limits for government portals',
-      'Improve SEO rankings with faster loading pages',
+      'Reduce image transfer size on websites',
     ],
     useCases: [
       'Web developers optimizing production assets',
@@ -40,7 +76,7 @@ export const TOOLS: Tool[] = [
     faqs: [
       {
         question: 'Is this online image compressor free?',
-        answer: 'Yes, the Sohelix Image Compressor is 100% free with no hidden costs, limits, or watermarks.',
+        answer: 'Yes. The tool is free to use without signing in. Browser and device memory can limit very large batches.',
       },
       {
         question: 'Are my images safe and private?',
@@ -48,15 +84,15 @@ export const TOOLS: Tool[] = [
       },
       {
         question: 'Does compression reduce image quality?',
-        answer: 'Our tool use advanced algorithms to find the optimal balance between file size and visual sharpness. Most users cannot detect any quality loss at 80% quality.',
+        answer: 'Lossy compression may reduce detail. Compare the preview and actual file size before downloading.',
       },
       {
         question: 'Can I compress images to exactly 50KB or 100KB?',
-        answer: 'Yes! Use the "Target Size" mode and enter your desired size in KB. The algorithm will automatically adjust quality to meet your requirement.',
+        answer: 'Target Size attempts to reach your selected limit. Check the result; size and quality depend on the source and format.',
       },
       {
         question: 'Which image formats are supported?',
-        answer: 'We support JPG, JPEG, PNG, WebP, SVG, and even iPhone HEIC files (which are converted to optimized JPG/PNG).',
+        answer: 'The file picker accepts JPEG, PNG and WebP. Convert other formats first if your browser cannot open them.',
       },
     ],
     steps: [
@@ -73,47 +109,7 @@ export const TOOLS: Tool[] = [
         "description": "Compress and compare the original and final file sizes."
       }
     ],
-    longContent: `
-      <div class="space-y-12 text-gray-700 dark:text-gray-300">
-        <section>
-          <h2 class="text-3xl font-bold text-gray-900 dark:text-white mb-6">The Professional Standard for Online Image Compression</h2>
-          <p class="text-lg leading-relaxed mb-6">
-            In today's fast-paced digital ecosystem, website performance is not just a luxury—it's a critical ranking factor. Large, unoptimized images are the primary culprit behind slow-loading pages, leading to higher bounce rates and poor Core Web Vitals. <strong>Sohelix Image Compressor</strong> is an industrial-grade, privacy-first utility designed to significantly reduce file sizes without sacrificing visual integrity.
-          </p>
-          <p class="text-lg leading-relaxed">
-            Our tool utilizes advanced lossy and lossless compression algorithms to eliminate redundant data from your JPG, PNG, and WebP files. By keeping all processing local to your browser, we ensure that your private data never leaves your device, providing a level of security that server-side compressors simply cannot match.
-          </p>
-        </section>
-
-        <section class="bg-blue-50 dark:bg-blue-900/10 p-8 rounded-3xl border border-blue-100 dark:border-blue-900/20">
-          <h2 class="text-2xl font-bold text-blue-900 dark:text-blue-400 mb-6 font-display">Why Privacy-First Compression Matters</h2>
-          <p class="mb-6 leading-relaxed">
-            Mainstream "free" online compressors often upload your images to their cloud servers, where they may be stored or analyzed. For professionals handling medical records, legal documents, or proprietary designs, this is a major security risk. Sohelix uses <strong>WebAssembly and Client-Side JS</strong> to compress images entirely on your CPU. No upload. No leak. 100% Secure.
-          </p>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div class="flex items-start gap-3">
-              <div class="mt-1 h-2 w-2 rounded-full bg-blue-600"></div>
-              <p class="text-sm">Encryption-grade privacy for sensitive documents</p>
-            </div>
-            <div class="flex items-start gap-3">
-              <div class="mt-1 h-2 w-2 rounded-full bg-blue-600"></div>
-              <p class="text-sm">Zero lag from uploading large multi-megabyte files</p>
-            </div>
-          </div>
-        </section>
-
-        <section>
-          <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-6">Optimizing for Core Web Vitals & SEO</h2>
-          <p class="text-lg leading-relaxed mb-6">
-            Google's ranking algorithm heavily weighs <strong>Largest Contentful Paint (LCP)</strong>. Since images are often the largest elements on a page, compressing them is the fastest way to improve your SEO performance. By reducing a 2MB hero image to 150KB using Sohelix, you can cut page load time by seconds, directly impacting your conversion rates and search visibility.
-          </p>
-        </section>
-
-        <section class="text-sm text-gray-500 italic pt-8 border-t border-gray-100 dark:border-gray-800">
-          <p>Note: Sohelix is committed to digital safety and environmental sustainability by reducing the carbon footprint of data transfer. All image processing is browser-based, ensuring your privacy is our top priority.</p>
-        </section>
-      </div>
-    `,
+    longContent: "<section class=\"space-y-3\"><h2 class=\"text-2xl font-bold\">How to compress a photo to 20 KB, 50 KB or 100 KB</h2><p>Choose your JPG, PNG or WebP and switch to Target Size mode. Enter the maximum file size required for your upload. The compressor attempts to reduce image data and may reduce dimensions to fit. Compare the actual output with the target; very small limits may require visibly lower quality.</p><p>For example, a 120 KB result is 30 KB over a 90 KB maximum. Lower the target or use smaller dimensions if allowed, and check the output again. If your form also requires fixed dimensions, use the <a class=\"text-blue-600 underline dark:text-blue-300\" href=\"/tools/exam-photo-resizer/\">exam photo resizer</a> or <a class=\"text-blue-600 underline dark:text-blue-300\" href=\"/tools/signature-resizer/\">signature resizer</a>.</p></section><section class=\"space-y-3\"><h2 class=\"text-2xl font-bold\">Choose a format and verify the result</h2><p>JPG usually works well for photos; PNG is useful for graphics and transparency, while WebP can be useful for web delivery. Lossy compression may change detail. Keep a copy of the original, especially for official documents.</p><p>All compression runs in your browser. The final size depends on the input, format and browser encoder.</p></section>",
   },
   {
     id: 'resize-image',
@@ -124,8 +120,8 @@ export const TOOLS: Tool[] = [
     slug: 'resize-image',
     category: 'image-tools',
     seo: {
-      title: "Resize Image Online in Pixels, CM, MM or Inches",
-      description: "Resize photos by width and height in pixels or physical units. Set the aspect ratio and output format, then download the resized image.",
+      title: "Resize Image in Pixels, CM, MM and Inches Online",
+      description: "Set image width and height in pixels, cm, mm or inches, preserve proportions when needed, and verify the output size.",
       keywords: ['image resizer', 'resize image online', 'resize image in cm', 'resize image in mm', 'resize image to 100x100', 'passport size photo resizer'],
     },
     features: [
@@ -134,17 +130,17 @@ export const TOOLS: Tool[] = [
       'Resize in Pixels, CM, MM, or Inches',
       'Built-in compression and format conversion',
       'Batch processing (Up to 50 images at once)',
-      'DPI-aware printing calculations',
+      'Physical-unit conversion based on 96 pixels per inch',
     ],
     benefits: [
       'Professional precision for web and print assets',
       'Total data security with browser-based processing',
-      'Optimize social media and passport-size photos',
+      'Prepare social media and application images',
       'Save significant storage space and bandwidth',
       'Fast and free without any registration',
     ],
     useCases: [
-      'Passport and ID photos (3.5x4.5cm, 2x2 inch)',
+      'Application photos where pixel dimensions are specified',
       'Instagram, YouTube, and Social Media presets',
       'Web developer optimizing layout assets',
       'Preparing high-res photos for physical printing',
@@ -157,7 +153,7 @@ export const TOOLS: Tool[] = [
       },
       {
         question: 'Can I resize an image in CM or MM for printing?',
-        answer: 'Yes! Sohelix supports professional units like CM and MM. This is perfect for passport photos or print documents that require exact physical dimensions.',
+        answer: 'Yes. CM and MM are converted at 96 pixels per inch. For a different print density, calculate pixel dimensions and enter those directly.',
       },
       {
         question: 'Are my images safe and private?',
@@ -186,56 +182,7 @@ export const TOOLS: Tool[] = [
         "description": "Preview and download the resized image."
       }
     ],
-    longContent: `
-      <div class="space-y-12 text-gray-700 dark:text-gray-300">
-        <section>
-          <h2 class="text-3xl font-bold text-gray-900 dark:text-white mb-6">Professional Online Image Resizing</h2>
-          <p class="text-lg leading-relaxed mb-6">
-            Preparation of graphics for web or print requires precision. Whether you are generating a <strong>Passport size photo</strong>, optimizing <strong>Instagram posts</strong>, or preparing high-res assets for a professional website, <strong>Sohelix Image Resizer</strong> offers industrial-grade accuracy with absolute privacy.
-          </p>
-          <p class="text-lg leading-relaxed">
-            Unlike traditional editors, our tool performs all calculations and processing locally in your browser. This ensures that your private photos and sensitive documents never reach a remote server, making it the preferred choice for security-conscious professionals.
-          </p>
-        </section>
-
-        <section class="bg-blue-50 dark:bg-blue-900/10 p-8 rounded-3xl border border-blue-100 dark:border-blue-900/20">
-          <h2 class="text-2xl font-bold text-blue-900 dark:text-blue-400 mb-6 underline decoration-blue-200 decoration-4">Resize vs. Compress: Which one do you need?</h2>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <div>
-              <h4 class="font-bold text-gray-900 dark:text-white mb-2">Image Resizing</h4>
-              <p class="text-sm">Changes the physical dimensions (e.g., 1920x1080 to 800x600). Essential for meeting layout requirements and aspect ratio standards.</p>
-            </div>
-            <div>
-              <h4 class="font-bold text-gray-900 dark:text-white mb-2">Image Compression</h4>
-              <p class="text-sm">Reduces the file size (e.g., 5MB to 200KB) by optimizing pixel data. Critical for website speed and storage optimization.</p>
-            </div>
-          </div>
-          <p class="mt-6 text-sm font-bold text-blue-800 dark:text-blue-300">With Sohelix, you can perform both operations in a single click for the ultimate workflow efficiency.</p>
-        </section>
-
-        <section>
-          <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-6">Precision and Flexibility</h2>
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div class="p-6 rounded-2xl bg-gray-50 dark:bg-gray-800/50">
-              <h5 class="font-bold mb-2">Digital Units</h5>
-              <p class="text-xs">Resize in Pixels (PX) for web banners, social media thumbnails, and UI design.</p>
-            </div>
-            <div class="p-6 rounded-2xl bg-gray-50 dark:bg-gray-800/50">
-              <h5 class="font-bold mb-2">Print Units</h5>
-              <p class="text-xs">Precision resizing in CM, MM, or Inches for physical printing and official documents.</p>
-            </div>
-            <div class="p-6 rounded-2xl bg-gray-50 dark:bg-gray-800/50">
-              <h5 class="font-bold mb-2">Aspect Control</h5>
-              <p class="text-xs">Lock aspect ratio to maintain the perfect frame, or unlock it for custom stretching.</p>
-            </div>
-          </div>
-        </section>
-
-        <section class="text-sm text-gray-500 italic pt-8 border-t border-gray-100 dark:border-gray-800">
-          <p>Privacy Guarantee: All image processing happens locally on your hardware. We do not store, track, or upload your images. 100% Client-Side security.</p>
-        </section>
-      </div>
-    `,
+    longContent: "<section class=\"space-y-3\"><h2 class=\"text-2xl font-bold\">Resize images by pixel dimensions</h2><p>For a 600 × 600 pixel square image, choose pixels and enter 600 for width and height. If the source is rectangular, crop it first or preserve its aspect ratio if the destination permits different dimensions.</p><p>Centimetres and inches depend on the pixel-density assumption. This resizer uses 96 pixels per inch for its unit conversion. A 3.5 × 4.5 cm image at 96 PPI is approximately 132 × 170 pixels; at 300 PPI the equivalent is approximately 413 × 531 pixels. To target 300 PPI dimensions, enter the latter pixel values directly. The tool does not promise print metadata.</p></section><section class=\"space-y-3\"><h2 class=\"text-2xl font-bold\">Resize and compress for online forms</h2><p>If a form requires both an exact canvas and a maximum upload size, use the <a class=\"text-blue-600 underline dark:text-blue-300\" href=\"/tools/exam-photo-resizer/\">exam photo resizer</a> for a portrait or the <a class=\"text-blue-600 underline dark:text-blue-300\" href=\"/tools/signature-resizer/\">signature resizer</a> for a signature. Check the actual output and official instructions.</p></section>",
   },
   {
     id: 'crop-image',
@@ -401,7 +348,7 @@ export const TOOLS: Tool[] = [
     category: 'image-tools',
     seo: {
       title: "JPG to PNG Converter – Convert JPEG Online",
-      description: "Convert JPG or JPEG images to PNG online. Choose your images and download PNG copies without installing an editor.",
+      description: "Convert JPEG photos to PNG in your browser. Check the resulting dimensions and size; conversion does not restore lost detail or remove a background.",
       keywords: ['jpg to png', 'convert jpg to png', 'online image converter', 'jpg to png free', 'batch jpg to png', 'lossless jpg to png'],
     },
     features: [
@@ -1083,8 +1030,8 @@ export const TOOLS: Tool[] = [
     category: 'pdf-tools',
     isNew: true,
     seo: {
-      title: "Image to PDF Converter – Combine Photos into PDF",
-      description: "Convert JPG, PNG or WebP images into a PDF document. Arrange pages, choose available page settings and download the PDF.",
+      title: "Convert Images to PDF – Combine JPG and PNG Pages",
+      description: "Arrange JPG, PNG or WebP photos into PDF pages, choose page settings, and download the document.",
       keywords: ['image to pdf', 'convert jpg to pdf', 'png to pdf', 'online pdf maker', 'images to pdf'],
     },
     features: [
@@ -1166,8 +1113,8 @@ export const TOOLS: Tool[] = [
     category: 'pdf-tools',
     isNew: true,
     seo: {
-      title: "Merge PDF Online – Combine PDF Files",
-      description: "Combine multiple PDF documents in a chosen order. Arrange the files and download one merged PDF from your browser.",
+      title: "Merge PDF Online – Combine Application Documents",
+      description: "Arrange PDF files in the required order and merge them into a single PDF. Check the final page order before uploading.",
       keywords: ['merge pdf', 'combine pdf', 'join pdf files', 'pdf merger online', 'free pdf tools'],
     },
     features: [
@@ -1248,8 +1195,8 @@ export const TOOLS: Tool[] = [
     category: 'pdf-tools',
     isNew: true,
     seo: {
-      title: "Split PDF Online – Extract Selected Pages",
-      description: "Separate a PDF or extract selected pages into new documents. Choose the pages you need and download the output.",
+      title: "Split PDF Online – Extract a Page Range",
+      description: "Extract selected pages or split a PDF into smaller documents. Review page numbers and open the downloaded PDF before submitting.",
       keywords: ['split pdf', 'extract pages from pdf', 'pdf splitter online', 'separate pdf pages', 'free pdf tools'],
     },
     features: [
@@ -2201,8 +2148,8 @@ export const TOOLS: Tool[] = [
     category: 'text-tools',
     isNew: true,
     seo: {
-      title: "Word Counter – Count Words and Characters Online",
-      description: "Count words, characters, sentences and paragraphs as you type. Review reading time and keyword frequency for your sample text.",
+      title: "Word and Character Counter – Check Text Limits",
+      description: "Count words, characters, sentences and paragraphs in a draft. Check your text against a submission or writing limit.",
       keywords: ['word counter', 'character count', 'keyword density', 'reading time', 'text analysis'],
     },
     features: [
@@ -2717,8 +2664,8 @@ export const TOOLS: Tool[] = [
     category: 'image-tools',
     isNew: true,
     seo: {
-      title: "WebP to JPG Converter – Convert Images Online",
-      description: "Convert WebP images into JPEG files for applications that need JPG. Preview the converted result and download it.",
+      title: "Convert WebP to JPG Online – JPEG for Uploads",
+      description: "Convert WebP to JPEG for websites and forms that accept JPG. Preview the conversion and download it from your browser.",
       keywords: ['webp to jpg', 'convert webp to jpeg', 'webp converter', 'image conversion'],
     },
     features: [
@@ -3466,8 +3413,8 @@ export const TOOLS: Tool[] = [
     category: 'pdf-tools',
     isNew: true,
     seo: {
-      title: "PDF Page Counter – Check Number of Pages",
-      description: "Find the page count of a PDF and inspect available basic file information. Useful for checking documents before sharing or printing.",
+      title: "PDF Page Counter – Count PDF Pages Before Upload",
+      description: "Check how many pages are in a PDF before an application or document upload. Open the file locally and read its page count.",
       keywords: ['pdf page counter', 'count pdf pages', 'check pdf length', 'pdf metadata viewer'],
     },
     features: [
@@ -4053,8 +4000,8 @@ export const TOOLS: Tool[] = [
     category: 'pdf-tools',
     isNew: true,
     seo: {
-      title: "PDF to Text Converter – Extract Document Text",
-      description: "Extract available text from PDF pages into a readable result. Check the output carefully, especially for scanned or complex documents.",
+      title: "Extract Text from PDF Online – PDF to TXT",
+      description: "Copy or download selectable PDF text as TXT. Review extracted reading order, and use OCR for image-only scanned pages.",
       keywords: ['free pdf to text converter', 'extract text from pdf online', 'pdf to txt', 'convert pdf to text', 'pdf text extractor'],
     },
     features: [
@@ -4249,8 +4196,8 @@ export const TOOLS: Tool[] = [
     category: 'image-tools',
     isNew: true,
     seo: {
-      title: "Image to Text Converter – Online OCR",
-      description: "Extract text from an image using optical character recognition. Choose the recognition language and review the extracted text for errors.",
+      title: "Image to Text OCR – Extract Text from Screenshots",
+      description: "Extract text from a screenshot or photo with OCR, choose a language and review the output before copying.",
       keywords: ['ocr image to text', 'extract text from image', 'online ocr free', 'img to text', 'jpg to word text'],
     },
     features: [
@@ -4535,8 +4482,8 @@ export const TOOLS: Tool[] = [
     category: 'pdf-tools',
     isNew: true,
     seo: {
-      title: "PDF to Word Converter – Convert PDF to DOCX",
-      description: "Convert a PDF into an editable Word document. Review extracted text, layout and any scanned pages for conversion limitations.",
+      title: "PDF to Word Converter – Extract Editable DOCX",
+      description: "Convert available PDF content into DOCX. Review the extracted text, layout and scanned-page limitations before editing.",
       keywords: ['PDF to Word converter', 'free PDF to Word online', 'convert PDF to DOCX', 'PDF to Word without software', 'OCR PDF to Word', 'pdf to doc', 'online pdf converter'],
     },
     features: [

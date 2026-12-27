@@ -28,6 +28,7 @@ import {
 } from 'lucide-react';
 import { DynamicIcon } from '../components/DynamicIcon';
 // Heavy Tool Components - Dynamically Imported
+const FormImageResizer = React.lazy(() => import('../components/tools/FormImageResizer').then(m => ({ default: m.FormImageResizer })));
 const CompressorTool = React.lazy(() => import('../components/tools/CompressorTool').then(m => ({ default: m.CompressorTool })));
 const CropperTool = React.lazy(() => import('../components/tools/CropperTool').then(m => ({ default: m.CropperTool })));
 const QRCodeGenerator = React.lazy(() => import('../components/tools/QRCodeGenerator').then(m => ({ default: m.QRCodeGenerator })));
@@ -475,6 +476,8 @@ export const ToolPage: React.FC<{ slug?: string }> = ({ slug: propSlug }) => {
         <React.Suspense fallback={<ToolSkeleton />}>
           {!mounted ? <ToolSkeleton /> : tool.id === 'compress-image' ? (
             <CompressorTool tool={tool} />
+          ) : tool.id === 'exam-photo-resizer' || tool.id === 'signature-resizer' ? (
+            <FormImageResizer key={tool.id} kind={tool.id === 'signature-resizer' ? 'signature' : 'photo'} />
           ) : tool.id === 'resize-image' ? (
             <ResizeImageTool tool={tool} />
           ) : tool.id === 'crop-image' ? (
