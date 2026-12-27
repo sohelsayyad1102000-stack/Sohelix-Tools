@@ -31,14 +31,6 @@ const ACTIVITY_FACTORS = {
   veryActive: 1.9
 };
 
-const GOALS = {
-  maintain: 0,
-  lose_05: -500,
-  lose_1: -1000,
-  gain_05: 500,
-  gain_1: 1000
-};
-
 export const CalorieCalculator: React.FC<CalorieCalculatorProps> = ({ tool }) => {
   const [unit, setUnit] = useState<'metric' | 'imperial'>('metric');
   const [weight, setWeight] = useState<number>(70);
@@ -48,7 +40,6 @@ export const CalorieCalculator: React.FC<CalorieCalculatorProps> = ({ tool }) =>
   const [age, setAge] = useState<number>(25);
   const [gender, setGender] = useState<'male' | 'female'>('male');
   const [activity, setActivity] = useState<keyof typeof ACTIVITY_FACTORS>('moderate');
-  const [goal, setGoal] = useState<keyof typeof GOALS>('maintain');
   const [copied, setCopied] = useState(false);
 
   const results = useMemo(() => {
@@ -63,31 +54,24 @@ export const CalorieCalculator: React.FC<CalorieCalculatorProps> = ({ tool }) =>
       heightCm = (Number(heightFt || 0) * 12 + Number(heightIn || 0)) * 2.54;
     }
 
-    if (heightCm <= 0 || weightKg <= 0 || age <= 0) return null;
+    if (heightCm <= 0 || weightKg <= 0 || age < 18 || age > 120) return null;
 
     // Mifflin-St Jeor Equation
     let bmr = (10 * weightKg) + (6.25 * heightCm) - (5 * age);
     bmr = gender === 'male' ? bmr + 5 : bmr - 161;
 
     const tdee = bmr * ACTIVITY_FACTORS[activity];
-    const targetCalories = tdee + GOALS[goal];
 
     return {
       bmr: Math.round(bmr),
-      tdee: Math.round(tdee),
-      targetCalories: Math.round(targetCalories),
-      protein: Math.round((targetCalories * 0.3) / 4),
-      carbs: Math.round((targetCalories * 0.4) / 4),
-      fats: Math.round((targetCalories * 0.3) / 9)
+      tdee: Math.round(tdee)
     };
-  }, [weight, height, heightFt, heightIn, unit, gender, age, activity, goal]);
+  }, [weight, height, heightFt, heightIn, unit, gender, age, activity]);
 
   const handleCopy = () => {
     if (!results) return;
     const text = `Calorie Report:
-Daily Maintenance: ${results.tdee} kcal
-Target Calories: ${results.targetCalories} kcal
-Goal: ${goal.replace('_', ' ')}
+Estimated daily energy expenditure: ${results.tdee} kcal
 BMR: ${results.bmr} kcal`;
     
     navigator.clipboard.writeText(text);
@@ -120,7 +104,7 @@ BMR: ${results.bmr} kcal`;
           transition={{ delay: 0.2 }}
           className="text-lg text-gray-500 dark:text-gray-400 max-w-2xl mx-auto"
         >
-          Calculate your daily calorie needs based on your activity level and fitness goals.
+          Explore estimated adult daily energy expenditure. Results are not an eating target or medical advice.
         </motion.p>
       </div>
 
@@ -147,7 +131,7 @@ BMR: ${results.bmr} kcal`;
                     <option value="female">Female</option>
                   </select>
                 </div>
-                <CalculatorInput label="Age" value={age} onChange={setAge} min={1} max={120} />
+                <CalculatorInput label="Age" value={age} onChange={setAge} min={18} max={120} />
               </div>
 
               <CalculatorInput label={`Weight (${unit === 'metric' ? 'kg' : 'lbs'})`} value={weight} onChange={setWeight} min={1} max={500} step={0.1} />
@@ -172,16 +156,7 @@ BMR: ${results.bmr} kcal`;
                 </select>
               </div>
 
-              <div className="space-y-2">
-                <label className="text-sm font-bold text-gray-700 dark:text-gray-300">Goal</label>
-                <select value={goal} onChange={(e) => setGoal(e.target.value as any)} className="w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm font-bold focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 dark:border-gray-700 dark:bg-gray-800 dark:text-white">
-                  <option value="maintain">Maintain Weight</option>
-                  <option value="lose_05">Lose 0.5kg / week</option>
-                  <option value="lose_1">Lose 1kg / week</option>
-                  <option value="gain_05">Gain 0.5kg / week</option>
-                  <option value="gain_1">Gain 1kg / week</option>
-                </select>
-              </div>
+
             </div>
           </div>
         </div>
@@ -191,7 +166,7 @@ BMR: ${results.bmr} kcal`;
             {results ? (
               <div className="space-y-8 flex-1">
                 <div className="flex items-center justify-between">
-                  <h3 className="text-xl font-bold text-gray-900 dark:text-white">Daily Calorie Needs</h3>
+                  <h3 className="text-xl font-bold text-gray-900 dark:text-white">Estimated Daily Energy Expenditure</h3>
                   <div className="flex gap-2">
                     <button onClick={handleCopy} className="p-2 rounded-xl bg-gray-100 text-gray-600 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-400 transition-colors">{copied ? <Check className="h-5 w-5 text-green-500" /> : <Share2 className="h-5 w-5" />}</button>
                     <button onClick={() => window.print()} className="p-2 rounded-xl bg-gray-100 text-gray-600 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-400 transition-colors"><Printer className="h-5 w-5" /></button>
@@ -200,29 +175,13 @@ BMR: ${results.bmr} kcal`;
 
                 <div className="flex flex-col items-center text-center py-4">
                   <motion.div initial={{ scale: 0.5, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="relative">
-                    <h2 className="text-8xl font-black text-gray-900 dark:text-white tabular-nums">{results.targetCalories}</h2>
+                    <h2 className="text-8xl font-black text-gray-900 dark:text-white tabular-nums">{results.tdee}</h2>
                     <div className="absolute -top-4 -right-8 px-4 py-1 rounded-full text-xs font-black text-white shadow-lg bg-orange-500">Calories / Day</div>
                   </motion.div>
-                  <p className="mt-4 text-lg font-bold text-gray-500 dark:text-gray-400">To {goal.replace('_', ' ')}</p>
+                  <p className="mt-4 text-lg font-bold text-gray-500 dark:text-gray-400">Estimated expenditure, not a dietary target</p>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                  <div className="p-4 rounded-2xl bg-gray-50 dark:bg-gray-800/50 border border-gray-100 dark:border-gray-700">
-                    <span className="text-xs font-bold text-gray-500 uppercase">Protein</span>
-                    <p className="text-xl font-black text-gray-900 dark:text-white">{results.protein}g</p>
-                    <div className="h-1 w-full bg-blue-500 rounded-full mt-2" />
-                  </div>
-                  <div className="p-4 rounded-2xl bg-gray-50 dark:bg-gray-800/50 border border-gray-100 dark:border-gray-700">
-                    <span className="text-xs font-bold text-gray-500 uppercase">Carbs</span>
-                    <p className="text-xl font-black text-gray-900 dark:text-white">{results.carbs}g</p>
-                    <div className="h-1 w-full bg-green-500 rounded-full mt-2" />
-                  </div>
-                  <div className="p-4 rounded-2xl bg-gray-50 dark:bg-gray-800/50 border border-gray-100 dark:border-gray-700">
-                    <span className="text-xs font-bold text-gray-500 uppercase">Fats</span>
-                    <p className="text-xl font-black text-gray-900 dark:text-white">{results.fats}g</p>
-                    <div className="h-1 w-full bg-yellow-500 rounded-full mt-2" />
-                  </div>
-                </div>
+                <p className="text-sm text-gray-600 dark:text-gray-300">For individual nutritional needs, consult a qualified healthcare professional. This adult estimate is not suitable for children or as a personal eating plan.</p>
 
                 <div className="p-6 rounded-2xl bg-orange-50/50 border border-orange-100 dark:bg-orange-900/10 dark:border-orange-900/20 space-y-4">
                   <div className="flex items-center justify-between">
@@ -230,7 +189,7 @@ BMR: ${results.bmr} kcal`;
                     <span className="font-black text-orange-900 dark:text-orange-400">{results.bmr} kcal</span>
                   </div>
                   <div className="flex items-center justify-between">
-                    <span className="text-sm font-bold text-orange-900 dark:text-orange-400">Maintenance Calories (TDEE)</span>
+                    <span className="text-sm font-bold text-orange-900 dark:text-orange-400">Estimated TDEE</span>
                     <span className="font-black text-orange-900 dark:text-orange-400">{results.tdee} kcal</span>
                   </div>
                 </div>
@@ -238,7 +197,7 @@ BMR: ${results.bmr} kcal`;
             ) : (
               <div className="flex-1 flex flex-col items-center justify-center text-center text-gray-400">
                 <Calculator className="h-16 w-16 mb-4 opacity-10" />
-                <p className="font-bold">Enter your details to calculate your daily calorie needs</p>
+                <p className="font-bold">Enter valid adult measurements to calculate an estimate.</p>
               </div>
             )}
           </div>

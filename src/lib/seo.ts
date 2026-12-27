@@ -1,5 +1,5 @@
 import { TOOL_DIRECTORY as TOOLS } from '../constants/directory';
-import { CATEGORY_INFO } from '../constants/categories';
+import { SEO_CLUSTERS } from '../constants/seoClusters';
 
 export const BASE_URL = 'https://sohelix.com';
 
@@ -76,6 +76,8 @@ export function generateMeta({ type, name, categoryName, description }: MetaInpu
  * Logic to find related tools for internal linking
  */
 export function getRelatedTools(currentToolId: string, category: string, limit = 6) {
-  return TOOLS.filter(t => t.category === category && t.id !== currentToolId)
-    .slice(0, limit);
+  const cluster = SEO_CLUSTERS.find(group => group.ids.some(id => id === currentToolId));
+  const relevant = (cluster?.ids ?? []).filter(id => id !== currentToolId);
+  const ordered = [...relevant, ...TOOLS.filter(t => t.category === category && t.id !== currentToolId).map(t => t.id)];
+  return [...new Set(ordered)].map(id => TOOLS.find(t => t.id === id)).filter((t): t is typeof TOOLS[number] => !!t).slice(0, limit);
 }

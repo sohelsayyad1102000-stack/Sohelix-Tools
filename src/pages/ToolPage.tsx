@@ -4,9 +4,10 @@ import { TOOLS } from '../constants/tools';
 import { CATEGORY_INFO } from '../constants/categories';
 import { SEO } from '../components/SEO';
 import { NotFound } from './NotFound';
+import { getEditorialFaqs } from '../constants/seoFaqs';
 import { TOOL_GUIDES } from '../constants/toolGuides';
 import { RelatedTools } from '../components/RelatedTools';
-import { generateMeta } from '../lib/seo';
+import { generateMeta, getRelatedTools } from '../lib/seo';
 import { cn, formatBytes } from '../lib/utils';
 import {
   Upload,
@@ -170,26 +171,7 @@ export const ToolPage: React.FC<{ slug?: string }> = ({ slug: propSlug }) => {
 
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  const relatedTools = useMemo(() => {
-    if (!tool) return [];
-
-    // Explicitly defined related tools
-    if (tool.relatedTools && tool.relatedTools.length > 0) {
-      const explicitRelated = TOOLS.filter(t => tool.relatedTools?.includes(t.id));
-      if (explicitRelated.length > 0) {
-        // If we have explicit ones, we can still fill up to 4 with category matches
-        const others = TOOLS.filter(t =>
-          t.id !== tool.id &&
-          t.category === tool.category &&
-          !tool.relatedTools?.includes(t.id)
-        ).slice(0, 4 - explicitRelated.length);
-        return [...explicitRelated, ...others];
-      }
-    }
-
-    // Fallback to category matches
-    return TOOLS.filter(t => t.id !== tool.id && t.category === tool.category).slice(0, 4);
-  }, [tool]);
+  const relatedTools = useMemo(() => tool ? getRelatedTools(tool.id, tool.category, 6) : [], [tool]);
 
   // cleanup on unmount or file change
   React.useEffect(() => {
@@ -331,10 +313,11 @@ export const ToolPage: React.FC<{ slug?: string }> = ({ slug: propSlug }) => {
 
   if (!tool) return <NotFound />;
 
+  const faqs = getEditorialFaqs(tool.id, tool.faqs);
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    "mainEntity": tool.faqs.map(faq => ({
+    "mainEntity": faqs.map(faq => ({
       "@type": "Question",
       "name": faq.question,
       "acceptedAnswer": {
@@ -382,8 +365,8 @@ export const ToolPage: React.FC<{ slug?: string }> = ({ slug: propSlug }) => {
       {
         "@type": "ListItem",
         "position": 2,
-        "name": "Tools",
-        "item": "https://sohelix.com/#tools"
+        "name": CATEGORY_INFO[tool.category]?.title || tool.category,
+        "item": `https://sohelix.com/categories/${tool.category}/`
       },
       {
         "@type": "ListItem",
@@ -409,7 +392,7 @@ export const ToolPage: React.FC<{ slug?: string }> = ({ slug: propSlug }) => {
         slug={tool.slug}
         canonical={`/tools/${tool.slug}`}
         noindex={isVariantPath}
-        schema={[faqSchema, webAppSchema, webPageSchema, breadcrumbSchema]}
+        schema={[...(faqs.length ? [faqSchema] : []), webAppSchema, webPageSchema, breadcrumbSchema]}
       />
       <AnalyticsTracker toolName={tool.id} />
 
@@ -444,7 +427,7 @@ export const ToolPage: React.FC<{ slug?: string }> = ({ slug: propSlug }) => {
           </div>
 
           <div className="mt-5 flex flex-wrap justify-center gap-2">
-            {['Privacy-First', 'Browser-Based', 'No Upload', 'Instant'].map(badge => (
+            {['Browser-Based', 'No Sign-up', tool.id === 'currency-converter' ? 'Dated Rates' : 'Local Input Processing'].map(badge => (
               <span key={badge} className="inline-flex items-center gap-1.5 rounded-xl bg-gray-50 px-4 py-2 text-xs font-black uppercase tracking-widest text-gray-600 border border-gray-100 dark:bg-gray-900 dark:text-gray-400 dark:border-gray-800 transition-all hover:border-blue-200 hover:text-blue-600">
                 <CheckCircle2 className="h-3.5 w-3.5 text-green-500" />
                 {badge}
@@ -456,7 +439,7 @@ export const ToolPage: React.FC<{ slug?: string }> = ({ slug: propSlug }) => {
             <div className="flex items-center gap-6 overflow-x-auto pb-4 no-scrollbar">
               <div className="flex items-center gap-2 shrink-0">
                 <Shield className="h-5 w-5 text-green-500" />
-                <span className="text-[10px] font-black text-gray-400 uppercase tracking-widest">Local File Processing</span>
+                <span className="text-[10px] font-black text-gray-400 uppercase tracking-widest">Browser-Based Processing</span>
               </div>
               <div className="flex items-center gap-2 shrink-0">
                 <Zap className="h-5 w-5 text-yellow-500" />
@@ -464,7 +447,7 @@ export const ToolPage: React.FC<{ slug?: string }> = ({ slug: propSlug }) => {
               </div>
               <div className="flex items-center gap-2 shrink-0">
                 <Lock className="h-5 w-5 text-blue-500" />
-                <span className="text-[10px] font-black text-gray-400 uppercase tracking-widest">End-to-End Local</span>
+                <span className="text-[10px] font-black text-gray-400 uppercase tracking-widest">No Account Required</span>
               </div>
             </div>
           </div>
@@ -633,7 +616,7 @@ export const ToolPage: React.FC<{ slug?: string }> = ({ slug: propSlug }) => {
                 <div className="rounded-3xl bg-blue-600 p-8 text-white shadow-2xl shadow-blue-500/20">
                   <h3 className="text-xl font-bold mb-4">Privacy Assurance</h3>
                   <p className="text-blue-100 leading-relaxed italic border-l-4 border-blue-400 pl-4">
-                    Sohelix designs its file tools to process files in your browser. See our privacy policy for information about analytics and third-party services.
+                    Sohelix designs its file tools to process files in your browser. See our <Link to="/privacy-policy/" className="underline">privacy policy</Link> for information about analytics and third-party services.
                   </p>
                   <div className="mt-6 flex items-center gap-3">
                     <Shield className="h-6 w-6 text-blue-200" />
@@ -702,11 +685,11 @@ export const ToolPage: React.FC<{ slug?: string }> = ({ slug: propSlug }) => {
               </div>
 
               {/* FAQ Section */}
-              {tool.faqs.length > 0 && (
+              {faqs.length > 0 && (
                 <div className="pt-24">
                   <h2 className="text-3xl font-black text-gray-900 dark:text-white tracking-tight text-center mb-16">Frequently Asked Questions</h2>
                   <div className="mx-auto max-w-4xl space-y-4">
-                    {tool.faqs.map((faq, i) => (
+                    {faqs.map((faq, i) => (
                       <details key={i} className="group rounded-3xl border border-gray-200 bg-white p-6 dark:border-gray-800 dark:bg-gray-900 [&_summary::-webkit-details-marker]:hidden">
                         <summary className="flex cursor-pointer items-center justify-between gap-1.5 text-gray-900 dark:text-white">
                           <h3 className="text-lg font-bold">{faq.question}</h3>
@@ -730,7 +713,7 @@ export const ToolPage: React.FC<{ slug?: string }> = ({ slug: propSlug }) => {
                 <div className="absolute top-0 right-0 -mr-12 -mt-12 bg-white/10 h-64 w-64 rounded-full blur-3xl group-hover:bg-white/20 transition-all duration-700"></div>
                 <h2 className="relative z-10 text-4xl font-black mb-6">Ready to Optimize Your Assets?</h2>
                 <p className="relative z-10 text-xl text-blue-100 mb-10 max-w-2xl mx-auto">
-                  Experience fast, secure, and professional browser-based processing. 100% private, no registration required.
+                  Use the tool in your browser without creating an account. Review the result before relying on it.
                 </p>
                 <button
                   onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
@@ -747,10 +730,10 @@ export const ToolPage: React.FC<{ slug?: string }> = ({ slug: propSlug }) => {
               <div className="rounded-2xl border border-gray-200 bg-white p-6 dark:border-gray-800 dark:bg-gray-900">
                 <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
                   <ZapIcon className="h-5 w-5 text-yellow-500" />
-                  Popular Tools
+                  Related workflow tools
                 </h3>
                 <div className="space-y-3">
-                  {TOOLS.filter(t => t.id !== tool.id).slice(0, 6).map(t => (
+                  {relatedTools.map(t => (
                     <Link
                       key={t.id}
                       to={`/tools/${t.slug}/`}
@@ -767,7 +750,7 @@ export const ToolPage: React.FC<{ slug?: string }> = ({ slug: propSlug }) => {
 
               <div className="rounded-2xl border border-gray-200 bg-blue-600 p-6 text-white shadow-lg shadow-blue-500/20">
                 <h3 className="text-lg font-bold mb-2">Need Help?</h3>
-                <p className="text-sm text-blue-100 mb-4">Our tools are free and secure. If you have any questions, feel free to contact us.</p>
+                <p className="text-sm text-blue-100 mb-4">Our tools are free to use. If you have any questions, feel free to contact us.</p>
                 <Link
                   to="/contact/"
                   className="block w-full py-2 text-center bg-white text-blue-600 rounded-lg font-bold text-sm hover:bg-blue-50 transition-colors"
@@ -787,6 +770,14 @@ export const ToolPage: React.FC<{ slug?: string }> = ({ slug: propSlug }) => {
             {TOOL_GUIDES[tool.id].preset && <a href={'/tools/' + tool.slug + '/' + TOOL_GUIDES[tool.id].preset!.query} className="font-semibold text-blue-700 dark:text-blue-300 underline">{TOOL_GUIDES[tool.id].preset!.label}</a>}
             {TOOL_GUIDES[tool.id].article && <Link to={'/blog/' + TOOL_GUIDES[tool.id].article + '/'} className="font-semibold text-blue-700 dark:text-blue-300 underline">Read the full guide</Link>}
           </div>
+        </section>}
+        {['bmi-calculator','bmr-calculator','body-fat-calculator','ideal-weight-calculator','calorie-calculator'].includes(tool.id) && <section className="mx-auto max-w-5xl rounded-2xl border border-gray-200 dark:border-gray-800 p-6 my-10">
+          <h2 className="text-xl font-bold mb-3">How to interpret health estimates</h2>
+          <p>These tools provide general equation-based estimates, not diagnoses, individual weight goals or treatment advice. For context about the limits of height and weight measures, see the <a className="underline text-blue-600 dark:text-blue-300" href="https://www.cdc.gov/bmi/about/">CDC explanation of BMI</a>. A qualified clinician can interpret individual results.</p>
+        </section>}
+        {['advanced-loan-calculator','emi-calculator','interest-calculator','sip-calculator','inflation-calculator','currency-converter'].includes(tool.id) && <section className="mx-auto max-w-5xl rounded-2xl border border-gray-200 dark:border-gray-800 p-6 my-10">
+          <h2 className="text-xl font-bold mb-3">Understand the assumptions</h2>
+          <p>These are educational estimates, not financial advice, lender quotes or guaranteed returns. Compare assumptions and check actual rates, charges and risks. For a separate example of interest projections, see the <a className="underline text-blue-600 dark:text-blue-300" href="https://www.investor.gov/financial-tools-calculators/calculators/compound-interest-calculator">Investor.gov compound interest calculator</a>.</p>
         </section>}
         {/* Related Tools Section */}
         <RelatedTools

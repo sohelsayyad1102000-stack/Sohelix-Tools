@@ -92,6 +92,7 @@ export const Contact = () => {
                   method="POST"
                   className="space-y-6"
                 >
+                  <p className="text-sm text-gray-600 dark:text-gray-300">Your submitted details and message are sent via FormSubmit.co to our support email. Please do not send passwords, identity documents or confidential files. Read our <a className="underline text-blue-600 dark:text-blue-300" href="/privacy-policy/">privacy policy</a>.</p>
                   {/* Hidden Fields */}
                   <input type="hidden" name="_subject" value="New Contact Form Submission" />
 

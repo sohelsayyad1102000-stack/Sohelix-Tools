@@ -10,7 +10,7 @@ export const TOOLS: Tool[] = [
     slug: 'exam-photo-resizer',
     category: 'image-tools',
     isNew: true,
-    seo: {"title": "Exam Photo Resizer – 200×230 Pixels & 20–50 KB", "description": "Resize an application photo to 200×230 pixels or custom dimensions. Set a maximum KB, preview the crop and download a JPG locally.", "keywords": ["exam photo resizer", "resize photo 200x230 pixels", "photo 20 to 50 kb", "application photo size", "photo resize pixels and kb"]},
+    seo: {"title": "Exam Photo Resizer – Pixels and Maximum KB", "description": "Resize an application photo to 200×230 pixels or custom dimensions, set a maximum KB and check the actual JPEG size before downloading.", "keywords": ["exam photo resizer", "resize photo 200x230 pixels", "photo 20 to 50 kb", "application photo size", "photo resize pixels and kb"]},
     features: ["Custom width and height in pixels", "Maximum JPEG file size in KB", "Crop positioning or white margins", "Actual file size and dimensions shown", "JPG, PNG and WebP input; JPEG output"],
     benefits: ["Keep the original file", "Check dimensions and file size together", "No account or image upload required"],
     useCases: ["Exam application photographs", "Online job application photos", "Forms asking for a small JPG"],
@@ -28,7 +28,7 @@ export const TOOLS: Tool[] = [
     slug: 'signature-resizer',
     category: 'image-tools',
     isNew: true,
-    seo: {"title": "Signature Resizer – 140×60 Pixels, 10–20 KB", "description": "Resize a signature to 140×60 pixels or another size with a white background. Check actual JPEG bytes and preserve the complete signature.", "keywords": ["signature resize 140x60", "signature resize 10 to 20 kb", "resize signature online", "signature size in pixels and kb"]},
+    seo: {"title": "Signature Resizer – Pixels and Maximum KB", "description": "Resize a signature to 140×60 pixels or custom dimensions, preserve the complete signature and check actual JPEG size against form limits.", "keywords": ["signature resize 140x60", "signature resize 10 to 20 kb", "resize signature online", "signature size in pixels and kb"]},
     features: ["Custom signature canvas in pixels", "White margins to preserve the entire signature", "Optional crop positioning", "Maximum JPEG file size and minimum-size warning", "Output preview and actual byte count"],
     benefits: ["Preserve signature shape", "Check a form’s size limit before upload", "Process sensitive signature images locally"],
     useCases: ["Scanned handwritten signatures", "Exam and employment application forms", "Forms requesting small JPEG signatures"],
@@ -349,7 +349,7 @@ export const TOOLS: Tool[] = [
     seo: {
       title: "JPG to PNG Converter – Convert JPEG Online",
       description: "Convert JPEG photos to PNG in your browser. Check the resulting dimensions and size; conversion does not restore lost detail or remove a background.",
-      keywords: ['jpg to png', 'convert jpg to png', 'online image converter', 'jpg to png free', 'batch jpg to png', 'lossless jpg to png'],
+      keywords: ["jpg to png", "convert jpg to png", "jpg to png free", "batch jpg to png", "lossless jpg to png"],
     },
     features: [
       'Instant client-side conversion',
@@ -606,7 +606,7 @@ export const TOOLS: Tool[] = [
     seo: {
       title: "PNG to JPG Converter – Free Online Image Tool",
       description: "Convert PNG images to JPG with adjustable quality. Download a JPEG copy suitable for sharing, forms and websites.",
-      keywords: ['png to jpg', 'convert png to jpg', 'online image converter'],
+      keywords: ["png to jpg", "convert png to jpg"],
     },
     features: ['Fast conversion', 'Quality control', 'Batch support'],
     benefits: ['Reduce file size', 'Better compatibility'],
@@ -637,9 +637,9 @@ export const TOOLS: Tool[] = [
     slug: 'image-to-base64',
     category: 'image-tools',
     seo: {
-      title: "Image to Base64 – Convert Images to Text Online",
-      description: "Encode an image as Base64 for use in data URLs and web projects. Review the encoded string and copy the result.",
-      keywords: ['image to base64', 'base64 encoder', 'data uri generator'],
+      title: "Image to Base64 Converter – Image Data URL",
+      description: "Encode an image as Base64 for data URLs and web projects. Review and copy the result, without confusing encoding with compression.",
+      keywords: ["image to base64", "data uri generator"],
     },
     features: ['Instant encoding', 'Copy to clipboard', 'Data URI support'],
     benefits: ['Reduce HTTP requests', 'Embed images in code'],
@@ -1031,7 +1031,7 @@ export const TOOLS: Tool[] = [
     isNew: true,
     seo: {
       title: "Convert Images to PDF – Combine JPG and PNG Pages",
-      description: "Arrange JPG, PNG or WebP photos into PDF pages, choose page settings, and download the document.",
+      description: "Combine photographs and JPG or PNG images into one PDF. Arrange page order, select page settings and check the output before sharing.",
       keywords: ['image to pdf', 'convert jpg to pdf', 'png to pdf', 'online pdf maker', 'images to pdf'],
     },
     features: [
@@ -1115,7 +1115,7 @@ export const TOOLS: Tool[] = [
     seo: {
       title: "Merge PDF Online – Combine Application Documents",
       description: "Arrange PDF files in the required order and merge them into a single PDF. Check the final page order before uploading.",
-      keywords: ['merge pdf', 'combine pdf', 'join pdf files', 'pdf merger online', 'free pdf tools'],
+      keywords: ["merge pdf", "combine pdf", "join pdf files", "pdf merger online"],
     },
     features: [
       'Combine unlimited PDF files',
@@ -1197,7 +1197,7 @@ export const TOOLS: Tool[] = [
     seo: {
       title: "Split PDF Online – Extract a Page Range",
       description: "Extract selected pages or split a PDF into smaller documents. Review page numbers and open the downloaded PDF before submitting.",
-      keywords: ['split pdf', 'extract pages from pdf', 'pdf splitter online', 'separate pdf pages', 'free pdf tools'],
+      keywords: ["split pdf", "extract pages from pdf", "pdf splitter online", "separate pdf pages"],
     },
     features: [
       'Extract page ranges',
@@ -1279,7 +1279,7 @@ export const TOOLS: Tool[] = [
     seo: {
       title: "BMI Calculator – Calculate Body Mass Index",
       description: "Calculate body mass index from height and weight in metric or imperial units. BMI is a screening measure, not a diagnosis.",
-      keywords: ['bmi calculator', 'body mass index', 'calculate bmi online', 'ideal weight calculator', 'health calculator', 'bmi calculator for men', 'bmi calculator for women'],
+      keywords: ["bmi calculator", "body mass index", "calculate bmi online", "health calculator", "bmi calculator for men", "bmi calculator for women"],
     },
     features: [
       'Instant real-time calculation',
@@ -1447,7 +1447,7 @@ export const TOOLS: Tool[] = [
     id: 'calorie-calculator',
     name: 'Calorie Calculator',
     title: 'Calorie Calculator Online Free',
-    description: 'Calculate your daily calorie needs based on your activity level and fitness goals — maintain, lose, or gain weight.',
+    description: 'Explore an adult estimate of daily energy expenditure based on body measurements and activity. This is not a diet plan.',
     icon: 'Zap',
     slug: 'calorie-calculator',
     category: 'calculator-tools',
@@ -1455,36 +1455,28 @@ export const TOOLS: Tool[] = [
     seo: {
       title: "Calorie Calculator – Estimate Daily Energy Needs",
       description: "Explore an estimate of daily energy needs based on personal inputs and activity. Results are general estimates, not a dietary prescription.",
-      keywords: ['calorie calculator', 'daily calorie needs', 'tdee calculator', 'weight loss calculator', 'calorie deficit calculator'],
+      keywords: ["calorie calculator", "estimated energy expenditure", "tdee calculator", "adult energy estimate"],
     },
     features: [
-      'Mifflin-St Jeor Equation accuracy',
+      'Mifflin-St Jeor equation estimate',
       'Activity level adjustments',
-      'Goal-based calorie targets',
-      'Macronutrient breakdown (P/C/F)',
+      'Estimated resting and daily energy expenditure',
       'Metric & Imperial support',
       'Instant real-time results',
     ],
     benefits: [
-      'Personalized nutrition planning',
-      'Achieve weight goals faster',
+      'Understand estimate limitations',
       'Understand your metabolism',
       'No registration required',
     ],
     useCases: [
-      'Weight loss planning',
-      'Muscle gain tracking',
-      'Daily nutrition monitoring',
-      'Fitness coaching',
+      'Adult energy expenditure education',
+      'Comparing activity assumptions',
     ],
     faqs: [
       {
         question: 'What is TDEE?',
         answer: 'TDEE stands for Total Daily Energy Expenditure. It is the total number of calories your body burns in a day, including physical activity.',
-      },
-      {
-        question: 'How many calories should I eat to lose weight?',
-        answer: 'To lose about 0.5kg per week, a deficit of 500 calories per day from your TDEE is generally recommended.',
       },
     ],
     steps: [
@@ -1505,11 +1497,11 @@ export const TOOLS: Tool[] = [
       <div class="space-y-8">
         <section>
           <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">Understanding Your Calorie Needs</h2>
-          <p class="text-gray-600 dark:text-gray-400 mb-4">Calories are the energy that fuels your body. Knowing how many calories you need daily is the foundation of any successful fitness or health plan. Our <strong>Calorie Calculator</strong> uses the scientifically validated Mifflin-St Jeor equation to provide highly accurate estimates of your energy requirements.</p>
+          <p class="text-gray-600 dark:text-gray-400 mb-4">The calorie calculator uses an equation to illustrate estimated adult energy expenditure. Individual needs vary, and the estimate is not a personalized diet prescription.</p>
         </section>
         <section>
           <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">How It Works</h2>
-          <p class="text-gray-600 dark:text-gray-400 mb-4">The calculator takes your age, gender, height, and weight to determine your Basal Metabolic Rate (BMR). It then applies an activity multiplier to find your Total Daily Energy Expenditure (TDEE). Finally, it adjusts this number based on your specific goal (weight loss, maintenance, or gain).</p>
+          <p class="text-gray-600 dark:text-gray-400 mb-4">The calculator takes your age, gender, height, and weight to determine your Basal Metabolic Rate (BMR). It then applies an activity multiplier to find your Total Daily Energy Expenditure (TDEE). The result is an approximate energy expenditure estimate, not a recommended calorie intake.</p>
         </section>
       </div>
     `,
@@ -1584,7 +1576,7 @@ export const TOOLS: Tool[] = [
     category: 'calculator-tools',
     isNew: true,
     seo: {
-      title: "Ideal Weight Calculator – Compare Formula Estimates",
+      title: "Ideal Weight Calculator – Formula Estimates",
       description: "Compare historical body-weight formula estimates using height and other requested inputs. Results are not personalized health targets.",
       keywords: ['ideal weight calculator', 'target weight', 'healthy weight for height', 'weight goal calculator', 'devine formula'],
     },
@@ -1704,7 +1696,7 @@ export const TOOLS: Tool[] = [
     seo: {
       title: "Simple and Compound Interest Calculator",
       description: "Compare simple and compound interest using principal, interest rate and time. See estimated interest and the resulting balance.",
-      keywords: ['interest calculator', 'simple interest', 'compound interest', 'savings calculator', 'finance tool'],
+      keywords: ["interest calculator", "simple interest", "compound interest", "savings calculator"],
     },
     features: [
       'Simple Interest calculation',
@@ -1788,9 +1780,9 @@ export const TOOLS: Tool[] = [
     category: 'calculator-tools',
     isNew: true,
     seo: {
-      title: "EMI Calculator – Estimate Monthly Loan Payments",
-      description: "Estimate monthly loan installments, total interest and repayment from loan amount, interest rate and tenure. Compare repayment scenarios.",
-      keywords: ['emi calculator', 'loan calculator', 'mortgage calculator', 'monthly payment', 'finance tool'],
+      title: "EMI Calculator – Monthly Loan Installments",
+      description: "Estimate your monthly installment using loan amount, annual interest rate and tenure. Compare repayment scenarios and confirm lender fees.",
+      keywords: ["emi calculator", "monthly loan installment", "monthly payment estimate", "loan tenure calculator"],
     },
     features: [
       'Monthly EMI calculation',
@@ -2248,7 +2240,7 @@ export const TOOLS: Tool[] = [
     category: 'text-tools',
     isNew: true,
     seo: {
-      title: "Case Converter – Uppercase, Lowercase and Title Case",
+      title: "Case Converter – Uppercase, Lowercase, Title Case",
       description: "Change the letter case of text online, including uppercase, lowercase and title case. Copy the formatted result for your work.",
       keywords: ['case converter', 'uppercase to lowercase', 'title case generator', 'sentence case', 'text formatting'],
     },
@@ -2561,7 +2553,7 @@ export const TOOLS: Tool[] = [
     isNew: true,
     seo: {
       title: "Image Color Palette Generator – Extract Colors",
-      description: "Extract a color palette from an image and inspect the resulting color codes for design projects.",
+      description: "Extract representative HEX and RGB colors from an image. Copy the palette and use the color picker for specific pixels.",
       keywords: ['color palette generator', 'extract colors from image', 'image color extractor', 'hex code finder', 'design tool'],
     },
     features: [
@@ -2666,7 +2658,7 @@ export const TOOLS: Tool[] = [
     seo: {
       title: "Convert WebP to JPG Online – JPEG for Uploads",
       description: "Convert WebP to JPEG for websites and forms that accept JPG. Preview the conversion and download it from your browser.",
-      keywords: ['webp to jpg', 'convert webp to jpeg', 'webp converter', 'image conversion'],
+      keywords: ["webp to jpg", "convert webp to jpeg", "image conversion"],
     },
     features: [
       'High-quality conversion',
@@ -3098,9 +3090,9 @@ export const TOOLS: Tool[] = [
     category: 'finance-tools',
     isNew: true,
     seo: {
-      title: "Loan Calculator – EMI and Amortization Schedule",
-      description: "Estimate monthly loan repayments and total interest, and inspect how payments change the outstanding balance over time.",
-      keywords: ['loan calculator', 'mortgage calculator', 'amortization schedule', 'loan comparison', 'debt planner'],
+      title: "Loan Amortization Calculator – Payment Schedule",
+      description: "Estimate loan payments, total interest and the outstanding balance over time with an amortization schedule.",
+      keywords: ["loan amortization calculator", "loan repayment schedule", "total interest calculator", "loan balance schedule", "loan comparison"],
     },
     features: [
       'Full amortization schedule',
@@ -3150,7 +3142,7 @@ export const TOOLS: Tool[] = [
     category: 'finance-tools',
     isNew: true,
     seo: {
-      title: "Percentage Calculator – Percent Change and Difference",
+      title: "Percentage Calculator – Change and Difference",
       description: "Calculate a percentage of a value, percentage change, difference or reverse percentage using the appropriate calculation mode.",
       keywords: ['percentage calculator', 'percent change', 'percentage increase', 'math tool', 'discount calculator'],
     },
@@ -3309,7 +3301,7 @@ export const TOOLS: Tool[] = [
     seo: {
       title: "PDF to JPG Converter – Convert PDF Pages to Images",
       description: "Export PDF pages as JPG images with available quality settings. Select the pages and download the generated JPEG files.",
-      keywords: ['pdf to jpg', 'convert pdf to jpg', 'pdf to jpeg', 'online pdf converter'],
+      keywords: ["pdf to jpg", "convert pdf to jpg", "pdf to jpeg"],
     },
     features: [
       'Adjustable JPG quality',
@@ -3415,7 +3407,7 @@ export const TOOLS: Tool[] = [
     seo: {
       title: "PDF Page Counter – Count PDF Pages Before Upload",
       description: "Check how many pages are in a PDF before an application or document upload. Open the file locally and read its page count.",
-      keywords: ['pdf page counter', 'count pdf pages', 'check pdf length', 'pdf metadata viewer'],
+      keywords: ["pdf page counter", "count pdf pages", "check pdf length"],
     },
     features: [
       'Instant page counting',
@@ -4484,7 +4476,7 @@ export const TOOLS: Tool[] = [
     seo: {
       title: "PDF to Word Converter – Extract Editable DOCX",
       description: "Convert available PDF content into DOCX. Review the extracted text, layout and scanned-page limitations before editing.",
-      keywords: ['PDF to Word converter', 'free PDF to Word online', 'convert PDF to DOCX', 'PDF to Word without software', 'OCR PDF to Word', 'pdf to doc', 'online pdf converter'],
+      keywords: ["PDF to Word converter", "free PDF to Word online", "convert PDF to DOCX", "PDF to Word without software", "OCR PDF to Word", "pdf to doc"],
     },
     features: [
       'Fast client-side PDF to Word conversion',

@@ -9,7 +9,7 @@ const faqs = [
   },
   {
     question: "Are my images uploaded or stored on your servers?",
-    answer: "No. Sohelix operates entirely client-side. This means all image processing happens directly within your web browser. Your files are never uploaded to our servers, ensuring complete privacy and security."
+    answer: "Our local image tools are designed to process selected images on your device, not upload them to Sohelix. Optional analytics, outside rate providers and contact messages are separate; see the privacy policy."
   },
   {
     question: "How does image compression work without uploading?",
@@ -17,7 +17,7 @@ const faqs = [
   },
   {
     question: "Is this tool safe to use for sensitive documents?",
-    answer: "Absolutely. Because your files never leave your device and are not transmitted over the internet to our servers, Sohelix is highly secure for processing sensitive or private images."
+    answer: "Local file processing avoids a server upload, but does not guarantee absolute security. Avoid using confidential documents on shared or untrusted devices and keep your original files."
   },
   {
     question: "What image formats are supported?",
@@ -25,11 +25,11 @@ const faqs = [
   },
   {
     question: "Can I use Sohelix on my mobile phone?",
-    answer: "Yes! Sohelix is fully responsive and designed to work seamlessly on desktop computers, tablets, and mobile smartphones."
+    answer: "Sohelix is designed for desktop, tablet and mobile browsers. Memory and browser support can affect individual tools."
   },
   {
     question: "Is there a file size limit?",
-    answer: "Because processing happens on your device, the file size limit is primarily determined by your device's available memory (RAM) and browser capabilities, rather than a hard server limit."
+    answer: "Limits vary by tool and device. Check the tool’s stated maximum and your browser capabilities; large files may require more memory."
   },
   {
     question: "Do you add watermarks to processed images?",

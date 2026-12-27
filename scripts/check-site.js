@@ -8,12 +8,18 @@ assert.equal(urls.length,new Set(urls).size,'Duplicate sitemap URL');
 for (const legal of ['privacy-policy','terms']) assert.ok(urls.includes('https://sohelix.com/'+legal+'/'), 'Missing legal page: '+legal);
 assert.ok(!urls.includes('https://sohelix.com/disclaimer/'), 'Noindex disclaimer must stay out of sitemap');
 
+const uniqueTitles=new Set(), uniqueDescriptions=new Set();
 for(const url of urls){
   const route=new URL(url);
   assert.equal(route.origin,'https://sohelix.com');
   assert.ok(route.pathname.endsWith('/'));
   const html=read('dist'+route.pathname+'index.html');
   assert.ok(html.includes('data-prerendered="true"'), 'Missing prerender: '+url);
+  assert.doesNotMatch(html, /<div hidden id="S:|<!--\$\?-->|<!--\$!-->/, 'Unresolved streamed HTML: '+url);
+  const title=html.match(/<title[^>]*>([^<]+)<\/title>/)?.[1];
+  const desc=html.match(/<meta[^>]*name="description"[^>]*content="([^"]+)"/)?.[1];
+  assert.ok(title && !uniqueTitles.has(title),'Missing or duplicate title: '+url); uniqueTitles.add(title);
+  assert.ok(desc && !uniqueDescriptions.has(desc),'Missing or duplicate description: '+url); uniqueDescriptions.add(desc);
   assert.ok(!html.match(/name="robots" content="noindex/i), 'Noindex in sitemap: '+url);
   assert.equal([...html.matchAll(/<h1(?:\s|>)/g)].length, 1, "Expected one primary heading: "+url);
   // Prevent broken or redirecting internal page links from reaching production.
@@ -28,7 +34,14 @@ for(const url of urls){
       assert.ok(fs.existsSync('dist'+pathname+'index.html'), 'Broken internal route: '+href+' from '+url);
     }
   }
-  for(const [,schema] of html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)) JSON.parse(schema);
+  const schemas=[...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map(([,schema])=>JSON.parse(schema));
+  for(const schema of schemas.filter(s=>s['@type']==='FAQPage')) assert.ok(schema.mainEntity.length>0,'Empty FAQ schema: '+url);
+  if(route.pathname.startsWith('/tools/')){
+    const faq=schemas.find(s=>s['@type']==='FAQPage');
+    assert.ok(faq?.mainEntity.length>=3,'Fewer than three FAQs: '+url);
+    const visibleQuestions=[...html.matchAll(/<details\b/g)].length;
+    assert.ok(visibleQuestions>=faq.mainEntity.length,'Missing visible FAQ questions: '+url);
+  }
 }
 const missing=read('dist/404.html');
 assert.match(missing,/noindex/);

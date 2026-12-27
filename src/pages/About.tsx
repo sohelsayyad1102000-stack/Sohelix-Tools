@@ -58,8 +58,8 @@ export const About: React.FC = () => {
             <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-6">Our Core Principles</h3>
             <ul className="space-y-6">
               {[
-                { title: "Privacy First", text: "Processing happens locally on your computer. No uploads." },
-                { title: "Universal Access", text: "Free for everyone, forever. No subscriptions or signups." },
+                { title: "Privacy First", text: "Most file tools process inputs on your device. Some features request external data." },
+                { title: "Universal Access", text: "Free to use today, with no account required." },
                 { title: "Speed Redefined", text: "No waiting for server uploads or processing queues." },
                 { title: "Simplicity", text: "Crafted interfaces focused on getting the job done fast." }
               ].map((p, i) => (
@@ -82,7 +82,7 @@ export const About: React.FC = () => {
           <div className="relative z-10">
             <h2 className="text-3xl font-bold mb-6">The Creator's Vision</h2>
             <p className="text-blue-100 text-lg leading-relaxed mb-8">
-              "Sohelix (formerly sohelix.com) started as a small internal project to help our team optimize web assets faster. We quickly realized that the need for secure, browser-based tools was universal. Sohelix is designed for web developers, students, photographers and office administrators."
+              "Sohelix started as a small internal project to help our team optimize web assets faster. We quickly realized that the need for secure, browser-based tools was universal. Sohelix is designed for web developers, students, photographers and office administrators."
             </p>
             <div className="flex items-center gap-4">
               <div className="h-12 w-12 rounded-full bg-blue-500 flex items-center justify-center font-bold text-xl border-2 border-blue-400">
@@ -103,7 +103,7 @@ export const About: React.FC = () => {
         <div className="text-center mb-20">
           <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-6">How We Sustain Sohelix</h2>
           <p className="text-gray-600 dark:text-gray-400 text-lg max-w-3xl mx-auto leading-relaxed">
-            Maintaining a high-quality platform with over 60 tools takes time and resources. To keep Sohelix free for everyone without compromising privacy, we rely on non-intrusive advertising and community support. This allows us to pay for server costs and continue developing new features.
+            Maintaining a high-quality platform with over 60 tools takes time and resources. To keep Sohelix free for everyone without compromising privacy, we may use advertising in the future, subject to applicable permissions and privacy choices. Our goal is to keep everyday tools accessible.
           </p>
         </div>
 

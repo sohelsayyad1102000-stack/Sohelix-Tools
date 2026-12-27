@@ -3,18 +3,33 @@ import { RouteObject, Navigate } from 'react-router-dom';
 import { Loader2 } from 'lucide-react';
 import { NotFound } from './pages/NotFound';
 
-const Home = lazy(() => import('./pages/Home').then(m => ({ default: m.Home })));
-const ToolPage = lazy(() => import('./pages/ToolPage').then(m => ({ default: m.ToolPage })));
-const CategoryPage = lazy(() => import('./pages/CategoryPage').then(m => ({ default: m.CategoryPage })));
-const About = lazy(() => import('./pages/About').then(m => ({ default: m.About })));
-const Contact = lazy(() => import('./pages/Contact').then(m => ({ default: m.Contact })));
-const FAQ = lazy(() => import('./pages/FAQ').then(m => ({ default: m.FAQ })));
-const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy').then(m => ({ default: m.PrivacyPolicy })));
-const Terms = lazy(() => import('./pages/Terms').then(m => ({ default: m.Terms })));
-const Disclaimer = lazy(() => import('./pages/Disclaimer').then(m => ({ default: m.Disclaimer })));
-const Blog = lazy(() => import('./pages/Blog').then(m => ({ default: m.Blog })));
-const BlogPost = lazy(() => import('./pages/BlogPost').then(m => ({ default: m.BlogPost })));
-const OGPreview = lazy(() => import('./components/OGPreview').then(m => ({ default: m.OGPreview })));
+// Resolve page modules before server rendering while retaining lazy client navigation.
+const serverLoaders: Array<() => Promise<void>> = [];
+function routePage<P extends object>(loader: () => Promise<{default: React.ComponentType<P>}>) {
+  const LazyPage = lazy(loader);
+  let ServerPage: React.ComponentType<P> | undefined;
+  if (import.meta.env.SSR) serverLoaders.push(async () => { ServerPage = (await loader()).default; });
+  return function Page(props: P) {
+    return ServerPage ? React.createElement(ServerPage, props) : React.createElement(LazyPage, props);
+  };
+}
+let serverReady: Promise<void[]> | undefined;
+export function preloadRoutePages() {
+  return serverReady ??= Promise.all(serverLoaders.map(load => load()));
+}
+
+const Home = routePage(() => import('./pages/Home').then(m => ({ default: m.Home })));
+const ToolPage = routePage(() => import('./pages/ToolPage').then(m => ({ default: m.ToolPage })));
+const CategoryPage = routePage(() => import('./pages/CategoryPage').then(m => ({ default: m.CategoryPage })));
+const About = routePage(() => import('./pages/About').then(m => ({ default: m.About })));
+const Contact = routePage(() => import('./pages/Contact').then(m => ({ default: m.Contact })));
+const FAQ = routePage(() => import('./pages/FAQ').then(m => ({ default: m.FAQ })));
+const PrivacyPolicy = routePage(() => import('./pages/PrivacyPolicy').then(m => ({ default: m.PrivacyPolicy })));
+const Terms = routePage(() => import('./pages/Terms').then(m => ({ default: m.Terms })));
+const Disclaimer = routePage(() => import('./pages/Disclaimer').then(m => ({ default: m.Disclaimer })));
+const Blog = routePage(() => import('./pages/Blog').then(m => ({ default: m.Blog })));
+const BlogPost = routePage(() => import('./pages/BlogPost').then(m => ({ default: m.BlogPost })));
+const OGPreview = routePage(() => import('./components/OGPreview').then(m => ({ default: m.OGPreview })));
 
 const SuspenseWrapper = ({ children }: { children: React.ReactNode }) => (
   <Suspense fallback={

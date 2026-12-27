@@ -187,7 +187,7 @@ export const TOOL_DIRECTORY: ToolSummary[] = [
     "id": "calorie-calculator",
     "name": "Calorie Calculator",
     "title": "Calorie Calculator Online Free",
-    "description": "Calculate your daily calorie needs based on your activity level and fitness goals — maintain, lose, or gain weight.",
+    "description": "Explore an adult estimate of daily energy expenditure based on body measurements and activity. This is not a diet plan.",
     "icon": "Zap",
     "slug": "calorie-calculator",
     "category": "calculator-tools",
@@ -717,7 +717,7 @@ export const TOOL_DIRECTORY: ToolSummary[] = [
 export const BLOG_SUMMARIES: Pick<BlogPost, "id" | "title" | "description" | "slug" | "image" | "category" | "date" | "author">[] = [
   {
     "id": "bmi-calculator-guide",
-    "title": "BMI Calculator: Calculate Body Mass Index Online (With Age, Chart & Guide)",
+    "title": "What BMI Measures and What It Cannot Tell You",
     "description": "Want to quickly check if your weight is healthy? Use a BMI calculator to instantly calculate your body mass index based on your height, weight, and age.",
     "slug": "bmi-calculator-guide",
     "image": "/blog-images/bmi-calculator-guide.webp",
@@ -747,7 +747,7 @@ export const BLOG_SUMMARIES: Pick<BlogPost, "id" | "title" | "description" | "sl
   },
   {
     "id": "image-compressor-guide",
-    "title": "Image Compressor Online – Compress Image Without Losing Quality",
+    "title": "How to Reduce Image File Size: Quality vs KB",
     "description": "Searching for a fast and reliable image compressor online? Our tool helps you compress images quickly while maintaining high quality. Reduce file size for websites, emails, or social media efficiently.",
     "slug": "image-compressor-guide",
     "image": "/blog-images/image-compressor-guide.webp",
@@ -777,7 +777,7 @@ export const BLOG_SUMMARIES: Pick<BlogPost, "id" | "title" | "description" | "sl
   },
   {
     "id": "jpg-to-png-guide",
-    "title": "JPG to PNG Converter: Convert JPEG Images to PNG Without Losing Quality",
+    "title": "JPG vs PNG: When Conversion Makes Sense",
     "description": "Choosing the right image format makes a big difference in quality. Learn how to convert JPG to PNG instantly for better clarity and transparent backgrounds.",
     "slug": "jpg-to-png-guide",
     "image": "/blog-images/jpg-to-png-guide.webp",
@@ -787,7 +787,7 @@ export const BLOG_SUMMARIES: Pick<BlogPost, "id" | "title" | "description" | "sl
   },
   {
     "id": "image-watermark-guide",
-    "title": "Image Watermark Tool: Add Text or Logo Watermark to Images Online Easily",
+    "title": "How to Place a Watermark on a Photo",
     "description": "Add text or logo watermark to images online. Protect images, prevent misuse, and build your brand easily.",
     "slug": "image-watermark-guide",
     "image": "/blog-images/image-watermark-guide.webp",

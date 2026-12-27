@@ -25,7 +25,7 @@ export const Terms = () => {
             <p>Sohelix provides a collection of free online image processing and utility tools. These tools are provided "as is" and are intended for personal and professional use. We reserve the right to modify, interrupt, or discontinue any tool or feature at any time without notice. We do not guarantee uptime or error-free operation.</p>
 
             <h2>3. Privacy and Data Processing</h2>
-            <p>Sohelix is built with a "Privacy First" architecture. Most of our tools process files <strong>100% locally in your browser</strong>. This means your files are never uploaded to our servers, ensuring total privacy and security. For tools that may require server-side processing, files are handled automatically and permanently deleted immediately after processing. We do not store, view, or share your files with third parties. You are responsible for downloading and backing up your results; we maintain no copies of your data.</p>
+            <p>Most file tools operate locally in your browser, and Sohelix does not receive files processed entirely on your device. Some features request public data from external services, and contacting us sends the details you enter to a form delivery provider. See our <a href="/privacy-policy/">Privacy Policy</a>. Keep your own originals and backups; local tool results are your responsibility.</p>
 
             <h2>4. User Responsibilities</h2>
             <p>You are fully responsible for the files you process using our tools and the content you upload. You agree not to use Sohelix for any illegal or unauthorized purpose, including but not limited to:</p>
@@ -52,7 +52,7 @@ export const Terms = () => {
             <p>These terms shall be governed by and construed in accordance with the laws of the jurisdiction in which the creators of Sohelix reside, without regard to its conflict of law provisions.</p>
 
             <h2>10. Contact</h2>
-            <p>If you have any questions about these Terms, please contact us at <a href="mailto:sohelix.contact@gmail.com">sohelix.contact@gmail.com</a>. For any questions regarding these Terms, contact us at the above email.</p>
+            <p>If you have any questions about these Terms, please contact us at <a href="mailto:sohelix.contact@gmail.com">sohelix.contact@gmail.com</a>. </p>
           </div>
         </div>
       </div>

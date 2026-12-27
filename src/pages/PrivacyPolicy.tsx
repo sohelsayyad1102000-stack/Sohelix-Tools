@@ -13,7 +13,7 @@ export const PrivacyPolicy = () => {
         <div className="bg-white dark:bg-gray-900 p-8 md:p-12 rounded-3xl shadow-xl border border-gray-100 dark:border-gray-800">
           <header className="mb-12 border-b border-gray-100 dark:border-gray-800 pb-8">
             <h1 className="text-4xl font-black text-gray-900 dark:text-white mb-4 tracking-tight">Privacy Policy</h1>
-            <p className="text-gray-500 dark:text-gray-400">Last Updated: December 27, 2026</p>
+            <p className="text-gray-500 dark:text-gray-400">Last Updated: December 28, 2026</p>
           </header>
           
           <div className="prose prose-blue dark:prose-invert max-w-none space-y-8">
@@ -51,12 +51,13 @@ export const PrivacyPolicy = () => {
             <section>
               <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">3. Data Collection</h2>
               <p>
-                While we respect your files, we collect certain non-personal data to maintain and improve our service:
+                The website and its service providers may process technical or personal information to operate the service, respond to messages and, when enabled, understand aggregate usage:
               </p>
               <ul className="list-disc list-inside space-y-2">
-                <li><strong>Basic Analytics:</strong> We collect technical information such as browser type, device type, and general usage patterns (e.g., which tools are used most frequently).</li>
-                <li><strong>Cookies:</strong> Small data files used to remember your preferences (like interface theme) and assist with analytics.</li>
-                <li><strong>Strict Exclusion:</strong> No personal file content or sensitive metadata is ever stored permanently.</li>
+                <li><strong>Optional analytics:</strong> When you enable Google Analytics, it may process device and browser details, page views, interaction events and identifiers according to its settings.</li>
+                <li><strong>Local storage and cookies:</strong> Browser storage remembers preferences, recent tools, and public exchange rates; optional analytics may use cookies or similar identifiers.</li>
+                <li><strong>Contact messages:</strong> When you submit the contact form, the name, email address, subject and message you provide are sent to the contact form service and forwarded to our support inbox. We use this information to respond and manage support. Do not include passwords, identity documents or other sensitive information.</li>
+                <li><strong>Hosting and security:</strong> Cloudflare Pages delivers the site; technical request information such as IP addresses, browser information and requested URLs may be processed by the hosting and security infrastructure.</li>
               </ul>
             </section>
 
@@ -66,11 +67,13 @@ export const PrivacyPolicy = () => {
                 We partner with trusted service providers to enhance your experience and support our mission to keep tools free:
               </p>
               <ul className="list-disc list-inside space-y-2 mt-4">
+                <li><strong>Cloudflare:</strong> Hosting, performance and security services. See the <a href="https://www.cloudflare.com/privacypolicy/" className="underline text-blue-600 dark:text-blue-300">Cloudflare Privacy Policy</a>.</li>
+                <li><strong>FormSubmit:</strong> Our contact form submits your entered message to FormSubmit.co for email delivery. See its <a href="https://formsubmit.co/privacy.pdf" className="underline text-blue-600 dark:text-blue-300">privacy policy</a>. Contact messages can also be retained in our email inbox.</li>
                 <li><strong>Google Analytics:</strong> Helps us understand how users interact with our site if you enable optional analytics.</li>
                 <li><strong>Currency rate providers:</strong> ExchangeRate-API and Frankfurter receive requests for public exchange rates or selected currency pairs; entered conversion amounts are calculated locally.</li>
-                <li><strong>Google AdSense:</strong> If Google AdSense is enabled, Google and its partners may use cookies or other identifiers to serve and measure advertisements.</li>
-                <li><strong>Opting Out:</strong> Learn how Google uses data for advertising and how to manage your advertising preferences at <a href="https://policies.google.com/technologies/ads" className="text-blue-600 hover:underline" target="_blank" rel="noopener noreferrer">https://policies.google.com/technologies/ads</a>.</li>
-                <li><strong>No Selling:</strong> We never sell, trade, or rent your personal information or uploaded data to third parties.</li>
+                <li><strong>Google AdSense:</strong> Advertising code is not currently enabled by Sohelix. If enabled in the future, Google and its advertising partners may read or set cookies, use web beacons, IP addresses or similar identifiers to deliver, measure and personalize ads, subject to applicable consent choices. See <a href="https://policies.google.com/technologies/partner-sites" className="underline text-blue-600 dark:text-blue-300">how Google uses information from partner sites and apps</a>.</li>
+                <li><strong>Opting Out:</strong> Manage ad personalization at <a href="https://myadcenter.google.com/" className="underline text-blue-600 dark:text-blue-300">My Ad Center</a>. Learn more about Google advertising at <a href="https://policies.google.com/technologies/ads" className="text-blue-600 hover:underline" target="_blank" rel="noopener noreferrer">https://policies.google.com/technologies/ads</a>.</li>
+                <li><strong>Service providers:</strong> Technical and contact information may be shared with service providers to perform the described functions, or when legally required. Local file-processing inputs are not sent to our contact or analytics services by the tools.</li>
               </ul>
             </section>
 
@@ -91,22 +94,23 @@ export const PrivacyPolicy = () => {
             <section>
               <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">6. Data Security</h2>
               <p>
-                We implement robust security measures to protect your information:
+                We use technical safeguards but cannot guarantee absolute security:
               </p>
               <ul className="list-disc list-inside space-y-2">
-                <li><strong>HTTPS Encryption:</strong> All communication between your device and our servers is encrypted.</li>
-                <li><strong>Secure Servers:</strong> Our infrastructure is hosted on secure, professionally managed data centers.</li>
-                <li><strong>Limited Access:</strong> Access to our systems is strictly controlled and limited to essential administrative tasks.</li>
+                <li><strong>HTTPS Encryption:</strong> The Sohelix website is served over HTTPS.</li>
+                <li><strong>Secure Servers:</strong> Cloudflare Pages provides website hosting.</li>
+                <li><strong>Limited Access:</strong> Limit the information you submit and avoid using sensitive documents on shared or untrusted devices.</li>
               </ul>
             </section>
 
             <section>
               <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">7. User Control & Rights</h2>
               <p>
-                You maintain full control over your interaction with Sohelix:
+                You have the following choices:
               </p>
               <ul className="list-disc list-inside space-y-2">
-                <li><strong>Stop Anytime:</strong> You can stop using our services at any time.</li>
+                <li><strong>Privacy choices:</strong> Change optional analytics using Privacy choices in the footer or clear browser storage. Where applicable, you may request access, correction or deletion of personal information by contacting us.</li>
+                <li><strong>Retention:</strong> Local file inputs are not received by Sohelix. Support correspondence and technical records may be retained as needed for support, security or legal obligations; providers apply their own policies. Contact us for a specific request.</li>
                 <li><strong>Data Disposal:</strong> For locally processed files, close the tool session and remove any downloaded or saved files you no longer need.</li>
               </ul>
             </section>
@@ -121,7 +125,7 @@ export const PrivacyPolicy = () => {
             <section>
               <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">9. Policy Updates</h2>
               <p>
-                We may update our Privacy Policy periodically to reflect changes in our practices or legal requirements. We encourage users to check this page frequently for any changes. Your continued use of the site after any change in this Privacy Policy will constitute your acceptance of such change.
+                We may update our Privacy Policy periodically to reflect changes in our practices or legal requirements. We encourage users to check this page frequently for any changes. Where consent is required for a new use, it will be requested separately before that use is enabled.
               </p>
             </section>
 
@@ -135,7 +139,7 @@ export const PrivacyPolicy = () => {
                 <a href="mailto:sohelix.contact@gmail.com" className="text-blue-600 font-bold hover:underline">sohelix.contact@gmail.com</a>
               </p>
               <p className="mt-2 text-gray-600 dark:text-gray-400 italic">
-                "For any privacy-related questions or concerns, users can contact us at the above email."
+                Use the contact email above for a privacy question or a request concerning your information.
               </p>
             </section>
           </div>

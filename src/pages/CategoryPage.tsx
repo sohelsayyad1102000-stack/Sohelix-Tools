@@ -3,6 +3,7 @@ import { useParams, Link } from 'react-router-dom';
 import { SEO } from '../components/SEO';
 import { NotFound } from './NotFound';
 import { TOOL_DIRECTORY as TOOLS } from '../constants/directory';
+import { CATEGORY_WORKFLOWS } from '../constants/seoClusters';
 import { CATEGORY_INFO } from '../constants/categories';
 import { ToolCard } from '../components/ToolCard';
 import { ChevronRight } from 'lucide-react';
@@ -26,6 +27,7 @@ export const CategoryPage: React.FC = () => {
         description={categoryInfo.description}
         slug={slug}
         canonical={`/categories/${slug}/`}
+        schema={[{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://sohelix.com/"},{"@type":"ListItem","position":2,"name":categoryInfo.title,"item":`https://sohelix.com/categories/${slug}/`}]},{"@context":"https://schema.org","@type":"ItemList","itemListElement":categoryTools.map((tool,i)=>({"@type":"ListItem","position":i+1,"name":tool.name,"url":`https://sohelix.com/tools/${tool.slug}/`}))}]}
       />
 
       <div className="container mx-auto px-4 max-w-7xl py-8">
@@ -57,6 +59,19 @@ export const CategoryPage: React.FC = () => {
             <ToolCard key={tool.id} tool={tool} />
           ))}
         </div>
+        <section className="mt-14 space-y-8" aria-label="Tool workflows">
+          <h2 className="text-2xl font-bold">Choose the right tool for your task</h2>
+          {CATEGORY_WORKFLOWS[slug!]?.map(workflow => (
+            <article key={workflow.heading} className="rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6">
+              <h3 className="text-xl font-bold mb-3">{workflow.heading}</h3>
+              <p className="text-gray-600 dark:text-gray-300 mb-4">{workflow.description}</p>
+              <ul className="flex gap-3 flex-wrap">
+                {workflow.ids.map(id=>TOOLS.find(t=>t.id===id)).filter((t):t is typeof TOOLS[number]=>!!t).map(t=><li key={t.id}><Link className="text-blue-600 dark:text-blue-300 underline" to={`/tools/${t.slug}/`}>{t.name}</Link></li>)}
+                {workflow.article && <li><Link className="text-blue-600 dark:text-blue-300 underline" to={`/blog/${workflow.article}/`}>Read the guide</Link></li>}
+              </ul>
+            </article>
+          ))}
+        </section>
       </div>
     </div>
   );
