@@ -25,7 +25,7 @@ export const BlogPost: React.FC = () => {
     "@type": "BlogPosting",
     "headline": post.title,
     "description": post.description,
-    "image": post.image || "https://sohelix.com/og-image.png",
+    "image": new URL(post.image || "/og/default.png", "https://sohelix.com").href,
     "author": {
       "@type": "Person",
       "name": post.author
@@ -35,7 +35,7 @@ export const BlogPost: React.FC = () => {
       "name": "Sohelix",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://sohelix.com/logo.png"
+        "url": "https://sohelix.com/favicon.svg"
       }
     },
     "datePublished": "2026-04-16T09:00:00+00:00",
@@ -155,6 +155,8 @@ export const BlogPost: React.FC = () => {
               </div>
             </motion.div>
           </header>
+
+          {post.image && <img src={post.image} alt="" width={1200} height={630} decoding="async" className="mb-10 w-full h-auto rounded-2xl" />}
 
           <motion.div
             initial={{ opacity: 0 }}

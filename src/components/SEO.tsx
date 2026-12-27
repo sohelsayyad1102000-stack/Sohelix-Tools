@@ -29,7 +29,10 @@ export const SEO: React.FC<SEOProps> = ({
   const canonicalUrl = normalizeCanonicalUrl(canonical || location.pathname);
 
   // Use static PNG OG images for maximum compatibility
-  const ogImageSlug = slug || 'default';
+  const staticPage = location.pathname.replace(/^\/|\/$/g, '') || 'home';
+  const staticSlugs = ['home', 'blog', 'about', 'contact', 'faq', 'privacy-policy', 'terms', 'disclaimer'];
+  const ogImageSlug = slug || (staticSlugs.includes(staticPage) ? staticPage : 'default');
+  const isArticle = /^\/blog\/[^/]+/.test(new URL(canonicalUrl).pathname);
   const ogImageUrl = `https://sohelix.com/og/${ogImageSlug}.png`;
   
   const fullTitle = title.includes(siteName) ? title : `${title} | ${siteName}`;
@@ -41,11 +44,7 @@ export const SEO: React.FC<SEOProps> = ({
       "@type": "Organization",
       "name": "Sohelix",
       "url": "https://sohelix.com/",
-      "logo": "https://sohelix.com/logo.png",
-      "sameAs": [
-        "https://twitter.com/sohelix",
-        "https://github.com/sohelix"
-      ]
+      "logo": "https://sohelix.com/favicon.svg"
     }
   ];
 
@@ -68,9 +67,11 @@ export const SEO: React.FC<SEOProps> = ({
       <meta property="og:site_name" content={siteName} />
       <meta property="og:title" content={fullTitle} />
       <meta property="og:description" content={displayDescription} />
-      <meta property="og:type" content="website" />
+      <meta property="og:type" content={isArticle ? 'article' : 'website'} />
       <meta property="og:url" content={canonicalUrl} />
       <meta property="og:image" content={ogImageUrl} />
+      <meta property="og:image:alt" content={fullTitle} />
+      <meta property="og:image:type" content="image/png" />
       <meta property="og:image:width" content="1200" />
       <meta property="og:image:height" content="630" />
 
@@ -78,6 +79,7 @@ export const SEO: React.FC<SEOProps> = ({
       <meta name="twitter:title" content={fullTitle} />
       <meta name="twitter:description" content={displayDescription} />
       <meta name="twitter:image" content={ogImageUrl} />
+      <meta name="twitter:image:alt" content={fullTitle} />
       <meta name="twitter:image:width" content="1200" />
       <meta name="twitter:image:height" content="630" />
 

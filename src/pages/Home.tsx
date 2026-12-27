@@ -482,6 +482,7 @@ export const Home: React.FC = React.memo(() => {
               to={`/blog/${post.slug}/`}
               className="group flex flex-col bg-white dark:bg-gray-900 rounded-3xl border border-gray-100 dark:border-gray-800 overflow-hidden shadow-sm hover:shadow-xl transition-all hover:-translate-y-1"
             >
+              {post.image && <img src={post.image} alt="" width={1200} height={630} loading="lazy" decoding="async" className="w-full aspect-[1200/630] object-cover" />}
               <div className="p-8">
                 <div className="text-xs font-bold text-blue-600 dark:text-blue-400 uppercase tracking-wider mb-4">{post.category}</div>
                 <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-3 group-hover:text-blue-600 transition-colors">{post.title}</h3>
@@ -512,7 +513,7 @@ export const Home: React.FC = React.memo(() => {
             <div className="relative">
               <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-blue-600 text-white text-2xl font-black mb-6 shadow-xl shadow-blue-500/30">2</div>
               <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-3">Upload & Process</h3>
-              <p className="text-gray-500 dark:text-gray-400 leading-relaxed">Upload your files. All processing happens locally in your browser, ensuring your data never leaves your device.</p>
+              <p className="text-gray-500 dark:text-gray-400 leading-relaxed">Choose a file or enter your input. Most tools process your files directly in your browser.</p>
             </div>
             <div className="relative">
               <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-blue-600 text-white text-2xl font-black mb-6 shadow-xl shadow-blue-500/30">3</div>

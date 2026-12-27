@@ -1,7 +1,6 @@
 import React from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { SEO } from '../components/SEO';
-import { generateMeta } from '../lib/seo';
 import { TOOLS } from '../constants/tools';
 import { CATEGORY_INFO } from '../constants/categories';
 import { ToolCard } from '../components/ToolCard';
@@ -25,19 +24,13 @@ export const CategoryPage: React.FC = () => {
     );
   }
 
-  const { title, metaDescription } = generateMeta({
-    type: 'category',
-    name: categoryInfo.title.replace('Free ', '').replace(' Online', ''),
-    description: categoryInfo.description
-  });
-
   const Icon = categoryInfo.icon;
 
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-950">
       <SEO
-        title={title}
-        description={metaDescription}
+        title={categoryInfo.title}
+        description={categoryInfo.description}
         slug={slug}
         canonical={`/categories/${slug}/`}
       />

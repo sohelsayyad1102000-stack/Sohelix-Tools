@@ -6,7 +6,7 @@ export const PrivacyPolicy = () => {
     <div className="min-h-screen bg-gray-50 dark:bg-gray-950 py-12 px-4 sm:px-6 lg:px-8">
       <SEO 
         title="Privacy Policy - Sohelix"
-        description="Learn how Sohelix protects your privacy. We offer transparent file handling, automatic deletion, and secure processing for all our online tools."
+        description="Learn how Sohelix protects your privacy. We offer transparent file handling, browser-based processing and third-party services."
       />
 
       <div className="container mx-auto max-w-4xl">
@@ -20,31 +20,31 @@ export const PrivacyPolicy = () => {
             {/* Trust Statement */}
             <div className="bg-blue-50 dark:bg-blue-900/20 p-6 rounded-2xl border border-blue-100 dark:border-blue-900/30">
               <p className="text-blue-900 dark:text-blue-200 font-semibold m-0 italic">
-                "Your files NEVER leave your device. All processing is done locally in your browser for 100% privacy and security."
+                Most file tools process your selected files in your browser without uploading them to a Sohelix server.
               </p>
             </div>
 
             <section>
               <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">1. Privacy Overview</h2>
               <p>
-                At Sohelix, your privacy is our top priority. We provide over 60 utility tools—including image tools, PDF converters, and SEO utilities—designed with a "100% Client-Side" approach. This means your files are processed directly in your browser and are never uploaded to our servers.
+                At Sohelix, your privacy is our top priority. We provide utility tools including image tools, PDF converters, and SEO utilities. File processing is generally performed in your browser; features that retrieve external information may make network requests.
               </p>
               <ul className="list-disc list-inside space-y-2">
-                <li><strong>No Server Uploads:</strong> Unlike other tools, Sohelix does not require you to upload your sensitive files to a remote server. Everything stays on your device.</li>
-                <li><strong>Browser-Based Processing:</strong> We use modern web technologies (WebAssembly, Canvas, and JavaScript) to perform all calculations and conversions locally.</li>
-                <li><strong>Total Privacy:</strong> Since your data never leaves your computer, it is physically impossible for us or any third party to view, store, or intercept your files.</li>
+                <li><strong>No Server Uploads:</strong> Browser-based file tools are designed to process selected files without requiring a server upload.</li>
+                <li><strong>Browser-Based Processing:</strong> We use modern web technologies (WebAssembly, Canvas, and JavaScript) to perform many calculations and conversions locally.</li>
+                <li><strong>Device privacy:</strong> Browser extensions, device settings and third-party services can affect privacy. Avoid using sensitive files on shared or untrusted devices.</li>
               </ul>
             </section>
 
             <section>
               <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">2. File Handling Policy</h2>
               <p>
-                Because our tools operate locally, our file handling policy is simple:
+                For files processed locally in your browser:
               </p>
               <ul className="list-disc list-inside space-y-2">
                 <li><strong>Zero Data Retention:</strong> We do not have a "deletion period" because we never receive your files in the first place.</li>
-                <li><strong>No Manual Access:</strong> It is impossible for our team to access your files.</li>
-                <li><strong>Self-Contained Workflow:</strong> Once you close the tab, all temporary memory used by the tool to process your file is cleared by your browser.</li>
+                <li><strong>Local processing:</strong> Sohelix does not receive files that are processed entirely on your device.</li>
+                <li><strong>Self-Contained Workflow:</strong> Closing the tab ends the tool session. Downloaded files remain on your device until you delete them.</li>
               </ul>
             </section>
 
@@ -67,9 +67,8 @@ export const PrivacyPolicy = () => {
               </p>
               <ul className="list-disc list-inside space-y-2 mt-4">
                 <li><strong>Google Analytics:</strong> Helps us understand how users interact with our site so we can improve the tools.</li>
-                <li><strong>Google AdSense:</strong> We use Google AdSense to serve advertisements. Google, as a third-party vendor, uses cookies to serve ads on Sohelix.</li>
-                <li><strong>DART Cookies:</strong> Google's use of the DART cookie enables it to serve ads to our users based on their visit to Sohelix and other sites on the Internet.</li>
-                <li><strong>Opting Out:</strong> Users may opt out of the use of the DART cookie by visiting the Google Ad and Content Network privacy policy at <a href="https://policies.google.com/technologies/ads" class="text-blue-600 hover:underline" target="_blank">https://policies.google.com/technologies/ads</a>.</li>
+                <li><strong>Google AdSense:</strong> If Google AdSense is enabled, Google and its partners may use cookies or other identifiers to serve and measure advertisements.</li>
+                <li><strong>Opting Out:</strong> Learn how Google uses data for advertising and how to manage your advertising preferences at <a href="https://policies.google.com/technologies/ads" className="text-blue-600 hover:underline" target="_blank" rel="noopener noreferrer">https://policies.google.com/technologies/ads</a>.</li>
                 <li><strong>No Selling:</strong> We never sell, trade, or rent your personal information or uploaded data to third parties.</li>
               </ul>
             </section>
@@ -107,7 +106,7 @@ export const PrivacyPolicy = () => {
               </p>
               <ul className="list-disc list-inside space-y-2">
                 <li><strong>Stop Anytime:</strong> You can stop using our services at any time.</li>
-                <li><strong>Data Disposal:</strong> Since we do not store personal account data or permanent files, simply closing your session and waiting for the 1-hour deletion window ensures your data is gone.</li>
+                <li><strong>Data Disposal:</strong> For locally processed files, close the tool session and remove any downloaded or saved files you no longer need.</li>
               </ul>
             </section>
 

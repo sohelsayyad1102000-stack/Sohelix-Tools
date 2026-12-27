@@ -14,10 +14,10 @@ export const CATEGORY_INFO: Record<string, { title: string, description: string,
     content: 'Discover our powerful suite of free online PDF tools designed to make document management a breeze. Need to combine multiple reports into one? Use our PDF Merger. Want to extract specific pages from a large document? Our PDF Splitter is perfect for the job. You can even convert images directly into professional PDF files. Best of all, our PDF tools process everything locally on your device. Your sensitive documents remain completely private and secure, with no server uploads required.'
   },
   'calculator-tools': {
-    title: 'Free Calculators Tools',
-    description: 'Make smart financial and health decisions with our free calculators tools. Calculate BMI, EMI, Interest, and more.',
+    title: 'Free Calculators Online',
+    description: 'Use free online calculators to estimate BMI, age, loan payments, interest and more. Explore calculators with clear inputs and results.',
     icon: Calculator,
-    content: 'Take control of your health and finances with our collection of free calculators tools. Planning a loan? Our EMI calculator helps you understand your monthly commitments and total interest. Saving for the future? Use our Simple and Compound Interest calculator to see your money grow. We also offer health tools like a precise BMI calculator to help you track your fitness goals. All our calculators provide instant, accurate results with detailed breakdowns to help you make informed decisions.'
+    content: 'Take control of your health and finances with our collection of free online calculators. Planning a loan? Our EMI calculator helps you understand your monthly commitments and total interest. Saving for the future? Use our Simple and Compound Interest calculator to see your money grow. We also offer health tools like a precise BMI calculator to help you track your fitness goals. All our calculators provide instant, accurate results with detailed breakdowns to help you make informed decisions.'
   },
   'seo-tools': {
     title: 'Free SEO Tools Online',
