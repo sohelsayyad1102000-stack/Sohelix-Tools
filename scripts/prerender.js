@@ -114,6 +114,10 @@ async function runPrerender() {
         throw new Error(`Missing prerendered heading, title or canonical for ${url}`);
       }
 
+      // Mark only the generated SEO head group; the client replaces this
+      // group atomically on route changes without touching app resources.
+      headTags = headTags.replace(/<(title|meta|link|script)(?=[\s>])/gi, '<$1 data-sohelix-seo=""');
+
       let html = template
         .replace('<!--app-html-->', appHtml)
         .replace('<!--app-head-->', headTags);
