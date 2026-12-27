@@ -1,4 +1,4 @@
-import { TOOLS } from '../constants/tools';
+import { TOOL_DIRECTORY as TOOLS } from '../constants/directory';
 import { CATEGORY_INFO } from '../constants/categories';
 
 export const BASE_URL = 'https://sohelix.com';
@@ -30,7 +30,7 @@ export function normalizeCanonicalUrl(path: string): string {
       pathname += '/';
     }
     
-    return `${BASE_URL}${pathname}${url.search}${url.hash}`;
+    return `${BASE_URL}${pathname}`;
   } catch (e) {
     return `${BASE_URL}/`;
   }

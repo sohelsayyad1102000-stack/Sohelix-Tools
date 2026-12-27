@@ -3,7 +3,7 @@ import { SEO } from './SEO';
 import manifest from '../../scripts/social-images.json';
 
 export const OGPreview: React.FC = () => (
-  <main className="min-h-screen bg-gray-50 dark:bg-gray-950 px-4 py-10">
+  <section className="min-h-screen bg-gray-50 dark:bg-gray-950 px-4 py-10">
     <SEO title="Social Preview Gallery" description="Preview and download Sohelix social images." noindex />
     <div className="max-w-7xl mx-auto">
       <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-6">Social preview images</h1>
@@ -20,5 +20,5 @@ export const OGPreview: React.FC = () => (
         ))}
       </div>
     </div>
-  </main>
+  </section>
 );

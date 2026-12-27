@@ -62,10 +62,10 @@ Loan Amount: ${formatCurrency(loanAmount, currency)} at ${interestRate}% for ${l
   return (
     <article className="space-y-8">
       <header className="flex flex-col md:flex-row md:items-center justify-between gap-4 no-print">
-        <h1 className="text-3xl font-black text-gray-900 dark:text-white flex items-center gap-3">
+        <h2 className="text-3xl font-black text-gray-900 dark:text-white flex items-center gap-3">
           <Calculator className="h-8 w-8 text-blue-600" />
           {tool.title || 'Advanced Loan Calculator'}
-        </h1>
+        </h2>
         <div className="flex items-center gap-3">
           <select 
             value={currency} 

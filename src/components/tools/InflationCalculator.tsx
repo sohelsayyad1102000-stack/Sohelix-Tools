@@ -44,10 +44,10 @@ export const InflationCalculator: React.FC<InflationCalculatorProps> = ({ tool }
   return (
     <article className="space-y-8">
       <header className="flex flex-col md:flex-row md:items-center justify-between gap-4 no-print">
-        <h1 className="text-3xl font-black text-gray-900 dark:text-white flex items-center gap-3">
+        <h2 className="text-3xl font-black text-gray-900 dark:text-white flex items-center gap-3">
           <Activity className="h-8 w-8 text-blue-600" />
           {tool.title || 'Inflation Calculator'}
-        </h1>
+        </h2>
         <div className="flex items-center gap-3">
           <select
             value={currency}
@@ -71,7 +71,7 @@ export const InflationCalculator: React.FC<InflationCalculatorProps> = ({ tool }
 
       {/* Print Header */}
       <div className="hidden print:block text-center mb-8">
-        <h1 className="text-2xl font-black text-gray-900">{tool.title || 'Inflation Calculator'} Report</h1>
+        <h2 className="text-2xl font-black text-gray-900">{tool.title || 'Inflation Calculator'} Report</h2>
         <p className="text-gray-500">Generated on {new Date().toLocaleDateString()}</p>
       </div>
 

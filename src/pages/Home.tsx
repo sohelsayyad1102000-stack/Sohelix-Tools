@@ -1,7 +1,7 @@
 import React, { useState, useMemo, useEffect, useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { TOOLS } from '../constants/tools';
-import { BLOG_POSTS } from '../constants/blog';
+import { TOOL_DIRECTORY as TOOLS } from '../constants/directory';
+import { BLOG_SUMMARIES as BLOG_POSTS } from '../constants/directory';
 import { ToolCard } from '../components/ToolCard';
 import { SEO } from '../components/SEO';
 import { DynamicIcon } from '../components/DynamicIcon';
@@ -39,7 +39,7 @@ export const Home: React.FC = React.memo(() => {
   const [activeCategory, setActiveCategory] = useState('All');
   const [isSearchFocused, setIsSearchFocused] = useState(false);
   const [isSticky, setIsSticky] = useState(false);
-  const { history } = useToolHistory();
+  const { history, clearHistory } = useToolHistory();
   const navigate = useNavigate();
   const searchRef = useRef<HTMLDivElement>(null);
 
@@ -107,12 +107,12 @@ export const Home: React.FC = React.memo(() => {
       />
 
       {/* Hero Section */}
-      <section className="hero-section relative bg-gray-50 dark:bg-gray-900/50 px-4 py-24 sm:px-6 lg:px-8">
+      <section className="relative bg-gray-50 dark:bg-gray-900/50 px-4 py-12 sm:py-20 sm:px-6 lg:px-8">
         <div className="absolute inset-0 -z-10 bg-[radial-gradient(45%_45%_at_50%_50%,rgba(37,99,235,0.05)_0%,transparent_100%)]" />
         
         <div className="mx-auto max-w-4xl text-center">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
           >
@@ -156,7 +156,7 @@ export const Home: React.FC = React.memo(() => {
               <AnimatePresence initial={false}>
                 {isSearchFocused && searchQuery && (
                   <motion.div
-                    initial={{ opacity: 0, y: 10 }}
+                    initial={false}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: 10 }}
                     className="absolute top-full left-0 right-0 mt-4 bg-white dark:bg-gray-800 rounded-3xl shadow-[0_8px_24px_rgba(0,0,0,0.1)] border border-gray-100 dark:border-gray-700 overflow-hidden z-[9999]"
@@ -272,8 +272,8 @@ export const Home: React.FC = React.memo(() => {
             ].map((stat, index) => (
               <motion.div
                 key={stat.label}
-                initial={{ opacity: 0, scale: 0.9 }}
-                whileInView={{ opacity: 1, scale: 1 }}
+                initial={false}
+                animate={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
                 className="group relative rounded-3xl border border-gray-100 dark:border-gray-800 bg-white dark:bg-gray-900 p-8 text-center transition-all hover:border-blue-200 dark:hover:border-blue-900/50 hover:shadow-2xl hover:shadow-blue-500/5 hover:-translate-y-1"
@@ -305,6 +305,7 @@ export const Home: React.FC = React.memo(() => {
               <Clock className="h-5 w-5" />
             </div>
             <h2 className="text-2xl font-bold tracking-tight text-gray-900 dark:text-white">Recently Used</h2>
+            <button type="button" onClick={clearHistory} className="ml-auto text-sm underline">Clear history</button>
           </div>
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {history.map((item) => {
@@ -487,7 +488,7 @@ export const Home: React.FC = React.memo(() => {
                 <div className="text-xs font-bold text-blue-600 dark:text-blue-400 uppercase tracking-wider mb-4">{post.category}</div>
                 <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-3 group-hover:text-blue-600 transition-colors">{post.title}</h3>
                 <p className="text-sm text-gray-500 dark:text-gray-400 line-clamp-2">{post.description}</p>
-                <div className="mt-6 flex items-center gap-2 text-xs text-gray-400">
+                <div className="mt-6 flex items-center gap-2 text-xs text-gray-600 dark:text-gray-300">
                   <Calendar className="h-3 w-3" />
                   {post.date}
                 </div>

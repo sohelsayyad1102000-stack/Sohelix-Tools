@@ -13,7 +13,7 @@ export const PrivacyPolicy = () => {
         <div className="bg-white dark:bg-gray-900 p-8 md:p-12 rounded-3xl shadow-xl border border-gray-100 dark:border-gray-800">
           <header className="mb-12 border-b border-gray-100 dark:border-gray-800 pb-8">
             <h1 className="text-4xl font-black text-gray-900 dark:text-white mb-4 tracking-tight">Privacy Policy</h1>
-            <p className="text-gray-500 dark:text-gray-400">Last Updated: April 16, 2026</p>
+            <p className="text-gray-500 dark:text-gray-400">Last Updated: December 27, 2026</p>
           </header>
           
           <div className="prose prose-blue dark:prose-invert max-w-none space-y-8">
@@ -83,7 +83,7 @@ export const PrivacyPolicy = () => {
                 <li>Analyzing visitor traffic.</li>
               </ul>
               <p className="mt-4">
-                You have the choice to accept or decline cookies. Most web browsers automatically accept cookies, but you can usually modify your browser settings to decline them if you prefer.
+                Essential local storage remembers settings such as your theme and recent tools. Optional Google Analytics is off until you allow it. You can change your preference at any time in Privacy choices in the footer. Our tools work if you decline analytics.
               </p>
             </section>
 

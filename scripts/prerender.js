@@ -119,6 +119,7 @@ async function runPrerender() {
       headTags = headTags.replace(/<(title|meta|link|script)(?=[\s>])/gi, '<$1 data-sohelix-seo=""');
 
       let html = template
+        .replace('id="root"', 'id="root" data-prerendered="true"')
         .replace('<!--app-html-->', appHtml)
         .replace('<!--app-head-->', headTags);
 
@@ -134,6 +135,9 @@ async function runPrerender() {
     }
   }
 
+  const notFound = fs.readFileSync(path.join(root, 'dist/404/index.html'), 'utf8');
+  fs.writeFileSync(path.join(root, 'dist/404.html'), notFound.replace('data-prerendered="true"', 'data-prerendered="false"'));
+  fs.rmSync(path.join(root, 'dist/404'), { recursive: true, force: true });
   // 7. Cleanup server bundle
   fs.rmSync(path.resolve(root, 'dist/server'), { recursive: true, force: true });
   

@@ -129,10 +129,10 @@ Next Birthday In: ${result.nextBirthday.months} Months, ${result.nextBirthday.da
   return (
     <article className="space-y-8">
       <header className="flex flex-col md:flex-row md:items-center justify-between gap-4 no-print">
-        <h1 className="text-3xl font-black text-gray-900 dark:text-white flex items-center gap-3">
+        <h2 className="text-3xl font-black text-gray-900 dark:text-white flex items-center gap-3">
           <Calculator className="h-8 w-8 text-blue-600" />
           {tool.title || 'Age Calculator'}
-        </h1>
+        </h2>
         <div className="flex items-center gap-3">
           <div className="flex items-center gap-2 rounded-xl bg-gray-100 p-1 dark:bg-gray-800 shadow-sm border border-gray-200 dark:border-gray-700">
             <button
@@ -165,7 +165,7 @@ Next Birthday In: ${result.nextBirthday.months} Months, ${result.nextBirthday.da
 
       {/* Print Header */}
       <div className="hidden print:block text-center mb-8">
-        <h1 className="text-2xl font-black text-gray-900">{tool.title || 'Age Calculator'} Report</h1>
+        <h2 className="text-2xl font-black text-gray-900">{tool.title || 'Age Calculator'} Report</h2>
         <p className="text-gray-500">Generated on {new Date().toLocaleDateString()}</p>
       </div>
 

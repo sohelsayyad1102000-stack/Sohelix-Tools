@@ -248,8 +248,7 @@ export const GenericImageTool: React.FC<GenericImageToolProps> = ({ tool }) => {
   const downloadSingle = (item: FileItem) => {
     if (item.result) {
       trackEvent('file_downloaded', {
-        tool_name: tool.id,
-        file_name: item.result.name
+        tool_name: tool.id
       });
       if (item.result.blob) {
         FileSaver.saveAs(item.result.blob, item.result.name);

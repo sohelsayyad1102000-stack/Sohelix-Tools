@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Github, Twitter, Mail } from 'lucide-react';
-import { TOOLS } from '../constants/tools';
+import { TOOL_DIRECTORY as TOOLS } from '../constants/directory';
 import { CATEGORY_INFO } from '../constants/categories';
 import { Logo } from './Logo';
 
@@ -30,12 +30,10 @@ export const Footer: React.FC = React.memo(() => {
               <span className="text-xl font-black tracking-tight text-gray-900 dark:text-white">Sohelix</span>
             </Link>
             <p className="mt-4 text-sm text-gray-500 dark:text-gray-400">
-              Free online tools for everyone. Fast, secure, and 100% client-side.
+              Free online tools for everyone. Fast and browser-based. Most file tools process files locally.
             </p>
             <div className="mt-6 flex gap-4">
-              <Twitter className="h-5 w-5 cursor-pointer text-gray-400 hover:text-blue-400" />
-              <Github className="h-5 w-5 cursor-pointer text-gray-400 hover:text-gray-900 dark:hover:text-white" />
-              <Mail className="h-5 w-5 cursor-pointer text-gray-400 hover:text-red-400" />
+              <Link to="/contact/" className="text-sm text-gray-600 dark:text-gray-300 underline">Contact Sohelix</Link>
             </div>
           </div>
           
@@ -81,12 +79,13 @@ export const Footer: React.FC = React.memo(() => {
             <ul className="mt-4 space-y-2">
               <li><Link to="/privacy-policy/" className="text-sm text-gray-500 hover:text-blue-600 dark:text-gray-400">Privacy Policy</Link></li>
               <li><Link to="/terms/" className="text-sm text-gray-500 hover:text-blue-600 dark:text-gray-400">Terms of Service</Link></li>
+              <li><button type="button" onClick={() => window.dispatchEvent(new Event("sohelix-cookie-settings"))} className="text-sm text-gray-600 dark:text-gray-300 hover:underline">Privacy choices</button></li>
               <li><Link to="/disclaimer/" className="text-sm text-gray-500 hover:text-blue-600 dark:text-gray-400">Disclaimer</Link></li>
             </ul>
           </div>
         </div>
         <div className="mt-12 border-t border-gray-100 pt-8 dark:border-gray-800">
-          <p className="text-center text-xs text-gray-400">
+          <p className="text-center text-xs text-gray-600 dark:text-gray-300">
             &copy; {2026} Sohelix. All rights reserved. Built with privacy in mind.
           </p>
         </div>

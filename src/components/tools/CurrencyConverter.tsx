@@ -164,10 +164,10 @@ export const CurrencyConverter: React.FC<CurrencyConverterProps> = ({ tool }) =>
   return (
     <article className="space-y-8">
       <header className="flex flex-col md:flex-row md:items-center justify-between gap-4 no-print">
-        <h1 className="text-3xl font-black text-gray-900 dark:text-white flex items-center gap-3">
+        <h2 className="text-3xl font-black text-gray-900 dark:text-white flex items-center gap-3">
           <Globe className="h-8 w-8 text-blue-600" />
           {tool.title || 'Currency Converter'}
-        </h1>
+        </h2>
         <button 
           onClick={handlePrint}
           className="flex items-center gap-2 rounded-xl bg-white border border-gray-200 px-4 py-2 text-sm font-bold text-gray-700 hover:bg-gray-50 dark:bg-gray-800 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-gray-700 transition-colors shadow-sm"
@@ -179,7 +179,7 @@ export const CurrencyConverter: React.FC<CurrencyConverterProps> = ({ tool }) =>
 
       {/* Print Header */}
       <div className="hidden print:block text-center mb-8">
-        <h1 className="text-2xl font-black text-gray-900">{tool.title || 'Currency Converter'} Report</h1>
+        <h2 className="text-2xl font-black text-gray-900">{tool.title || 'Currency Converter'} Report</h2>
         <ClientOnly>
           <p className="text-gray-500">Generated on {new Date().toLocaleDateString()}</p>
         </ClientOnly>

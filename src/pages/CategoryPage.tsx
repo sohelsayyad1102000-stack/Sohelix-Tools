@@ -1,7 +1,8 @@
 import React from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { SEO } from '../components/SEO';
-import { TOOLS } from '../constants/tools';
+import { NotFound } from './NotFound';
+import { TOOL_DIRECTORY as TOOLS } from '../constants/directory';
 import { CATEGORY_INFO } from '../constants/categories';
 import { ToolCard } from '../components/ToolCard';
 import { ChevronRight } from 'lucide-react';
@@ -13,15 +14,7 @@ export const CategoryPage: React.FC = () => {
   const categoryTools = TOOLS.filter(tool => tool.category === slug);
 
   if (!categoryInfo || categoryTools.length === 0) {
-    return (
-      <div className="container mx-auto px-4 py-20 text-center">
-        <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-4">Category Not Found</h1>
-        <p className="text-gray-600 dark:text-gray-400 mb-8">The category you are looking for does not exist or has no tools yet.</p>
-        <Link to="/" className="inline-flex items-center justify-center rounded-xl bg-blue-600 px-6 py-3 font-bold text-white transition-all hover:bg-blue-700">
-          Back to Home
-        </Link>
-      </div>
-    );
+    return <NotFound />;
   }
 
   const Icon = categoryInfo.icon;
