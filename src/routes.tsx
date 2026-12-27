@@ -32,13 +32,13 @@ export const routes: RouteObject[] = [
   { path: '/tools/:slug/', element: <SuspenseWrapper><ToolPage /></SuspenseWrapper> },
   
   // SEO Redirects for Resize Image (Consolidating Programmatic exposure)
-  { path: '/resize-image-to-100x100/', element: <Navigate to="/tools/resize-image?w=100&h=100" replace /> },
-  { path: '/resize-image-to-600x600/', element: <Navigate to="/tools/resize-image?w=600&h=600" replace /> },
-  { path: '/resize-image-for-instagram/', element: <Navigate to="/tools/resize-image?w=1080&h=1080" replace /> },
-  { path: '/resize-image-for-passport/', element: <Navigate to="/tools/resize-image?w=3.5&h=4.5&u=cm" replace /> },
-  { path: '/resize-image-in-cm/', element: <Navigate to="/tools/resize-image?u=cm" replace /> },
-  { path: '/resize-image-in-mm/', element: <Navigate to="/tools/resize-image?u=mm" replace /> },
-  { path: '/resize-image-in-inch/', element: <Navigate to="/tools/resize-image?u=inch" replace /> },
+  { path: '/resize-image-to-100x100/', element: <Navigate to="/tools/resize-image/?w=100&h=100" replace /> },
+  { path: '/resize-image-to-600x600/', element: <Navigate to="/tools/resize-image/?w=600&h=600" replace /> },
+  { path: '/resize-image-for-instagram/', element: <Navigate to="/tools/resize-image/?w=1080&h=1080" replace /> },
+  { path: '/resize-image-for-passport/', element: <Navigate to="/tools/resize-image/?w=3.5&h=4.5&u=cm" replace /> },
+  { path: '/resize-image-in-cm/', element: <Navigate to="/tools/resize-image/?u=cm" replace /> },
+  { path: '/resize-image-in-mm/', element: <Navigate to="/tools/resize-image/?u=mm" replace /> },
+  { path: '/resize-image-in-inch/', element: <Navigate to="/tools/resize-image/?u=inch" replace /> },
 
   // Programmatic SEO Routes for Crop Image
   { path: '/crop-image-circle/', element: <SuspenseWrapper><ToolPage slug="crop-image" /></SuspenseWrapper> },
@@ -78,6 +78,14 @@ export const routes: RouteObject[] = [
   { path: '/blog/', element: <SuspenseWrapper><Blog /></SuspenseWrapper> },
   { path: '/blog/:slug/', element: <SuspenseWrapper><BlogPost /></SuspenseWrapper> },
   
+  // Legacy routes retained after migration to the canonical site.
+  { path: '/privacy/', element: <Navigate to="/privacy-policy/" replace /> },
+  { path: '/terms-and-conditions/', element: <Navigate to="/terms/" replace /> },
+  { path: '/contact-us/', element: <Navigate to="/contact/" replace /> },
+  { path: '/about-us/', element: <Navigate to="/about/" replace /> },
+  { path: '/home/', element: <Navigate to="/" replace /> },
+  { path: '/tools/', element: <Navigate to="/" replace /> },
+  { path: '/tools/jpg-to-webp/', element: <Navigate to="/tools/webp-converter/" replace /> },
   // SEO Redirects
   { path: '/advanced-loan-mortgage-calculator/', element: <Navigate to="/tools/advanced-loan-calculator/" replace /> },
   { path: '/tools/advanced-loan-mortgage-calculator/', element: <Navigate to="/tools/advanced-loan-calculator/" replace /> },

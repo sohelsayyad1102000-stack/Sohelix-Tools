@@ -569,7 +569,7 @@ export const ResizeImageTool: React.FC<ResizeImageToolProps> = ({ tool }) => {
             ].map((item, i) => (
               <Link
                 key={i}
-                to={`/tools/resize-image?w=${item.w}&h=${item.h}${item.u ? `&u=${item.u}` : ''}`}
+                to={`/tools/resize-image/?w=${item.w}&h=${item.h}${item.u ? `&u=${item.u}` : ''}`}
                 className="group flex items-center justify-between p-6 rounded-2xl border border-gray-100 bg-gray-50 hover:bg-white hover:border-blue-400 hover:shadow-xl transition-all dark:border-gray-800 dark:bg-gray-800/50 dark:hover:bg-gray-900"
               >
                 <div className="flex flex-col">
@@ -596,7 +596,7 @@ export const ResizeImageTool: React.FC<ResizeImageToolProps> = ({ tool }) => {
               ].map((item, i) => (
                 <Link
                   key={i}
-                  to={`/tools/resize-image?u=${item.u}`}
+                  to={`/tools/resize-image/?u=${item.u}`}
                   className="px-4 py-2 rounded-xl border border-gray-100 bg-gray-50 text-xs font-black uppercase tracking-widest text-gray-600 hover:border-blue-400 hover:text-blue-600 hover:bg-white transition-all dark:border-gray-800 dark:bg-gray-800/50 dark:text-gray-400"
                 >
                   {item.label}

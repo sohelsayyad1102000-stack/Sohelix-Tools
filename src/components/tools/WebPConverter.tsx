@@ -669,7 +669,7 @@ export const WebPConverter: React.FC<WebPConverterProps> = ({ tool }) => {
           ].map((item) => (
             <a 
               key={item.slug} 
-              href={`/tools/${item.slug}`} 
+              href={`/tools/${item.slug}/`} 
               className="group p-6 rounded-3xl bg-white border border-gray-100 shadow-lg hover:shadow-xl transition-all hover:-translate-y-1 dark:bg-gray-900 dark:border-gray-800"
             >
               <div className={cn("h-12 w-12 rounded-2xl flex items-center justify-center mb-4 transition-transform group-hover:scale-110", item.color)}>

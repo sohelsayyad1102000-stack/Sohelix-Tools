@@ -53,7 +53,7 @@ try {
     if (route.startsWith('/blog/')) return true;
 
     // Priority 4: Standard static pages - only keep the most important ones
-    const highValueStatic = ['/about', '/contact', '/faq'];
+    const highValueStatic = ['/about', '/contact', '/faq', '/privacy-policy', '/terms'];
     if (highValueStatic.includes(route)) return true;
     
     // EXCLUSIONS:
@@ -85,8 +85,6 @@ try {
       '/ocr-pdf-to-word-online',
       '/pdf-to-word-without-software',
       '/convert-pdf-to-docx-free',
-      '/privacy-policy',
-      '/terms',
       '/disclaimer'
     ];
 

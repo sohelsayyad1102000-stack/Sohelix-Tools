@@ -33,7 +33,7 @@ export const BLOG_POSTS: BlogPost[] = [
             Our free body mass index calculator helps you calculate BMI online, understand your health category, and track your fitness progress. Whether you’re searching for a BMI calculator with age, an index BMI calculator, or even cek BMI online, this guide covers everything.
           </p>
           <p class="mt-4">
-            👉 Use the tool here: <a href="/tools/bmi-calculator" class="text-blue-600 hover:underline font-bold">BMI Calculator</a>
+            👉 Use the tool here: <a href="/tools/bmi-calculator/" class="text-blue-600 hover:underline font-bold">BMI Calculator</a>
           </p>
         </section>
 
@@ -258,7 +258,7 @@ export const BLOG_POSTS: BlogPost[] = [
           <p class="mb-6 opacity-90">
             A BMI calculator is one of the easiest tools to understand your body weight and health condition. Whether you want to calculate BMI online, use a BMI calculator with age, or check BMI instantly, Sohelix gives you fast and accurate results.
           </p>
-          <a href="/tools/bmi-calculator" class="inline-block bg-white text-blue-600 px-8 py-3 rounded-full font-bold shadow-lg hover:bg-gray-100 transition-all">
+          <a href="/tools/bmi-calculator/" class="inline-block bg-white text-blue-600 px-8 py-3 rounded-full font-bold shadow-lg hover:bg-gray-100 transition-all">
             Try BMI Calculator Now
           </a>
         </section>
@@ -297,7 +297,7 @@ export const BLOG_POSTS: BlogPost[] = [
             An inflation calculator helps you understand how the value of money changes over time. Whether you want to estimate how much your savings will be worth in the future or compare past and present prices, this tool gives you quick and accurate insights.
           </p>
           <p class="mt-4">
-            👉 You can try the calculator here: <a href="/tools/inflation-calculator" class="text-blue-600 hover:underline font-bold">Inflation Calculator</a>
+            👉 You can try the calculator here: <a href="/tools/inflation-calculator/" class="text-blue-600 hover:underline font-bold">Inflation Calculator</a>
           </p>
         </section>
 
@@ -554,7 +554,7 @@ export const BLOG_POSTS: BlogPost[] = [
           <p class="mb-6 opacity-90">
             Inflation is an unavoidable part of any economy, and understanding it is essential for managing your finances effectively. Whether you are planning for the future, saving money, or investing, knowing how inflation impacts your money can help you make better decisions.
           </p>
-          <a href="/tools/inflation-calculator" class="inline-block bg-white text-blue-600 px-8 py-3 rounded-full font-bold shadow-lg hover:bg-gray-100 transition-all">
+          <a href="/tools/inflation-calculator/" class="inline-block bg-white text-blue-600 px-8 py-3 rounded-full font-bold shadow-lg hover:bg-gray-100 transition-all">
             Try Inflation Calculator Now
           </a>
         </section>
@@ -595,7 +595,7 @@ export const BLOG_POSTS: BlogPost[] = [
             An age calculator makes this process simple. By entering your date of birth, you can instantly find your exact age in years, months, and days—along with additional details like total days lived and your next birthday.
           </p>
           <p class="mt-4">
-            👉 Try it here: <a href="/tools/age-calculator" class="text-blue-600 hover:underline font-bold">Age Calculator</a>
+            👉 Try it here: <a href="/tools/age-calculator/" class="text-blue-600 hover:underline font-bold">Age Calculator</a>
           </p>
         </section>
 
@@ -783,7 +783,7 @@ export const BLOG_POSTS: BlogPost[] = [
           <p class="mb-6 opacity-90">
             An age calculator is a simple yet powerful tool that helps you determine your exact age quickly and accurately. Whether you need it for official purposes or personal tracking, it eliminates the complexity of manual calculations.
           </p>
-          <a href="/tools/age-calculator" class="inline-block bg-white text-blue-600 px-8 py-3 rounded-full font-bold shadow-lg hover:bg-gray-100 transition-all">
+          <a href="/tools/age-calculator/" class="inline-block bg-white text-blue-600 px-8 py-3 rounded-full font-bold shadow-lg hover:bg-gray-100 transition-all">
             Calculate Your Age Now
           </a>
         </section>
@@ -825,7 +825,7 @@ export const BLOG_POSTS: BlogPost[] = [
             With this powerful <strong>online photo compressor</strong>, you can easily optimize your images without needing any technical skills.
           </p>
           <p class="mt-4">
-            👉 Try the tool here: <a href="/tools/compress-image" class="text-blue-600 hover:underline font-bold">Image Compressor</a>
+            👉 Try the tool here: <a href="/tools/compress-image/" class="text-blue-600 hover:underline font-bold">Image Compressor</a>
           </p>
         </section>
 
@@ -1017,7 +1017,7 @@ export const BLOG_POSTS: BlogPost[] = [
           <p class="mb-6 opacity-90 leading-relaxed">
             Our image compressor online is a simple, fast, and powerful solution for anyone who wants to compress images online efficiently. Whether you need to reduce image file size, optimize your website, or share images quickly, this tool is perfect for you.
           </p>
-          <a href="/tools/compress-image" class="inline-block bg-white text-blue-600 px-8 py-3 rounded-full font-bold shadow-lg hover:bg-gray-100 transition-all">
+          <a href="/tools/compress-image/" class="inline-block bg-white text-blue-600 px-8 py-3 rounded-full font-bold shadow-lg hover:bg-gray-100 transition-all">
             Start Compressing Now
           </a>
         </section>
@@ -1059,7 +1059,7 @@ export const BLOG_POSTS: BlogPost[] = [
             Instead of relying on rough estimates, you can calculate everything accurately within seconds.
           </p>
           <p class="mt-4">
-            👉 Try the advanced tool here: <a href="/tools/advanced-loan-calculator" class="text-blue-600 hover:underline font-bold">Advanced Loan Calculator</a>
+            👉 Try the advanced tool here: <a href="/tools/advanced-loan-calculator/" class="text-blue-600 hover:underline font-bold">Advanced Loan Calculator</a>
           </p>
         </section>
 
@@ -1117,7 +1117,7 @@ export const BLOG_POSTS: BlogPost[] = [
             </ul>
           </div>
           <p class="mt-4">
-            👉 Use our <a href="/tools/advanced-loan-calculator" class="text-blue-600 hover:underline font-bold">Advanced Loan Calculator</a> for a full breakdown.
+            👉 Use our <a href="/tools/advanced-loan-calculator/" class="text-blue-600 hover:underline font-bold">Advanced Loan Calculator</a> for a full breakdown.
           </p>
         </section>
 
@@ -1273,7 +1273,7 @@ export const BLOG_POSTS: BlogPost[] = [
           <p class="mb-6 opacity-90 leading-relaxed">
             A loan calculator is an essential tool for making informed financial decisions. It helps you understand your monthly payments, total interest, and overall repayment before committing to a loan. With accurate calculations, you can plan your finances confidently and avoid unnecessary financial stress.
           </p>
-          <a href="/tools/advanced-loan-calculator" class="inline-block bg-white text-blue-600 px-8 py-3 rounded-full font-bold shadow-lg hover:bg-gray-100 transition-all">
+          <a href="/tools/advanced-loan-calculator/" class="inline-block bg-white text-blue-600 px-8 py-3 rounded-full font-bold shadow-lg hover:bg-gray-100 transition-all">
             Try Advanced Calculator Now
           </a>
         </section>
@@ -1312,7 +1312,7 @@ export const BLOG_POSTS: BlogPost[] = [
             Instead of using complex software, you can now convert images into PDF files instantly online without any installation.
           </p>
           <p class="mt-4">
-            👉 Try the tool here: <a href="/tools/image-to-pdf" class="text-blue-600 hover:underline font-bold">Image to PDF Converter</a>
+            👉 Try the tool here: <a href="/tools/image-to-pdf/" class="text-blue-600 hover:underline font-bold">Image to PDF Converter</a>
           </p>
         </section>
 
@@ -1353,7 +1353,7 @@ export const BLOG_POSTS: BlogPost[] = [
             <li>Click <strong>Convert</strong> and download your PDF file.</li>
           </ol>
           <p class="mt-4">
-            👉 Use the tool here: <a href="/tools/image-to-pdf" class="text-blue-600 hover:underline font-bold">Image to PDF Converter</a>
+            👉 Use the tool here: <a href="/tools/image-to-pdf/" class="text-blue-600 hover:underline font-bold">Image to PDF Converter</a>
           </p>
         </section>
 
@@ -1523,7 +1523,7 @@ export const BLOG_POSTS: BlogPost[] = [
           <p class="mb-6 opacity-90 leading-relaxed">
             An image to PDF converter is an essential tool for anyone who needs to create documents from images quickly and efficiently. Whether you are working on academic projects, professional files, or personal records, it simplifies the process and saves time.
           </p>
-          <a href="/tools/image-to-pdf" class="inline-block bg-white text-blue-600 px-8 py-3 rounded-full font-bold shadow-lg hover:bg-gray-100 transition-all">
+          <a href="/tools/image-to-pdf/" class="inline-block bg-white text-blue-600 px-8 py-3 rounded-full font-bold shadow-lg hover:bg-gray-100 transition-all">
             Try Image to PDF Now
           </a>
         </section>
@@ -1563,7 +1563,7 @@ export const BLOG_POSTS: BlogPost[] = [
             If you’ve ever needed better image clarity or transparent backgrounds, converting JPG images into PNG format is the best solution. With a JPG to PNG converter, you can transform your images instantly without installing any software.
           </p>
           <p class="mt-4">
-            👉 Try the tool here: <a href="/tools/jpg-to-png" class="text-blue-600 hover:underline font-bold">JPG to PNG Converter</a>
+            👉 Try the tool here: <a href="/tools/jpg-to-png/" class="text-blue-600 hover:underline font-bold">JPG to PNG Converter</a>
           </p>
         </section>
 
@@ -1604,7 +1604,7 @@ export const BLOG_POSTS: BlogPost[] = [
             <li><strong>Download</strong> your high-quality PNG image.</li>
           </ol>
           <p class="mt-4">
-            👉 Use the converter here: <a href="/tools/jpg-to-png" class="text-blue-600 hover:underline font-bold">JPG to PNG Converter</a>
+            👉 Use the converter here: <a href="/tools/jpg-to-png/" class="text-blue-600 hover:underline font-bold">JPG to PNG Converter</a>
           </p>
         </section>
 
@@ -1738,7 +1738,7 @@ export const BLOG_POSTS: BlogPost[] = [
           <p class="mb-6 opacity-90 leading-relaxed">
             A JPG to PNG converter is an essential tool for anyone working with images. Whether you need better quality, transparency, or professional results, converting to PNG provides clear advantages. With fast processing and easy usability, you can transform your images in seconds and use them for design, web, or personal projects.
           </p>
-          <a href="/tools/jpg-to-png" class="inline-block bg-white text-blue-600 px-8 py-3 rounded-full font-bold shadow-lg hover:bg-gray-100 transition-all">
+          <a href="/tools/jpg-to-png/" class="inline-block bg-white text-blue-600 px-8 py-3 rounded-full font-bold shadow-lg hover:bg-gray-100 transition-all">
             Start Converting Now
           </a>
         </section>
@@ -1783,7 +1783,7 @@ export const BLOG_POSTS: BlogPost[] = [
           </p>
           <div class="mt-6 flex flex-col items-center">
             <p class="text-gray-900 dark:text-white font-bold mb-3">👉 Try the tool here:</p>
-            <a href="https://sohelix.com/tools/image-watermark" class="inline-block bg-blue-600 text-white px-8 py-3 rounded-full font-bold shadow-lg hover:bg-blue-700 transition-all">
+            <a href="https://sohelix.com/tools/image-watermark/" class="inline-block bg-blue-600 text-white px-8 py-3 rounded-full font-bold shadow-lg hover:bg-blue-700 transition-all">
               Image Watermark Tool
             </a>
           </div>
@@ -1835,7 +1835,7 @@ export const BLOG_POSTS: BlogPost[] = [
           </ol>
           <div class="mt-8 flex flex-col items-center p-6 bg-gray-50 dark:bg-gray-800 rounded-3xl border border-gray-100 dark:border-gray-700">
             <p class="text-gray-900 dark:text-white font-bold mb-3">👉 Use the tool here:</p>
-            <a href="https://sohelix.com/tools/image-watermark" class="inline-block bg-blue-600 text-white px-8 py-3 rounded-full font-bold shadow-lg hover:bg-blue-700 transition-all">
+            <a href="https://sohelix.com/tools/image-watermark/" class="inline-block bg-blue-600 text-white px-8 py-3 rounded-full font-bold shadow-lg hover:bg-blue-700 transition-all">
               Go to Watermark Tool
             </a>
           </div>
@@ -2096,7 +2096,7 @@ export const BLOG_POSTS: BlogPost[] = [
           </p>
           <div class="mt-10 flex flex-col items-center border-t border-gray-100 dark:border-gray-800 pt-10">
             <p class="text-gray-900 dark:text-white font-bold mb-4">👉 Try it now:</p>
-            <a href="https://sohelix.com/tools/image-watermark" class="px-10 py-4 bg-blue-600 text-white rounded-2xl font-bold shadow-2xl shadow-blue-500/20 hover:bg-blue-700 transition-all hover:scale-105 active:scale-95">
+            <a href="https://sohelix.com/tools/image-watermark/" class="px-10 py-4 bg-blue-600 text-white rounded-2xl font-bold shadow-2xl shadow-blue-500/20 hover:bg-blue-700 transition-all hover:scale-105 active:scale-95">
               Image Watermark Tool
             </a>
           </div>
@@ -2145,7 +2145,7 @@ export const BLOG_POSTS: BlogPost[] = [
           </p>
           <div class="mt-6 flex flex-col items-center">
             <p class="text-gray-900 dark:text-white font-bold mb-3">👉 Try the tool here:</p>
-            <a href="https://sohelix.com/tools/lorem-ipsum-generator" class="inline-block bg-blue-600 text-white px-8 py-3 rounded-full font-bold shadow-lg hover:bg-blue-700 transition-all">
+            <a href="https://sohelix.com/tools/lorem-ipsum-generator/" class="inline-block bg-blue-600 text-white px-8 py-3 rounded-full font-bold shadow-lg hover:bg-blue-700 transition-all">
               Lorem Ipsum Generator
             </a>
           </div>
@@ -2218,7 +2218,7 @@ export const BLOG_POSTS: BlogPost[] = [
           </p>
           <div class="mt-8 flex flex-col items-center p-6 bg-gray-50 dark:bg-gray-800 rounded-3xl border border-gray-100 dark:border-gray-700">
             <p class="text-gray-900 dark:text-white font-bold mb-3">👉 Use the tool here:</p>
-            <a href="https://sohelix.com/tools/lorem-ipsum-generator" class="inline-block bg-blue-600 text-white px-8 py-3 rounded-full font-bold shadow-lg hover:bg-blue-700 transition-all">
+            <a href="https://sohelix.com/tools/lorem-ipsum-generator/" class="inline-block bg-blue-600 text-white px-8 py-3 rounded-full font-bold shadow-lg hover:bg-blue-700 transition-all">
               Go to Generator
             </a>
           </div>
@@ -2464,7 +2464,7 @@ export const BLOG_POSTS: BlogPost[] = [
             </p>
             <div class="mt-4 flex flex-col items-center">
               <p class="text-white font-bold mb-4">👉 Try it now:</p>
-              <a href="https://sohelix.com/tools/lorem-ipsum-generator" class="inline-block bg-white text-blue-600 px-8 py-3 rounded-full font-bold shadow-lg hover:bg-gray-100 transition-all font-sans">
+              <a href="https://sohelix.com/tools/lorem-ipsum-generator/" class="inline-block bg-white text-blue-600 px-8 py-3 rounded-full font-bold shadow-lg hover:bg-gray-100 transition-all font-sans">
                 Lorem Ipsum Generator
               </a>
             </div>
@@ -2507,7 +2507,7 @@ export const BLOG_POSTS: BlogPost[] = [
           <div class="mt-8 p-6 bg-blue-600 rounded-2xl text-center text-white">
             <h3 class="text-xl font-bold mb-4">Ready to Merge Your Files?</h3>
             <p class="mb-6 opacity-90 text-sm">Combine your PDFs into one document instantly and securely.</p>
-            <a href="/tools/merge-pdf" class="inline-block bg-white text-blue-600 px-8 py-3 rounded-full font-bold shadow-lg hover:bg-gray-100 transition-all">
+            <a href="/tools/merge-pdf/" class="inline-block bg-white text-blue-600 px-8 py-3 rounded-full font-bold shadow-lg hover:bg-gray-100 transition-all">
               👉 Try the tool here: Merge PDF
             </a>
           </div>
@@ -2555,7 +2555,7 @@ export const BLOG_POSTS: BlogPost[] = [
           </ul>
           <div class="mt-8 p-6 bg-gray-900 dark:bg-gray-800 rounded-2xl text-center text-white">
             <h3 class="text-xl font-bold mb-4">Start Merging Now</h3>
-            <a href="/tools/merge-pdf" class="inline-block bg-blue-600 px-8 py-3 rounded-full font-bold shadow-lg hover:bg-blue-700 transition-all">
+            <a href="/tools/merge-pdf/" class="inline-block bg-blue-600 px-8 py-3 rounded-full font-bold shadow-lg hover:bg-blue-700 transition-all">
               👉 Use the tool here: Merge PDF
             </a>
           </div>
@@ -2750,7 +2750,7 @@ export const BLOG_POSTS: BlogPost[] = [
           <p class="mb-6 opacity-90 text-sm">
             With just a few clicks, you can combine multiple files into one clean and professional document.
           </p>
-          <a href="/tools/merge-pdf" class="inline-block bg-white text-blue-600 px-8 py-3 rounded-full font-bold shadow-lg hover:bg-gray-100 transition-all">
+          <a href="/tools/merge-pdf/" class="inline-block bg-white text-blue-600 px-8 py-3 rounded-full font-bold shadow-lg hover:bg-gray-100 transition-all">
             👉 Try it now: Merge PDF
           </a>
         </section>
@@ -2788,7 +2788,7 @@ export const BLOG_POSTS: BlogPost[] = [
             This guide dives deep into the architecture of randomness, exploring the differences between Pseudo-Random Number Generators (PRNG) and True Random Number Generators (TRNG), the algorithms that power them, and their critical role in modern technology.
           </p>
           <p class="mt-6 p-4 bg-blue-50 dark:bg-blue-900/20 rounded-2xl border-l-4 border-blue-600 italic">
-            Check out our <a href="/blog" class="text-blue-600 font-bold hover:underline">Blog Section</a> for more deep dives into technical concepts and digital tools.
+            Check out our <a href="/blog/" class="text-blue-600 font-bold hover:underline">Blog Section</a> for more deep dives into technical concepts and digital tools.
           </p>
         </section>
 
@@ -3015,7 +3015,7 @@ export const BLOG_POSTS: BlogPost[] = [
             </div>
           </div>
           <p class="mt-6 text-gray-600 dark:text-gray-400">
-            For most casual users, our <a href="/tools/random-number-generator" class="text-blue-600 font-bold hover:underline">Random Number Tool</a> uses browser-native <code>crypto.getRandomValues()</code> where available, which is designed to pass these rigorous standards.
+            For most casual users, our <a href="/tools/random-number-generator/" class="text-blue-600 font-bold hover:underline">Random Number Tool</a> uses browser-native <code>crypto.getRandomValues()</code> where available, which is designed to pass these rigorous standards.
           </p>
         </section>
 
@@ -3035,10 +3035,10 @@ export const BLOG_POSTS: BlogPost[] = [
             Random Number Generators are a perfect example of the intersection between mathematics, physics, and computer science. Whether you're rolling digital dice or encrypting a server, the quality of your RNG matters. As we move towards quantum computing, the ways we generate and break randomness will continue to evolve.
           </p>
           <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <a href="/contact" class="px-10 py-4 bg-white text-blue-600 rounded-2xl font-black shadow-xl hover:bg-gray-50 transition-all">
+            <a href="/contact/" class="px-10 py-4 bg-white text-blue-600 rounded-2xl font-black shadow-xl hover:bg-gray-50 transition-all">
               Have Questions? Contact Us
             </a>
-            <a href="/blog" class="px-10 py-4 bg-blue-700 text-white rounded-2xl font-black hover:bg-blue-800 transition-all border border-blue-500/30">
+            <a href="/blog/" class="px-10 py-4 bg-blue-700 text-white rounded-2xl font-black hover:bg-blue-800 transition-all border border-blue-500/30">
               Read More Guides
             </a>
           </div>
@@ -3083,7 +3083,7 @@ export const BLOG_POSTS: BlogPost[] = [
               Try the Professional Tool
             </h4>
             <p class="mb-6 opacity-90">Experience the fastest way to count your bills and coins with our high-performance calculator.</p>
-            <a href="/tools/currency-denomination" class="inline-block bg-white text-blue-600 px-8 py-3 rounded-2xl font-black hover:bg-gray-50 transition-all">
+            <a href="/tools/currency-denomination/" class="inline-block bg-white text-blue-600 px-8 py-3 rounded-2xl font-black hover:bg-gray-50 transition-all">
               Launch Calculator Online
             </a>
           </div>
@@ -3187,7 +3187,7 @@ export const BLOG_POSTS: BlogPost[] = [
             </ul>
           </div>
           <p class="mt-6 text-gray-600 dark:text-gray-400">
-            Using our <a href="/tools/currency-denomination" class="text-blue-600 font-bold hover:underline">Denomination Calculator</a>, you can pre-calculate these totals, ensuring your slip matches your physical cash perfectly before you even step into the bank.
+            Using our <a href="/tools/currency-denomination/" class="text-blue-600 font-bold hover:underline">Denomination Calculator</a>, you can pre-calculate these totals, ensuring your slip matches your physical cash perfectly before you even step into the bank.
           </p>
         </section>
 
@@ -3252,10 +3252,10 @@ export const BLOG_POSTS: BlogPost[] = [
             Stop wasting time with manual tallying. Use our free, secure, and lightning-fast currency denomination calculator to manage your money with confidence.
           </p>
           <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <a href="/tools/currency-denomination" class="px-10 py-4 bg-blue-600 text-white rounded-2xl font-black shadow-xl shadow-blue-500/20 hover:bg-blue-700 transition-all">
+            <a href="/tools/currency-denomination/" class="px-10 py-4 bg-blue-600 text-white rounded-2xl font-black shadow-xl shadow-blue-500/20 hover:bg-blue-700 transition-all">
               Go to Calculator
             </a>
-            <a href="/contact" class="px-10 py-4 bg-white/5 text-white rounded-2xl font-black hover:bg-white/10 transition-all border border-white/10">
+            <a href="/contact/" class="px-10 py-4 bg-white/5 text-white rounded-2xl font-black hover:bg-white/10 transition-all border border-white/10">
               Need Help? Contact Us
             </a>
           </div>
@@ -3300,7 +3300,7 @@ export const BLOG_POSTS: BlogPost[] = [
                 ✍️ Try the Precision Tool
               </h4>
               <p class="mb-6 opacity-90">Get instant, accurate results for your next masterpiece with our high-performance checker.</p>
-              <a href="/tools/word-counter" class="inline-block bg-white text-blue-600 px-8 py-3 rounded-2xl font-black hover:bg-gray-50 transition-all">
+              <a href="/tools/word-counter/" class="inline-block bg-white text-blue-600 px-8 py-3 rounded-2xl font-black hover:bg-gray-50 transition-all">
                 Launch Word Counter
               </a>
             </div>
@@ -3445,7 +3445,7 @@ export const BLOG_POSTS: BlogPost[] = [
             In the modern digital landscape, "thin content" is penalized by search engines. Google's algorithms now prioritize <strong>depth and authority</strong> over keyword stuffing. 
           </p>
           <p class="text-gray-600 dark:text-gray-400 mb-6">
-            Current data suggests that the average top-ranking page on Google contains between <strong>1,400 and 1,900 words</strong>. This doesn't mean you should add "fluff" to your writing. Instead, use a <a href="/tools/word-counter" class="text-blue-600 font-bold hover:underline">Word Counter</a> to ensure you're covering your topic comprehensively.
+            Current data suggests that the average top-ranking page on Google contains between <strong>1,400 and 1,900 words</strong>. This doesn't mean you should add "fluff" to your writing. Instead, use a <a href="/tools/word-counter/" class="text-blue-600 font-bold hover:underline">Word Counter</a> to ensure you're covering your topic comprehensively.
           </p>
           <div class="bg-blue-50 dark:bg-blue-900/20 p-8 rounded-[2.5rem] border border-blue-100 dark:border-blue-900/30 mb-8">
             <h4 class="text-xl font-bold text-gray-900 dark:text-white mb-4 italic">Standard Content Length Guidelines:</h4>
@@ -3531,10 +3531,10 @@ export const BLOG_POSTS: BlogPost[] = [
               Precision leads to professionalism. Don't leave your word count to chance—use a tool that gives you the full picture.
             </p>
             <div class="flex flex-wrap justify-center gap-4">
-              <a href="/tools/word-counter" class="px-10 py-4 bg-blue-600 text-white rounded-2xl font-black shadow-xl shadow-blue-500/20 hover:bg-blue-700 transition-all">
+              <a href="/tools/word-counter/" class="px-10 py-4 bg-blue-600 text-white rounded-2xl font-black shadow-xl shadow-blue-500/20 hover:bg-blue-700 transition-all">
                 Try the Word Counter
               </a>
-              <a href="/contact" class="px-10 py-4 bg-white/10 text-white rounded-2xl font-black hover:bg-white/20 transition-all border border-white/10">
+              <a href="/contact/" class="px-10 py-4 bg-white/10 text-white rounded-2xl font-black hover:bg-white/20 transition-all border border-white/10">
                 Contact Support
               </a>
             </div>
@@ -3583,7 +3583,7 @@ export const BLOG_POSTS: BlogPost[] = [
           </p>
           
           <div class="mt-8 flex flex-col items-center sm:items-start">
-            <a href="https://sohelix.com/tools/split-pdf" class="inline-block bg-blue-600 text-white px-8 py-4 rounded-2xl font-black shadow-xl shadow-blue-500/30 hover:bg-blue-700 hover:scale-[1.02] active:scale-95 transition-all text-center w-full sm:w-auto">
+            <a href="https://sohelix.com/tools/split-pdf/" class="inline-block bg-blue-600 text-white px-8 py-4 rounded-2xl font-black shadow-xl shadow-blue-500/30 hover:bg-blue-700 hover:scale-[1.02] active:scale-95 transition-all text-center w-full sm:w-auto">
               Split PDF Free — No Signup Needed
             </a>
           </div>
@@ -3701,7 +3701,7 @@ export const BLOG_POSTS: BlogPost[] = [
               <span class="flex-shrink-0 h-10 w-10 rounded-2xl bg-blue-600 text-white flex items-center justify-center font-black text-lg shadow-lg shadow-blue-500/20">1</span>
               <div>
                 <p class="font-black text-lg text-gray-900 dark:text-white mb-2">Step 1 — Open the tool</p>
-                <p class="text-gray-600 dark:text-gray-400 leading-relaxed">Go to <a href="https://sohelix.com/tools/split-pdf" class="text-blue-600 font-bold hover:underline">sohelix.com/tools/split-pdf</a> in any web browser — Chrome, Safari, Edge, or Firefox.</p>
+                <p class="text-gray-600 dark:text-gray-400 leading-relaxed">Go to <a href="https://sohelix.com/tools/split-pdf/" class="text-blue-600 font-bold hover:underline">sohelix.com/tools/split-pdf</a> in any web browser — Chrome, Safari, Edge, or Firefox.</p>
               </div>
             </div>
             <div class="flex gap-6 p-6 bg-gray-50 dark:bg-gray-800/50 rounded-3xl border border-gray-100 dark:border-gray-800">
@@ -3747,7 +3747,7 @@ export const BLOG_POSTS: BlogPost[] = [
           </div>
 
           <div class="mt-12 flex flex-col items-center sm:items-start border-t border-gray-100 dark:border-gray-800 pt-10">
-            <a href="https://sohelix.com/tools/split-pdf" class="inline-block bg-blue-600 text-white px-10 py-5 rounded-2xl font-black shadow-2xl shadow-blue-500/40 hover:bg-blue-700 hover:scale-[1.02] active:scale-95 transition-all text-center w-full sm:w-auto text-lg uppercase tracking-wider">
+            <a href="https://sohelix.com/tools/split-pdf/" class="inline-block bg-blue-600 text-white px-10 py-5 rounded-2xl font-black shadow-2xl shadow-blue-500/40 hover:bg-blue-700 hover:scale-[1.02] active:scale-95 transition-all text-center w-full sm:w-auto text-lg uppercase tracking-wider">
               Split PDF Free — No Signup Needed
             </a>
           </div>
@@ -3799,7 +3799,7 @@ export const BLOG_POSTS: BlogPost[] = [
           <div class="space-y-10">
             <div class="bg-blue-50/50 dark:bg-blue-900/10 p-8 rounded-3xl border border-blue-100 dark:border-blue-900/20">
               <h3 class="text-xl font-black text-gray-900 dark:text-white mb-4">Option A: Sohelix Online (Safari Recommended)</h3>
-              <p class="text-gray-600 dark:text-gray-400">Visit <a href="https://sohelix.com/tools/split-pdf" class="text-blue-600 font-bold underline">sohelix.com/tools/split-pdf</a> on your Mac browser. Upload, choose settings, and download in seconds.</p>
+              <p class="text-gray-600 dark:text-gray-400">Visit <a href="https://sohelix.com/tools/split-pdf/" class="text-blue-600 font-bold underline">sohelix.com/tools/split-pdf</a> on your Mac browser. Upload, choose settings, and download in seconds.</p>
             </div>
             <div class="bg-gray-50 dark:bg-gray-900/50 p-8 rounded-3xl border border-gray-100 dark:border-gray-800">
               <h3 class="text-xl font-black text-gray-900 dark:text-white mb-4">Option B: Mac Preview</h3>
@@ -3933,7 +3933,7 @@ export const BLOG_POSTS: BlogPost[] = [
           </p>
           
           <div class="flex flex-col items-center sm:items-start border-t border-gray-100 dark:border-gray-800 pt-10">
-            <a href="https://sohelix.com/tools/split-pdf" class="inline-block bg-blue-600 text-white px-10 py-5 rounded-2xl font-black shadow-2xl shadow-blue-500/40 hover:bg-blue-700 hover:scale-[1.02] active:scale-95 transition-all text-center w-full sm:w-auto text-lg uppercase tracking-wider">
+            <a href="https://sohelix.com/tools/split-pdf/" class="inline-block bg-blue-600 text-white px-10 py-5 rounded-2xl font-black shadow-2xl shadow-blue-500/40 hover:bg-blue-700 hover:scale-[1.02] active:scale-95 transition-all text-center w-full sm:w-auto text-lg uppercase tracking-wider">
               Split PDF Free — No Signup Needed
             </a>
           </div>
@@ -3968,7 +3968,7 @@ export const BLOG_POSTS: BlogPost[] = [
             No signup required. No watermarks. No cost. Just instant, professional results directly in your browser.
           </p>
           <div class="relative z-10">
-            <a href="https://sohelix.com/tools/split-pdf" class="inline-block bg-blue-600 text-white px-12 py-5 rounded-2xl font-black shadow-2xl shadow-blue-500/20 hover:bg-blue-700 hover:scale-[1.05] active:scale-95 transition-all text-xl uppercase tracking-widest">
+            <a href="https://sohelix.com/tools/split-pdf/" class="inline-block bg-blue-600 text-white px-12 py-5 rounded-2xl font-black shadow-2xl shadow-blue-500/20 hover:bg-blue-700 hover:scale-[1.05] active:scale-95 transition-all text-xl uppercase tracking-widest">
               Launch PDF Splitter
             </a>
           </div>
@@ -3977,10 +3977,10 @@ export const BLOG_POSTS: BlogPost[] = [
         <section class="pt-12 border-t border-gray-100 dark:border-gray-800">
           <h2 class="text-xl font-black text-gray-900 dark:text-white mb-10 uppercase tracking-[0.2em] text-center">Explore More Sohelix Utilities</h2>
           <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
-            <a href="/tools/merge-pdf" class="p-6 bg-gray-50 dark:bg-gray-800 rounded-3xl hover:bg-blue-600 hover:text-white transition-all font-black text-center border border-gray-100 dark:border-gray-800 group"><div class="text-blue-600 group-hover:text-white mb-1">↑↓</div>Merge PDF</a>
-            <a href="/tools/compress-pdf" class="p-6 bg-gray-50 dark:bg-gray-800 rounded-3xl hover:bg-blue-600 hover:text-white transition-all font-black text-center border border-gray-100 dark:border-gray-800 group"><div class="text-blue-600 group-hover:text-white mb-1">↘↙</div>Compress</a>
-            <a href="/tools/pdf-to-word" class="p-6 bg-gray-50 dark:bg-gray-800 rounded-3xl hover:bg-blue-600 hover:text-white transition-all font-black text-center border border-gray-100 dark:border-gray-800 group"><div class="text-blue-600 group-hover:text-white mb-1">W</div>PDF to Word</a>
-            <a href="/tools/unlock-pdf" class="p-6 bg-gray-50 dark:bg-gray-800 rounded-3xl hover:bg-blue-600 hover:text-white transition-all font-black text-center border border-gray-100 dark:border-gray-800 group"><div class="text-blue-600 group-hover:text-white mb-1">🔓</div>Unlock</a>
+            <a href="/tools/merge-pdf/" class="p-6 bg-gray-50 dark:bg-gray-800 rounded-3xl hover:bg-blue-600 hover:text-white transition-all font-black text-center border border-gray-100 dark:border-gray-800 group"><div class="text-blue-600 group-hover:text-white mb-1">↑↓</div>Merge PDF</a>
+            <a href="/tools/compress-pdf/" class="p-6 bg-gray-50 dark:bg-gray-800 rounded-3xl hover:bg-blue-600 hover:text-white transition-all font-black text-center border border-gray-100 dark:border-gray-800 group"><div class="text-blue-600 group-hover:text-white mb-1">↘↙</div>Compress</a>
+            <a href="/tools/pdf-to-word/" class="p-6 bg-gray-50 dark:bg-gray-800 rounded-3xl hover:bg-blue-600 hover:text-white transition-all font-black text-center border border-gray-100 dark:border-gray-800 group"><div class="text-blue-600 group-hover:text-white mb-1">W</div>PDF to Word</a>
+            <a href="/tools/unlock-pdf/" class="p-6 bg-gray-50 dark:bg-gray-800 rounded-3xl hover:bg-blue-600 hover:text-white transition-all font-black text-center border border-gray-100 dark:border-gray-800 group"><div class="text-blue-600 group-hover:text-white mb-1">🔓</div>Unlock</a>
           </div>
         </section>
       </div>

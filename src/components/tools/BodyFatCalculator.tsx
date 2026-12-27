@@ -220,7 +220,7 @@ Lean Mass: ${results.leanMass} kg`;
             { name: 'BMR Calculator', icon: 'Activity', color: 'bg-blue-50 text-blue-600', slug: 'bmr-calculator' },
             { name: 'Ideal Weight', icon: 'Scale', color: 'bg-green-50 text-green-600', slug: 'ideal-weight-calculator' },
           ].map((item) => (
-            <a key={item.slug} href={`/tools/${item.slug}`} className="group p-6 rounded-3xl bg-white border border-gray-100 shadow-lg hover:shadow-xl transition-all hover:-translate-y-1 dark:bg-gray-900 dark:border-gray-800">
+            <a key={item.slug} href={`/tools/${item.slug}/`} className="group p-6 rounded-3xl bg-white border border-gray-100 shadow-lg hover:shadow-xl transition-all hover:-translate-y-1 dark:bg-gray-900 dark:border-gray-800">
               <div className={cn("h-12 w-12 rounded-2xl flex items-center justify-center mb-4 transition-transform group-hover:scale-110", item.color)}><Calculator className="h-6 w-6" /></div>
               <h4 className="font-bold text-gray-900 dark:text-white group-hover:text-blue-600 transition-colors">{item.name}</h4>
               <p className="text-xs text-gray-500 mt-1">Calculate your {item.name.toLowerCase()} instantly.</p>

@@ -540,33 +540,30 @@ export const TOOLS: Tool[] = [
             <div>
               <h4 class="font-bold text-gray-900 dark:text-white mb-4">Conversion Pages:</h4>
               <div class="flex flex-col gap-2">
-                <a href="/tools/png-to-jpg" class="text-blue-600 hover:underline flex items-center gap-2">
+                <a href="/tools/png-to-jpg/" class="text-blue-600 hover:underline flex items-center gap-2">
                   <ArrowRight class="h-3 w-3" /> PNG to JPG Converter
                 </a>
-                <a href="/tools/jpg-to-webp" class="text-blue-600 hover:underline flex items-center gap-2">
+                <a href="/tools/webp-converter/" class="text-blue-600 hover:underline flex items-center gap-2">
                   <ArrowRight class="h-3 w-3" /> JPG to WebP Converter
                 </a>
-                <a href="/tools/webp-to-jpg" class="text-blue-600 hover:underline flex items-center gap-2">
+                <a href="/tools/webp-to-jpg/" class="text-blue-600 hover:underline flex items-center gap-2">
                   <ArrowRight class="h-3 w-3" /> WebP to JPG Converter
-                </a>
-                <a href="/tools/heic-to-jpg" class="text-blue-600 hover:underline flex items-center gap-2">
-                  <ArrowRight class="h-3 w-3" /> HEIC to JPG Converter
                 </a>
               </div>
             </div>
             <div>
               <h4 class="font-bold text-gray-900 dark:text-white mb-4">Related Tools:</h4>
               <div class="flex flex-col gap-2">
-                <a href="/tools/crop-image" class="text-blue-600 hover:underline flex items-center gap-2">
+                <a href="/tools/crop-image/" class="text-blue-600 hover:underline flex items-center gap-2">
                   <ArrowRight class="h-3 w-3" /> Crop Image Online
                 </a>
-                <a href="/tools/resize-image" class="text-blue-600 hover:underline flex items-center gap-2">
+                <a href="/tools/resize-image/" class="text-blue-600 hover:underline flex items-center gap-2">
                   <ArrowRight class="h-3 w-3" /> Resize Image Online
                 </a>
-                <a href="/tools/compress-image" class="text-blue-600 hover:underline flex items-center gap-2">
+                <a href="/tools/compress-image/" class="text-blue-600 hover:underline flex items-center gap-2">
                   <ArrowRight class="h-3 w-3" /> Compress Image Online
                 </a>
-                <a href="/tools/image-to-pdf" class="text-blue-600 hover:underline flex items-center gap-2">
+                <a href="/tools/image-to-pdf/" class="text-blue-600 hover:underline flex items-center gap-2">
                   <ArrowRight class="h-3 w-3" /> Image to PDF Converter
                 </a>
               </div>
@@ -577,10 +574,10 @@ export const TOOLS: Tool[] = [
         <section>
           <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">Programmatic SEO Variations</h2>
           <div class="flex flex-wrap gap-4">
-            <a href="/jpg-to-png-100kb" class="px-4 py-2 rounded-xl bg-white border border-gray-200 text-sm font-bold text-gray-600 hover:border-blue-400 hover:text-blue-600 transition-all dark:bg-gray-800 dark:border-gray-700 dark:text-gray-300">JPG to PNG 100KB</a>
-            <a href="/jpg-to-png-for-web" class="px-4 py-2 rounded-xl bg-white border border-gray-200 text-sm font-bold text-gray-600 hover:border-blue-400 hover:text-blue-600 transition-all dark:bg-gray-800 dark:border-gray-700 dark:text-gray-300">JPG to PNG for Web</a>
-            <a href="/jpg-to-png-transparent" class="px-4 py-2 rounded-xl bg-white border border-gray-200 text-sm font-bold text-gray-600 hover:border-blue-400 hover:text-blue-600 transition-all dark:bg-gray-800 dark:border-gray-700 dark:text-gray-300">JPG to PNG Transparent</a>
-            <a href="/jpg-to-png-high-quality" class="px-4 py-2 rounded-xl bg-white border border-gray-200 text-sm font-bold text-gray-600 hover:border-blue-400 hover:text-blue-600 transition-all dark:bg-gray-800 dark:border-gray-700 dark:text-gray-300">JPG to PNG High Quality</a>
+            <a href="/jpg-to-png-100kb/" class="px-4 py-2 rounded-xl bg-white border border-gray-200 text-sm font-bold text-gray-600 hover:border-blue-400 hover:text-blue-600 transition-all dark:bg-gray-800 dark:border-gray-700 dark:text-gray-300">JPG to PNG 100KB</a>
+            <a href="/jpg-to-png-for-web/" class="px-4 py-2 rounded-xl bg-white border border-gray-200 text-sm font-bold text-gray-600 hover:border-blue-400 hover:text-blue-600 transition-all dark:bg-gray-800 dark:border-gray-700 dark:text-gray-300">JPG to PNG for Web</a>
+            <a href="/jpg-to-png-transparent/" class="px-4 py-2 rounded-xl bg-white border border-gray-200 text-sm font-bold text-gray-600 hover:border-blue-400 hover:text-blue-600 transition-all dark:bg-gray-800 dark:border-gray-700 dark:text-gray-300">JPG to PNG Transparent</a>
+            <a href="/jpg-to-png-high-quality/" class="px-4 py-2 rounded-xl bg-white border border-gray-200 text-sm font-bold text-gray-600 hover:border-blue-400 hover:text-blue-600 transition-all dark:bg-gray-800 dark:border-gray-700 dark:text-gray-300">JPG to PNG High Quality</a>
           </div>
         </section>
       </div>
@@ -996,7 +993,7 @@ export const TOOLS: Tool[] = [
         "description": "Download the files and use them in your website."
       }
     ],
-    longContent: 'A favicon is a small but vital part of your website\'s identity. It helps users identify your site among many open tabs and provides a professional touch to your branding. Our <a href="/tools/favicon-generator" class="underline hover:text-blue-200">favicon generator</a> takes the hassle out of creating multiple icon sizes. Just upload your logo, and we\'ll handle the rest, providing you with a ready-to-use ZIP file containing all the necessary formats.'
+    longContent: 'A favicon is a small but vital part of your website\'s identity. It helps users identify your site among many open tabs and provides a professional touch to your branding. Our <a href="/tools/favicon-generator/" class="underline hover:text-blue-200">favicon generator</a> takes the hassle out of creating multiple icon sizes. Just upload your logo, and we\'ll handle the rest, providing you with a ready-to-use ZIP file containing all the necessary formats.'
   },
   {
     id: 'age-calculator',
@@ -1053,7 +1050,7 @@ export const TOOLS: Tool[] = [
       <p>Ever wondered exactly how many seconds you've been alive? Our <strong>Free Online Age Calculator</strong> provides a detailed and precise breakdown of your life duration. It's more than just a simple "how old am i" tool; it's a comprehensive look at the time you've spent on this planet.</p>
       
       <h3>Calculate Your Exact Age</h3>
-      <p>By entering your date and time of birth, you can <a href="/tools/age-calculator" class="underline hover:text-blue-600">calculate your exact age online</a> with incredible precision. Our advanced algorithm accounts for leap years, different month lengths, and time zones to provide you with an accurate count of years, months, days, hours, minutes, and even seconds.</p>
+      <p>By entering your date and time of birth, you can <a href="/tools/age-calculator/" class="underline hover:text-blue-600">calculate your exact age online</a> with incredible precision. Our advanced algorithm accounts for leap years, different month lengths, and time zones to provide you with an accurate count of years, months, days, hours, minutes, and even seconds.</p>
 
       <h3>More Than Just Years</h3>
       <p>While most people know their age in years, our tool provides fascinating alternative perspectives. You can see your total age in weeks, total days lived, and even the total number of hours you've been around. This data can be quite surprising and is great for sharing on social media or for personal reflection.</p>
@@ -1073,7 +1070,7 @@ export const TOOLS: Tool[] = [
         <li><strong>Instant Results:</strong> No waiting, no refreshing, just instant data.</li>
       </ul>
 
-      <p>Whether you're filling out an official form, checking age requirements for a service, or just curious about your life duration, Sohelix provides the most accurate and secure age calculation tool online. For a deeper understanding of how age is calculated, check out our <a href="/blog/age-calculator-guide" class="underline hover:text-blue-600">comprehensive guide on age calculation</a>. If you're interested in other health-related metrics, try our <a href="/tools/bmi-calculator" class="underline hover:text-blue-600">BMI Calculator</a>.</p>
+      <p>Whether you're filling out an official form, checking age requirements for a service, or just curious about your life duration, Sohelix provides the most accurate and secure age calculation tool online. For a deeper understanding of how age is calculated, check out our <a href="/blog/age-calculator-guide/" class="underline hover:text-blue-600">comprehensive guide on age calculation</a>. If you're interested in other health-related metrics, try our <a href="/tools/bmi-calculator/" class="underline hover:text-blue-600">BMI Calculator</a>.</p>
     `,
   },
   {
@@ -1131,7 +1128,7 @@ export const TOOLS: Tool[] = [
       <p>Need to turn your photos, scans, or designs into a professional document? Our <strong>Free Online Image to PDF Converter</strong> is the ultimate solution. It allows you to combine multiple images into a single, high-quality PDF file in seconds, right in your web browser.</p>
       
       <h3>Convert Any Image Format to PDF</h3>
-      <p>Whether you have high-resolution JPGs from a camera, transparent PNG logos, or modern WebP images, our tool handles them all. By <a href="/tools/image-to-pdf" class="underline hover:text-blue-600">converting images to PDF online</a> with Sohelix, you can ensure your visuals are presented in a universally compatible format that looks great on any device.</p>
+      <p>Whether you have high-resolution JPGs from a camera, transparent PNG logos, or modern WebP images, our tool handles them all. By <a href="/tools/image-to-pdf/" class="underline hover:text-blue-600">converting images to PDF online</a> with Sohelix, you can ensure your visuals are presented in a universally compatible format that looks great on any device.</p>
 
       <h3>Full Control Over Your Document</h3>
       <p>We don't just stick your images together. Our tool gives you professional-grade control over the final output. You can easily reorder your images using a simple drag-and-drop interface, choose between Portrait and Landscape orientations, and select standard page sizes like A4 or US Letter. You can even adjust the image quality to balance file size and visual clarity.</p>
@@ -1156,7 +1153,7 @@ export const TOOLS: Tool[] = [
         <li><strong>Batch Processing:</strong> Upload and convert dozens of images at once.</li>
       </ul>
 
-      <p>Experience the fastest and most secure way to manage your documents. If you need to combine existing PDF files, be sure to check out our <a href="/tools/merge-pdf" class="underline hover:text-blue-600">PDF Merger</a> tool as well.</p>
+      <p>Experience the fastest and most secure way to manage your documents. If you need to combine existing PDF files, be sure to check out our <a href="/tools/merge-pdf/" class="underline hover:text-blue-600">PDF Merger</a> tool as well.</p>
     `,
   },
   {
@@ -1214,7 +1211,7 @@ export const TOOLS: Tool[] = [
       <p>Managing multiple PDF documents can be a hassle, especially when you need to share them as a single file. Our <strong>Free Online PDF Merger</strong> is designed to solve this problem quickly and securely. It allows you to combine two or more PDF files into one cohesive document in just a few clicks.</p>
       
       <h3>Why Merge PDF Files?</h3>
-      <p>Merging PDFs is essential for better organization and easier sharing. Instead of sending five separate email attachments, you can <a href="/tools/merge-pdf" class="underline hover:text-blue-600">merge PDF files online</a> into a single report, portfolio, or contract. This makes it much easier for your recipients to read and manage your documents.</p>
+      <p>Merging PDFs is essential for better organization and easier sharing. Instead of sending five separate email attachments, you can <a href="/tools/merge-pdf/" class="underline hover:text-blue-600">merge PDF files online</a> into a single report, portfolio, or contract. This makes it much easier for your recipients to read and manage your documents.</p>
 
       <h3>Intuitive Drag-and-Drop Interface</h3>
       <p>We've made the merging process as simple as possible. Just upload your files, and then use our intuitive interface to drag and drop them into the exact order you want. You can see the file names and sizes to ensure everything is correct before you click "Merge". It's fast, efficient, and requires no technical skills.</p>
@@ -1238,7 +1235,7 @@ export const TOOLS: Tool[] = [
         <li><strong>Personal Archiving:</strong> Combine scanned receipts or tax documents for better organization.</li>
       </ul>
 
-      <p>Stop wasting time with complex software or insecure online converters. Sohelix provides a professional-grade PDF merger that is free, fast, and completely private. If you need to do the opposite and extract pages, check out our <a href="/tools/split-pdf" class="underline hover:text-blue-600">PDF Splitter</a>.</p>
+      <p>Stop wasting time with complex software or insecure online converters. Sohelix provides a professional-grade PDF merger that is free, fast, and completely private. If you need to do the opposite and extract pages, check out our <a href="/tools/split-pdf/" class="underline hover:text-blue-600">PDF Splitter</a>.</p>
     `,
   },
   {
@@ -1296,7 +1293,7 @@ export const TOOLS: Tool[] = [
       <p>Have a massive PDF document but only need a few specific pages? Our <strong>Free Online PDF Splitter</strong> is the perfect tool for the job. It allows you to extract exactly what you need from any PDF file, quickly and without any cost.</p>
       
       <h3>Why Split a PDF?</h3>
-      <p>There are many reasons why you might need to <a href="/tools/split-pdf" class="underline hover:text-blue-600">split PDF pages online</a>. Perhaps you want to extract a single chapter from an e-book, remove sensitive information before sharing a report, or simply reduce the file size by getting rid of unnecessary pages. Our tool makes this process effortless.</p>
+      <p>There are many reasons why you might need to <a href="/tools/split-pdf/" class="underline hover:text-blue-600">split PDF pages online</a>. Perhaps you want to extract a single chapter from an e-book, remove sensitive information before sharing a report, or simply reduce the file size by getting rid of unnecessary pages. Our tool makes this process effortless.</p>
 
       <h3>Flexible Extraction Options</h3>
       <p>We provide multiple ways to split your documents. You can specify exact page ranges (e.g., pages 5-10), select individual pages by clicking on their thumbnails, or even split the entire document into separate one-page files. This flexibility ensures you get exactly the result you want every time.</p>
@@ -1320,7 +1317,7 @@ export const TOOLS: Tool[] = [
         <li><strong>Isolating Invoices:</strong> Extract a single invoice from a large batch of documents.</li>
       </ul>
 
-      <p>Experience the fastest and most secure way to manage your PDF pages. Sohelix is dedicated to providing professional-grade tools for free. If you need to combine files instead, check out our <a href="/tools/merge-pdf" class="underline hover:text-blue-600">PDF Merger</a>.</p>
+      <p>Experience the fastest and most secure way to manage your PDF pages. Sohelix is dedicated to providing professional-grade tools for free. If you need to combine files instead, check out our <a href="/tools/merge-pdf/" class="underline hover:text-blue-600">PDF Merger</a>.</p>
     `,
   },
   {
@@ -1803,7 +1800,7 @@ export const TOOLS: Tool[] = [
       <p>Planning for your financial future? Our <strong>Free Online Interest Calculator</strong> is an essential tool for understanding how your money grows over time. Whether you're saving for a big purchase or comparing investment options, our calculator provides the clarity you need.</p>
       
       <h3>Simple vs. Compound Interest</h3>
-      <p>Understanding the difference between simple and compound interest is key to smart financial planning. Simple interest is calculated only on the principal amount, while compound interest is calculated on the principal plus the accumulated interest from previous periods. By <a href="/tools/interest-calculator" class="underline hover:text-blue-600">calculating interest online</a> with Sohelix, you can see exactly how compounding can significantly accelerate your savings growth.</p>
+      <p>Understanding the difference between simple and compound interest is key to smart financial planning. Simple interest is calculated only on the principal amount, while compound interest is calculated on the principal plus the accumulated interest from previous periods. By <a href="/tools/interest-calculator/" class="underline hover:text-blue-600">calculating interest online</a> with Sohelix, you can see exactly how compounding can significantly accelerate your savings growth.</p>
 
       <h3>Flexible Compounding Frequencies</h3>
       <p>Our calculator allows you to experiment with different compounding frequencies, including annually, semi-annually, quarterly, and monthly. This flexibility is crucial because the more frequently interest is compounded, the faster your balance will grow. You can adjust the principal, interest rate, and time period to see various scenarios and find the best strategy for your goals.</p>
@@ -1831,7 +1828,7 @@ export const TOOLS: Tool[] = [
         <li><strong>Financial Education:</strong> Learn the power of compounding through experimentation.</li>
       </ul>
 
-      <p>Take the guesswork out of your financial planning with Sohelix. Our tools are designed to be fast, free, and secure. If you're also managing your monthly budget, try our <a href="/tools/emi-calculator" class="underline hover:text-blue-600">EMI Calculator</a>.</p>
+      <p>Take the guesswork out of your financial planning with Sohelix. Our tools are designed to be fast, free, and secure. If you're also managing your monthly budget, try our <a href="/tools/emi-calculator/" class="underline hover:text-blue-600">EMI Calculator</a>.</p>
     `,
   },
   {
@@ -1984,7 +1981,7 @@ export const TOOLS: Tool[] = [
         "description": "Review and copy the generated HTML tags."
       }
     ],
-    longContent: 'Our <a href="/tools/meta-tag-generator" class="underline hover:text-blue-200">Meta Tag Generator</a> helps you create perfectly formatted HTML meta tags for your website. It includes standard SEO tags, Open Graph tags for Facebook and LinkedIn, and Twitter Card tags to ensure your links look great when shared on social media.'
+    longContent: 'Our <a href="/tools/meta-tag-generator/" class="underline hover:text-blue-200">Meta Tag Generator</a> helps you create perfectly formatted HTML meta tags for your website. It includes standard SEO tags, Open Graph tags for Facebook and LinkedIn, and Twitter Card tags to ensure your links look great when shared on social media.'
   },
   {
     id: 'robots-txt-generator',
@@ -2036,7 +2033,7 @@ export const TOOLS: Tool[] = [
         "description": "Review and export the rules without blocking important pages."
       }
     ],
-    longContent: 'Use our <a href="/tools/robots-txt-generator" class="underline hover:text-blue-200">Robots.txt Generator</a> to easily create a valid robots.txt file for your website. Control which parts of your site search engines like Google and Bing are allowed to crawl and index.'
+    longContent: 'Use our <a href="/tools/robots-txt-generator/" class="underline hover:text-blue-200">Robots.txt Generator</a> to easily create a valid robots.txt file for your website. Control which parts of your site search engines like Google and Bing are allowed to crawl and index.'
   },
   {
     id: 'sitemap-generator',
@@ -2088,7 +2085,7 @@ export const TOOLS: Tool[] = [
         "description": "Generate and download the XML file."
       }
     ],
-    longContent: 'Our <a href="/tools/sitemap-generator" class="underline hover:text-blue-200">XML Sitemap Generator</a> allows you to quickly build a sitemap by entering your URLs. You can specify the priority and change frequency for each URL to guide search engines on how to crawl your site.'
+    longContent: 'Our <a href="/tools/sitemap-generator/" class="underline hover:text-blue-200">XML Sitemap Generator</a> allows you to quickly build a sitemap by entering your URLs. You can specify the priority and change frequency for each URL to guide search engines on how to crawl your site.'
   },
   {
     id: 'slug-generator',
@@ -2140,7 +2137,7 @@ export const TOOLS: Tool[] = [
         "description": "Copy the resulting URL slug."
       }
     ],
-    longContent: 'The <a href="/tools/slug-generator" class="underline hover:text-blue-200">URL Slug Generator</a> takes any text string and converts it into a clean, SEO-friendly URL slug. It automatically handles spaces, special characters, and can even remove common stop words to keep your URLs concise.'
+    longContent: 'The <a href="/tools/slug-generator/" class="underline hover:text-blue-200">URL Slug Generator</a> takes any text string and converts it into a clean, SEO-friendly URL slug. It automatically handles spaces, special characters, and can even remove common stop words to keep your URLs concise.'
   },
   {
     id: 'serp-preview',
@@ -2192,7 +2189,7 @@ export const TOOLS: Tool[] = [
         "description": "Review the simulated snippet and revise the text."
       }
     ],
-    longContent: 'Use the <a href="/tools/serp-preview" class="underline hover:text-blue-200">SERP Preview Tool</a> to see exactly how your page will appear in Google search results. By optimizing your title and description to fit within Google\'s pixel limits, you can improve your click-through rate and drive more organic traffic.'
+    longContent: 'Use the <a href="/tools/serp-preview/" class="underline hover:text-blue-200">SERP Preview Tool</a> to see exactly how your page will appear in Google search results. By optimizing your title and description to fit within Google\'s pixel limits, you can improve your click-through rate and drive more organic traffic.'
   },
   {
     id: 'word-counter',
@@ -2344,7 +2341,7 @@ export const TOOLS: Tool[] = [
         "description": "Review and copy the formatted text."
       }
     ],
-    longContent: 'Easily format your text with our <a href="/tools/case-converter" class="underline hover:text-blue-200">Case Converter</a>. Whether you accidentally left caps lock on or need to format a title perfectly for your blog, this tool handles it instantly in your browser.'
+    longContent: 'Easily format your text with our <a href="/tools/case-converter/" class="underline hover:text-blue-200">Case Converter</a>. Whether you accidentally left caps lock on or need to format a title perfectly for your blog, this tool handles it instantly in your browser.'
   },
   {
     id: 'line-sorter',
@@ -2396,7 +2393,7 @@ export const TOOLS: Tool[] = [
         "description": "Review and copy the sorted lines."
       }
     ],
-    longContent: 'The <a href="/tools/line-sorter" class="underline hover:text-blue-200">Line Sorter</a> is a powerful utility for organizing lists. Sort alphabetically, reverse alphabetically, or by length. You can also clean up your lists by removing duplicates and empty lines with a single click.'
+    longContent: 'The <a href="/tools/line-sorter/" class="underline hover:text-blue-200">Line Sorter</a> is a powerful utility for organizing lists. Sort alphabetically, reverse alphabetically, or by length. You can also clean up your lists by removing duplicates and empty lines with a single click.'
   },
   {
     id: 'whitespace-remover',
@@ -2448,7 +2445,7 @@ export const TOOLS: Tool[] = [
         "description": "Check the result and copy the cleaned text."
       }
     ],
-    longContent: 'Copying text from PDFs or older websites often results in messy formatting with extra spaces and weird line breaks. Our <a href="/tools/whitespace-remover" class="underline hover:text-blue-200">Whitespace Remover</a> instantly cleans up your text, making it ready for use in your documents or code.'
+    longContent: 'Copying text from PDFs or older websites often results in messy formatting with extra spaces and weird line breaks. Our <a href="/tools/whitespace-remover/" class="underline hover:text-blue-200">Whitespace Remover</a> instantly cleans up your text, making it ready for use in your documents or code.'
   },
   {
     id: 'lorem-ipsum-generator',
@@ -2500,7 +2497,7 @@ export const TOOLS: Tool[] = [
         "description": "Generate and copy the placeholder text."
       }
     ],
-    longContent: 'Need placeholder text for your next design project? The <a href="/tools/lorem-ipsum-generator" class="underline hover:text-blue-200">Lorem Ipsum Generator</a> creates custom lengths of dummy text. You can even generate it wrapped in HTML paragraph tags for easy pasting into your code.'
+    longContent: 'Need placeholder text for your next design project? The <a href="/tools/lorem-ipsum-generator/" class="underline hover:text-blue-200">Lorem Ipsum Generator</a> creates custom lengths of dummy text. You can even generate it wrapped in HTML paragraph tags for easy pasting into your code.'
   },
   {
     id: 'text-to-hex',
@@ -2552,7 +2549,7 @@ export const TOOLS: Tool[] = [
         "description": "Review and copy the encoded bytes."
       }
     ],
-    longContent: 'Convert any text string into its hexadecimal representation with our <a href="/tools/text-to-hex" class="underline hover:text-blue-200">Text to Hex Converter</a>. This tool is essential for developers and engineers working with low-level data encoding, debugging, or cryptography. It fully supports UTF-8 characters.'
+    longContent: 'Convert any text string into its hexadecimal representation with our <a href="/tools/text-to-hex/" class="underline hover:text-blue-200">Text to Hex Converter</a>. This tool is essential for developers and engineers working with low-level data encoding, debugging, or cryptography. It fully supports UTF-8 characters.'
   },
   {
     id: 'hex-to-text',
@@ -2604,7 +2601,7 @@ export const TOOLS: Tool[] = [
         "description": "Decode and copy the readable text."
       }
     ],
-    longContent: 'Easily decode hexadecimal data back into readable text with the <a href="/tools/hex-to-text" class="underline hover:text-blue-200">Hex to Text Converter</a>. The tool is smart enough to ignore common formatting characters like spaces or "0x" prefixes, giving you the clean text output you need instantly.'
+    longContent: 'Easily decode hexadecimal data back into readable text with the <a href="/tools/hex-to-text/" class="underline hover:text-blue-200">Hex to Text Converter</a>. The tool is smart enough to ignore common formatting characters like spaces or "0x" prefixes, giving you the clean text output you need instantly.'
   },
   {
     id: 'color-palette-generator',
@@ -2656,7 +2653,7 @@ export const TOOLS: Tool[] = [
         "description": "Copy the color codes for your design."
       }
     ],
-    longContent: 'Our <a href="/tools/color-palette-generator" class="underline hover:text-blue-200">Color Palette Generator</a> uses advanced algorithms to analyze your images and extract the most prominent colors. Perfect for designers and artists looking to build cohesive color schemes from real-world inspiration.'
+    longContent: 'Our <a href="/tools/color-palette-generator/" class="underline hover:text-blue-200">Color Palette Generator</a> uses advanced algorithms to analyze your images and extract the most prominent colors. Perfect for designers and artists looking to build cohesive color schemes from real-world inspiration.'
   },
   {
     id: 'image-color-picker',
@@ -2708,7 +2705,7 @@ export const TOOLS: Tool[] = [
         "description": "Read and copy the color code."
       }
     ],
-    longContent: 'Need the exact HEX code of a color in a photo? Our <a href="/tools/image-color-picker" class="underline hover:text-blue-200">Image Color Picker</a> lets you click anywhere on an uploaded image to retrieve its precise color value instantly.'
+    longContent: 'Need the exact HEX code of a color in a photo? Our <a href="/tools/image-color-picker/" class="underline hover:text-blue-200">Image Color Picker</a> lets you click anywhere on an uploaded image to retrieve its precise color value instantly.'
   },
   {
     id: 'webp-to-jpg',
@@ -2760,7 +2757,7 @@ export const TOOLS: Tool[] = [
         "description": "Convert and download JPEG copies."
       }
     ],
-    longContent: 'The <a href="/tools/webp-to-jpg" class="underline hover:text-blue-200">WebP to JPG Converter</a> is a fast and secure way to change your image formats. While WebP is great for the web, JPG is more widely compatible with older software and devices.'
+    longContent: 'The <a href="/tools/webp-to-jpg/" class="underline hover:text-blue-200">WebP to JPG Converter</a> is a fast and secure way to change your image formats. While WebP is great for the web, JPG is more widely compatible with older software and devices.'
   },
   {
     id: 'timestamp-converter',
@@ -2812,7 +2809,7 @@ export const TOOLS: Tool[] = [
         "description": "Review the converted date or timestamp."
       }
     ],
-    longContent: 'Our <a href="/tools/timestamp-converter" class="underline hover:text-blue-200">Unix Timestamp Converter</a> makes it easy to work with epoch time. Whether you are a developer debugging a database or an analyst reading logs, this tool provides instant, accurate conversions between raw timestamps and readable dates.'
+    longContent: 'Our <a href="/tools/timestamp-converter/" class="underline hover:text-blue-200">Unix Timestamp Converter</a> makes it easy to work with epoch time. Whether you are a developer debugging a database or an analyst reading logs, this tool provides instant, accurate conversions between raw timestamps and readable dates.'
   },
   {
     id: 'json-formatter',
@@ -2961,7 +2958,7 @@ export const TOOLS: Tool[] = [
       <p>Need to encode text or images into a format that can be easily transmitted over text-based protocols? Our <strong>Free Online Base64 Encoder and Decoder</strong> is the perfect tool for developers, designers, and data analysts. It provides a fast, secure, and reliable way to convert data to and from Base64 format.</p>
       
       <h3>What is Base64 Encoding?</h3>
-      <p>Base64 is a group of binary-to-text encoding schemes that represent binary data in an ASCII string format by translating it into a radix-64 representation. By <a href="/tools/base64-converter" class="underline hover:text-blue-600">encoding data to Base64 online</a>, you can ensure that binary information (like images or complex characters) can be safely transmitted through systems that only support text.</p>
+      <p>Base64 is a group of binary-to-text encoding schemes that represent binary data in an ASCII string format by translating it into a radix-64 representation. By <a href="/tools/base64-converter/" class="underline hover:text-blue-600">encoding data to Base64 online</a>, you can ensure that binary information (like images or complex characters) can be safely transmitted through systems that only support text.</p>
 
       <h3>Encode and Decode with Ease</h3>
       <p>Our tool features a dual-mode interface that allows you to both encode and decode data instantly. Simply paste your text or Base64 string into the input area, and the result will be displayed in real-time. We also support image-to-Base64 conversion, which is incredibly useful for embedding small icons or graphics directly into your HTML or CSS files to reduce HTTP requests.</p>
@@ -2985,7 +2982,7 @@ export const TOOLS: Tool[] = [
         <li><strong>Security:</strong> Obfuscating simple strings (note: Base64 is NOT encryption).</li>
       </ul>
 
-      <p>Experience the convenience of a professional-grade encoding tool without the privacy concerns. Sohelix provides the fastest and most secure way to manage your Base64 data. If you're working with web code, you might also find our <a href="/tools/html-minifier" class="underline hover:text-blue-600">HTML Minifier</a> useful.</p>
+      <p>Experience the convenience of a professional-grade encoding tool without the privacy concerns. Sohelix provides the fastest and most secure way to manage your Base64 data. If you're working with web code, you might also find our <a href="/tools/html-minifier/" class="underline hover:text-blue-600">HTML Minifier</a> useful.</p>
     `,
   },
   {
@@ -3038,7 +3035,7 @@ export const TOOLS: Tool[] = [
         "description": "Review the available exchange rate and estimated result."
       }
     ],
-    longContent: 'The <a href="/tools/currency-converter" class="underline hover:text-blue-200">Currency Converter</a> is your go-to tool for global money conversion. Whether you are shopping online from a foreign store or planning your next international trip, our tool estimates conversions between ten major currencies when provider data is available. Rates are indicative, not trading quotes.'
+    longContent: 'The <a href="/tools/currency-converter/" class="underline hover:text-blue-200">Currency Converter</a> is your go-to tool for global money conversion. Whether you are shopping online from a foreign store or planning your next international trip, our tool estimates conversions between ten major currencies when provider data is available. Rates are indicative, not trading quotes.'
   },
   {
     id: 'currency-denomination',
@@ -3090,7 +3087,7 @@ export const TOOLS: Tool[] = [
         "description": "Review the calculated total against your cash count."
       }
     ],
-    longContent: 'Tired of counting cash manually? Our <a href="/tools/currency-denomination" class="underline hover:text-blue-200">Currency Denomination Calculator</a> simplifies the process. Just enter the count for each note or coin, and the tool instantly calculates the total value, providing a clear breakdown for your records.'
+    longContent: 'Tired of counting cash manually? Our <a href="/tools/currency-denomination/" class="underline hover:text-blue-200">Currency Denomination Calculator</a> simplifies the process. Just enter the count for each note or coin, and the tool instantly calculates the total value, providing a clear breakdown for your records.'
   },
   {
     id: 'sip-calculator',
@@ -3142,7 +3139,7 @@ export const TOOLS: Tool[] = [
         "description": "Review the projection and compare assumptions."
       }
     ],
-    longContent: 'The <a href="/tools/sip-calculator" class="underline hover:text-blue-200">SIP Investment Calculator</a> helps you visualize the power of compounding. By investing a fixed amount regularly in mutual funds, you can build significant wealth over time. Our tool provides detailed projections, including the impact of inflation and annual step-ups.'
+    longContent: 'The <a href="/tools/sip-calculator/" class="underline hover:text-blue-200">SIP Investment Calculator</a> helps you visualize the power of compounding. By investing a fixed amount regularly in mutual funds, you can build significant wealth over time. Our tool provides detailed projections, including the impact of inflation and annual step-ups.'
   },
   {
     id: 'advanced-loan-calculator',
@@ -3194,7 +3191,7 @@ export const TOOLS: Tool[] = [
         "description": "Review the estimated repayment schedule and cost."
       }
     ],
-    longContent: 'Take full control of your debt with the <a href="/tools/advanced-loan-calculator" class="underline hover:text-blue-200">Advanced Loan Calculator</a>. Beyond just calculating EMIs, this tool provides a complete month-by-month breakdown of your loan, helping you see exactly how much interest you are paying and how extra payments can shorten your tenure.'
+    longContent: 'Take full control of your debt with the <a href="/tools/advanced-loan-calculator/" class="underline hover:text-blue-200">Advanced Loan Calculator</a>. Beyond just calculating EMIs, this tool provides a complete month-by-month breakdown of your loan, helping you see exactly how much interest you are paying and how extra payments can shorten your tenure.'
   },
   {
     id: 'percentage-calculator',
@@ -3246,7 +3243,7 @@ export const TOOLS: Tool[] = [
         "description": "Review the result and check the selected mode."
       }
     ],
-    longContent: 'The <a href="/tools/percentage-calculator" class="underline hover:text-blue-200">Percentage Calculator</a> is a versatile tool for everyday math. Whether you are calculating a tip at a restaurant, a discount during a sale, or a year-over-year growth rate for your business, this tool provides instant and accurate results.'
+    longContent: 'The <a href="/tools/percentage-calculator/" class="underline hover:text-blue-200">Percentage Calculator</a> is a versatile tool for everyday math. Whether you are calculating a tip at a restaurant, a discount during a sale, or a year-over-year growth rate for your business, this tool provides instant and accurate results.'
   },
   {
     id: 'inflation-calculator',
@@ -3298,7 +3295,7 @@ export const TOOLS: Tool[] = [
         "description": "Compare the estimated value and purchasing power."
       }
     ],
-    longContent: 'Understand the real impact of rising prices with our <a href="/tools/inflation-calculator" class="underline hover:text-blue-200">Inflation Calculator</a>. By adjusting for inflation, you can see what a certain amount of money from the past would be worth today, or project how much you will need in the future to maintain your current lifestyle.'
+    longContent: 'Understand the real impact of rising prices with our <a href="/tools/inflation-calculator/" class="underline hover:text-blue-200">Inflation Calculator</a>. By adjusting for inflation, you can see what a certain amount of money from the past would be worth today, or project how much you will need in the future to maintain your current lifestyle.'
   },
   {
     id: 'pdf-to-png',
@@ -3351,7 +3348,7 @@ export const TOOLS: Tool[] = [
         "description": "Convert pages and download the PNG images."
       }
     ],
-    longContent: 'Our <a href="/tools/pdf-to-png" class="underline hover:text-blue-200">PDF to PNG converter</a> allows you to transform your PDF documents into high-quality image files. Whether you need to share a single page on social media or extract all pages for a presentation, our tool provides a fast and secure way to do it without compromising your privacy.'
+    longContent: 'Our <a href="/tools/pdf-to-png/" class="underline hover:text-blue-200">PDF to PNG converter</a> allows you to transform your PDF documents into high-quality image files. Whether you need to share a single page on social media or extract all pages for a presentation, our tool provides a fast and secure way to do it without compromising your privacy.'
   },
   {
     id: 'pdf-to-jpg',
@@ -3404,7 +3401,7 @@ export const TOOLS: Tool[] = [
         "description": "Convert and download the JPG results."
       }
     ],
-    longContent: 'Transform your PDF files into universally compatible JPG images with our <a href="/tools/pdf-to-jpg" class="underline hover:text-blue-200">PDF to JPG tool</a>. This tool is perfect for when you need smaller file sizes for web use or email while maintaining control over the final image quality.'
+    longContent: 'Transform your PDF files into universally compatible JPG images with our <a href="/tools/pdf-to-jpg/" class="underline hover:text-blue-200">PDF to JPG tool</a>. This tool is perfect for when you need smaller file sizes for web use or email while maintaining control over the final image quality.'
   },
   {
     id: 'pdf-reader',
@@ -3457,7 +3454,7 @@ export const TOOLS: Tool[] = [
         "description": "Adjust the zoom or view options as needed."
       }
     ],
-    longContent: 'Experience a seamless reading experience with our <a href="/tools/pdf-reader" class="underline hover:text-blue-200">Online PDF Reader</a>. Designed for speed and ease of use, it provides all the essential features of a desktop viewer right in your browser, including full-text search and a comfortable dark mode for late-night reading.'
+    longContent: 'Experience a seamless reading experience with our <a href="/tools/pdf-reader/" class="underline hover:text-blue-200">Online PDF Reader</a>. Designed for speed and ease of use, it provides all the essential features of a desktop viewer right in your browser, including full-text search and a comfortable dark mode for late-night reading.'
   },
   {
     id: 'pdf-page-counter',
@@ -3510,7 +3507,7 @@ export const TOOLS: Tool[] = [
         "description": "Review the reported number of pages."
       }
     ],
-    longContent: 'Need to know how many pages are in a PDF without opening it? Our <a href="/tools/pdf-page-counter" class="underline hover:text-blue-200">PDF Page Counter</a> provides the answer in milliseconds. It also displays the file size and other basic information, making it an essential tool for quick document audits.'
+    longContent: 'Need to know how many pages are in a PDF without opening it? Our <a href="/tools/pdf-page-counter/" class="underline hover:text-blue-200">PDF Page Counter</a> provides the answer in milliseconds. It also displays the file size and other basic information, making it an essential tool for quick document audits.'
   },
   {
     id: 'pdf-page-rotator',
@@ -3563,7 +3560,7 @@ export const TOOLS: Tool[] = [
         "description": "Apply rotation and check the downloaded document."
       }
     ],
-    longContent: 'Fix oriented issues in your documents with our <a href="/tools/pdf-page-rotator" class="underline hover:text-blue-200">PDF Page Rotator</a>. Whether you have a single page that was scanned sideways or an entire document that needs a 180-degree flip, our tool makes it simple and secure to get the right orientation.'
+    longContent: 'Fix oriented issues in your documents with our <a href="/tools/pdf-page-rotator/" class="underline hover:text-blue-200">PDF Page Rotator</a>. Whether you have a single page that was scanned sideways or an entire document that needs a 180-degree flip, our tool makes it simple and secure to get the right orientation.'
   },
   {
     id: 'uuid-generator',
@@ -3620,7 +3617,7 @@ export const TOOLS: Tool[] = [
         "description": "Generate and copy the values."
       }
     ],
-    longContent: 'Our <a href="/tools/uuid-generator" class="underline hover:text-blue-200">UUID Generator</a> is a professional tool for developers who need reliable unique identifiers. Whether you need a single v4 UUID for a test case or a hundred v1 IDs for a migration script, our tool provides them instantly. Everything is generated in your browser, ensuring your IDs are never exposed to any server.'
+    longContent: 'Our <a href="/tools/uuid-generator/" class="underline hover:text-blue-200">UUID Generator</a> is a professional tool for developers who need reliable unique identifiers. Whether you need a single v4 UUID for a test case or a hundred v1 IDs for a migration script, our tool provides them instantly. Everything is generated in your browser, ensuring your IDs are never exposed to any server.'
   },
   {
     id: 'regex-tester',
@@ -3673,7 +3670,7 @@ export const TOOLS: Tool[] = [
         "description": "Review matches and adjust the pattern."
       }
     ],
-    longContent: 'The <a href="/tools/regex-tester" class="underline hover:text-blue-200">Regex Tester</a> provides a powerful environment for building and debugging regular expressions. With live highlighting and detailed match breakdowns, you can ensure your patterns work exactly as intended before implementing them in your code.'
+    longContent: 'The <a href="/tools/regex-tester/" class="underline hover:text-blue-200">Regex Tester</a> provides a powerful environment for building and debugging regular expressions. With live highlighting and detailed match breakdowns, you can ensure your patterns work exactly as intended before implementing them in your code.'
   },
   {
     id: 'url-encoder-decoder',
@@ -3726,7 +3723,7 @@ export const TOOLS: Tool[] = [
         "description": "Review and copy the converted string."
       }
     ],
-    longContent: 'Our <a href="/tools/url-encoder-decoder" class="underline hover:text-blue-200">URL Encoder / Decoder</a> is an essential utility for web developers. It handles percent-encoding for URI components, ensuring your data is correctly formatted for the web. Like all Sohelix tools, it runs entirely in your browser.'
+    longContent: 'Our <a href="/tools/url-encoder-decoder/" class="underline hover:text-blue-200">URL Encoder / Decoder</a> is an essential utility for web developers. It handles percent-encoding for URI components, ensuring your data is correctly formatted for the web. Like all Sohelix tools, it runs entirely in your browser.'
   },
   {
     id: 'csv-to-json',
@@ -3779,7 +3776,7 @@ export const TOOLS: Tool[] = [
         "description": "Convert and review the JSON structure."
       }
     ],
-    longContent: 'The <a href="/tools/csv-to-json" class="underline hover:text-blue-200">CSV to JSON Converter</a> makes data transformation simple. Paste your CSV or upload a file to see an instant table preview and get the formatted JSON output. It is perfect for developers who need to clean and convert data for their applications.'
+    longContent: 'The <a href="/tools/csv-to-json/" class="underline hover:text-blue-200">CSV to JSON Converter</a> makes data transformation simple. Paste your CSV or upload a file to see an instant table preview and get the formatted JSON output. It is perfect for developers who need to clean and convert data for their applications.'
   },
   {
     id: 'json-to-csv',
@@ -3832,7 +3829,7 @@ export const TOOLS: Tool[] = [
         "description": "Convert to CSV and check the resulting rows."
       }
     ],
-    longContent: 'Our <a href="/tools/json-to-csv" class="underline hover:text-blue-200">JSON to CSV Converter</a> is the fastest way to turn your JSON data into a spreadsheet-ready format. Whether you are exporting data from a database or an API, this tool provides a clean CSV output instantly.'
+    longContent: 'Our <a href="/tools/json-to-csv/" class="underline hover:text-blue-200">JSON to CSV Converter</a> is the fastest way to turn your JSON data into a spreadsheet-ready format. Whether you are exporting data from a database or an API, this tool provides a clean CSV output instantly.'
   },
   {
     id: 'html-minifier',
@@ -3885,7 +3882,7 @@ export const TOOLS: Tool[] = [
         "description": "Minify and test the result in its intended page."
       }
     ],
-    longContent: 'The <a href="/tools/html-minifier" class="underline hover:text-blue-200">HTML Minifier</a> is a powerful tool for web performance optimization. By removing comments, extra spaces, and redundant attributes, you can significantly reduce the size of your HTML files, leading to faster load times and better user experience.'
+    longContent: 'The <a href="/tools/html-minifier/" class="underline hover:text-blue-200">HTML Minifier</a> is a powerful tool for web performance optimization. By removing comments, extra spaces, and redundant attributes, you can significantly reduce the size of your HTML files, leading to faster load times and better user experience.'
   },
   {
     id: 'css-minifier',
@@ -3938,7 +3935,7 @@ export const TOOLS: Tool[] = [
         "description": "Minify and test the resulting stylesheet."
       }
     ],
-    longContent: 'Our <a href="/tools/css-minifier" class="underline hover:text-blue-200">CSS Minifier</a> takes your stylesheets and strips away all non-essential characters. This results in a much smaller file that browsers can download and parse more quickly, giving your website a performance boost.'
+    longContent: 'Our <a href="/tools/css-minifier/" class="underline hover:text-blue-200">CSS Minifier</a> takes your stylesheets and strips away all non-essential characters. This results in a much smaller file that browsers can download and parse more quickly, giving your website a performance boost.'
   },
   {
     id: 'js-minifier',
@@ -3991,7 +3988,7 @@ export const TOOLS: Tool[] = [
         "description": "Minify and test the result before deployment."
       }
     ],
-    longContent: 'The <a href="/tools/js-minifier" class="underline hover:text-blue-200">JavaScript Minifier</a> uses advanced compression algorithms to shrink your JS files. By mangling variable names and removing dead code, it ensures your scripts are as small and fast as possible.'
+    longContent: 'The <a href="/tools/js-minifier/" class="underline hover:text-blue-200">JavaScript Minifier</a> uses advanced compression algorithms to shrink your JS files. By mangling variable names and removing dead code, it ensures your scripts are as small and fast as possible.'
   },
   {
     id: 'color-converter',
@@ -4044,7 +4041,7 @@ export const TOOLS: Tool[] = [
         "description": "Copy the code you need."
       }
     ],
-    longContent: 'Our <a href="/tools/color-converter" class="underline hover:text-blue-200">Color Code Converter</a> is a simple but powerful tool for anyone working with digital colors. It provides instant conversions between the most common web color formats, helping you maintain consistency across your projects.'
+    longContent: 'Our <a href="/tools/color-converter/" class="underline hover:text-blue-200">Color Code Converter</a> is a simple but powerful tool for anyone working with digital colors. It provides instant conversions between the most common web color formats, helping you maintain consistency across your projects.'
   },
   {
     id: 'pdf-to-text',
@@ -4119,7 +4116,7 @@ export const TOOLS: Tool[] = [
       <h2>Introduction</h2>
       <p>Need to get text out of a PDF document quickly? Whether it is a research paper, a legal document, or an ebook, manually copying and pasting text page by page is a hassle. Our <strong>Free PDF to Text Converter</strong> allows you to extract all text from any PDF file in seconds. It is fast, accurate, and works entirely in your browser.</p>
       
-      <p><a href="/tools/pdf-to-text" class="inline-flex items-center justify-center px-6 py-2 border border-transparent text-base font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700">Try PDF to Text Tool</a></p>
+      <p><a href="/tools/pdf-to-text/" class="inline-flex items-center justify-center px-6 py-2 border border-transparent text-base font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700">Try PDF to Text Tool</a></p>
 
       <h2>What is a PDF to Text Converter?</h2>
       <p>A PDF to Text converter is a utility that parses the internal structure of a PDF document to identify and extract readable text characters. Unlike a screenshot or an image, the extracted text can be edited, searched, and formatted in any word processor. Our tool uses the powerful PDF.js library to ensure high reliability and speed.</p>
@@ -4147,7 +4144,7 @@ export const TOOLS: Tool[] = [
       <p>Since the tool runs on your device, the limit depends on your browser's memory. Typically, files up to 50MB work perfectly.</p>
 
       <h2>Related Tools</h2>
-      <p>If you need to manage your PDF files further, check out our <a href="/tools/pdf-metadata-viewer" class="underline">PDF Metadata Viewer</a> or convert your documents to images using <a href="/tools/pdf-to-jpg" class="underline">PDF to JPG</a>.</p>
+      <p>If you need to manage your PDF files further, check out our <a href="/tools/pdf-metadata-viewer/" class="underline">PDF Metadata Viewer</a> or convert your documents to images using <a href="/tools/pdf-to-jpg/" class="underline">PDF to JPG</a>.</p>
     `
   },
   {
@@ -4214,7 +4211,7 @@ export const TOOLS: Tool[] = [
       <h2>Introduction</h2>
       <p>Every PDF file contains hidden information known as "Metadata". This data can reveal who created the file, when it was last edited, and even what software was used. Our <strong>PDF Metadata Viewer</strong> helps you quickly uncover these details for free.</p>
 
-      <p><a href="/tools/pdf-metadata-viewer" class="inline-flex items-center justify-center px-6 py-2 border border-transparent text-base font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700">Open Metadata Viewer</a></p>
+      <p><a href="/tools/pdf-metadata-viewer/" class="inline-flex items-center justify-center px-6 py-2 border border-transparent text-base font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700">Open Metadata Viewer</a></p>
 
       <h2>Why View PDF Metadata?</h2>
       <p>Metadata is crucial for professional workflows. In legal and academic fields, verifying the "Creation Date" or "Producer" can confirm a document's origin. For individuals, checking metadata is a great way to ensure you are not accidentally sharing your computer name or work history when sending a resume or report.</p>
@@ -4239,7 +4236,7 @@ export const TOOLS: Tool[] = [
       <p>If the metadata itself is encrypted, the tool will notify you. In most cases, basic metadata is readable even in secured files.</p>
 
       <h2>Related Tools</h2>
-      <p>Once you've checked your file info, you might want to <a href="/tools/pdf-to-text" class="underline">extract its text</a> or use our <a href="/tools/image-to-pdf" class="underline">Image to PDF converter</a>.</p>
+      <p>Once you've checked your file info, you might want to <a href="/tools/pdf-to-text/" class="underline">extract its text</a> or use our <a href="/tools/image-to-pdf/" class="underline">Image to PDF converter</a>.</p>
     `
   },
   {
@@ -4311,7 +4308,7 @@ export const TOOLS: Tool[] = [
       <h2>Introduction</h2>
       <p>Ever had a screenshot or a photo of a document and wished you could just copy the text? Manually typing it out takes forever. Our <strong>Free Image to Text (OCR)</strong> tool solves this problem by using artificial intelligence to "read" your images and extract the text for you.</p>
 
-      <p><a href="/tools/image-to-text" class="inline-flex items-center justify-center px-6 py-2 border border-transparent text-base font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700">Start Extracting Text</a></p>
+      <p><a href="/tools/image-to-text/" class="inline-flex items-center justify-center px-6 py-2 border border-transparent text-base font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700">Start Extracting Text</a></p>
 
       <h2>What is Image to Text (OCR)?</h2>
       <p>OCR technology analyzes the shapes and patterns within an image to identify letters, numbers, and symbols. Once recognized, these characters are converted into digital text that you can edit in any app. Our tool uses <strong>Tesseract.js</strong>, the world's most popular open-source OCR engine, optimized for browser performance.</p>
@@ -4336,7 +4333,7 @@ export const TOOLS: Tool[] = [
       <p>The better the image quality, the better the result. Try to ensure the text is not blurry and has good contrast with the background.</p>
 
       <h2>Related Tools</h2>
-      <p>If you need to convert an image directly to a document, try our <a href="/tools/image-to-word" class="underline">Image to Word</a> tool. For PDF files, use the <a href="/tools/pdf-to-text" class="underline">PDF to Text</a> converter.</p>
+      <p>If you need to convert an image directly to a document, try our <a href="/tools/image-to-word/" class="underline">Image to Word</a> tool. For PDF files, use the <a href="/tools/pdf-to-text/" class="underline">PDF to Text</a> converter.</p>
     `
   },
   {
@@ -4403,7 +4400,7 @@ export const TOOLS: Tool[] = [
       <h2>Introduction</h2>
       <p>Converting a photo of text into a Word document used to require expensive software. Not anymore! Our <strong>Image to Word Converter</strong> uses advanced OCR to transform your images into editable .docx files instantly. It's the perfect way to digitize physical documents for work or school.</p>
 
-      <p><a href="/tools/image-to-word" class="inline-flex items-center justify-center px-6 py-2 border border-transparent text-base font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700">Convert to Word Now</a></p>
+      <p><a href="/tools/image-to-word/" class="inline-flex items-center justify-center px-6 py-2 border border-transparent text-base font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700">Convert to Word Now</a></p>
 
       <h2>How it Works</h2>
       <p>The tool combined Optical Character Recognition (OCR) with a document generation engine. First, it extracts the text from your uploaded images (supporting various languages). Then, it packages that text into a professionally formatted Microsoft Word file structure, including proper margins and font settings.</p>
@@ -4428,7 +4425,7 @@ export const TOOLS: Tool[] = [
       <p>The .docx format is the industry standard. It is compatible with Microsoft Word, Apple Pages, Google Docs, and WPS Office.</p>
 
       <h2>Related Tools</h2>
-      <p>If you just need the raw text, use <a href="/tools/image-to-text" class="underline">Image to Text (OCR)</a>. If you have many images to pack into a single file, try our <a href="/tools/image-to-pdf" class="underline">Image to PDF</a> tool.</p>
+      <p>If you just need the raw text, use <a href="/tools/image-to-text/" class="underline">Image to Text (OCR)</a>. If you have many images to pack into a single file, try our <a href="/tools/image-to-pdf/" class="underline">Image to PDF</a> tool.</p>
     `
   },
   {
@@ -4500,7 +4497,7 @@ export const TOOLS: Tool[] = [
       <h2>Introduction</h2>
       <p>Base64 encoding is widely used on the web to embed images directly into HTML or CSS. But if you have a long string of code and need to see the actual image, you need a decoder. Our <strong>Base64 to Image Converter</strong> makes this process instant and easy.</p>
 
-      <p><a href="/tools/base64-to-image" class="inline-flex items-center justify-center px-6 py-2 border border-transparent text-base font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700">Open Decoder Tool</a></p>
+      <p><a href="/tools/base64-to-image/" class="inline-flex items-center justify-center px-6 py-2 border border-transparent text-base font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700">Open Decoder Tool</a></p>
 
       <h2>What is Base64 to Image Conversion?</h2>
       <p>This tool reverses the encoding process. It takes a text representation of an image's binary data and reconstructs the original pixel data. This is particularly useful for developers who need to verify icons or small graphical assets stored in databases or config files.</p>
@@ -4525,7 +4522,7 @@ export const TOOLS: Tool[] = [
       <p>Make sure the string you pasted is a valid base64 representation of an image. If the string is truncated or contains invalid characters, the decoder will show an error.</p>
 
       <h2>Related Tools</h2>
-      <p>If you need to go the other way, use our <a href="/tools/image-to-base64" class="underline">Image to Base64</a> tool. For processing larger groups of images, check out the <a href="/tools/webp-converter" class="underline">WebP Converter</a>.</p>
+      <p>If you need to go the other way, use our <a href="/tools/image-to-base64/" class="underline">Image to Base64</a> tool. For processing larger groups of images, check out the <a href="/tools/webp-converter/" class="underline">WebP Converter</a>.</p>
     `
   },
   {
@@ -4709,10 +4706,10 @@ export const TOOLS: Tool[] = [
           <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">Related PDF Tools</h2>
           <p class="text-gray-600 dark:text-gray-400 mb-4">Looking for more ways to manage your documents? Check out our suite of free PDF utilities:</p>
           <div class="flex flex-wrap gap-3">
-            <a href="/tools/pdf-to-text" class="px-4 py-2 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg text-sm font-medium hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">PDF to Text</a>
-            <a href="/tools/pdf-to-jpg" class="px-4 py-2 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg text-sm font-medium hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">PDF to JPG</a>
-            <a href="/tools/pdf-to-png" class="px-4 py-2 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg text-sm font-medium hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">PDF to PNG</a>
-            <a href="/tools/pdf-reader" class="px-4 py-2 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg text-sm font-medium hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">Online PDF Reader</a>
+            <a href="/tools/pdf-to-text/" class="px-4 py-2 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg text-sm font-medium hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">PDF to Text</a>
+            <a href="/tools/pdf-to-jpg/" class="px-4 py-2 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg text-sm font-medium hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">PDF to JPG</a>
+            <a href="/tools/pdf-to-png/" class="px-4 py-2 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg text-sm font-medium hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">PDF to PNG</a>
+            <a href="/tools/pdf-reader/" class="px-4 py-2 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg text-sm font-medium hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">Online PDF Reader</a>
           </div>
         </section>
       </div>
@@ -4772,7 +4769,7 @@ export const TOOLS: Tool[] = [
         "description": "Generate and review the numbers."
       }
     ],
-    longContent: 'Our <a href="/tools/random-number-generator" class="underline hover:text-blue-200">Random Number Generator</a> provides a clean and simple interface for all your randomness needs. Whether you need a single number between 1 and 100 or a list of 50 unique numbers for a lottery, our tool handles it with ease.'
+    longContent: 'Our <a href="/tools/random-number-generator/" class="underline hover:text-blue-200">Random Number Generator</a> provides a clean and simple interface for all your randomness needs. Whether you need a single number between 1 and 100 or a list of 50 unique numbers for a lottery, our tool handles it with ease.'
   },
   {
     id: 'compress-pdf',
@@ -4828,7 +4825,7 @@ export const TOOLS: Tool[] = [
         "description": "Download the result and check readability and file size."
       }
     ],
-    longContent: 'Use our <a href="/tools/compress-pdf" class="underline hover:text-blue-200">PDF Compressor</a> to optimize your documents for the web. By reducing redundant data and downsizing high-resolution images within the file, we can significantly cut the file size without compromising the readability of your content.'
+    longContent: 'Use our <a href="/tools/compress-pdf/" class="underline hover:text-blue-200">PDF Compressor</a> to optimize your documents for the web. By reducing redundant data and downsizing high-resolution images within the file, we can significantly cut the file size without compromising the readability of your content.'
   },
   {
     id: 'unlock-pdf',
@@ -4880,6 +4877,6 @@ export const TOOLS: Tool[] = [
         "description": "Process and check the resulting document."
       }
     ],
-    longContent: 'Our <a href="/tools/unlock-pdf" class="underline hover:text-blue-200">Unlock PDF Tool</a> allows you to regain full control over your documents. If you have a password-protected file and want to remove the unlock prompt forever, just enter the password once here.'
+    longContent: 'Our <a href="/tools/unlock-pdf/" class="underline hover:text-blue-200">Unlock PDF Tool</a> allows you to regain full control over your documents. If you have a password-protected file and want to remove the unlock prompt forever, just enter the password once here.'
   }
 ];
