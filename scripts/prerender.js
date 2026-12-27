@@ -74,7 +74,7 @@ async function runPrerender() {
     console.log(`✨ Prerendering route: ${url}`);
     
     try {
-      const { html: rawAppHtml, helmet } = render(url);
+      const { html: rawAppHtml, helmet } = await render(url);
       
       let appHtml = rawAppHtml.trim();
 
@@ -96,7 +96,7 @@ async function runPrerender() {
       const linkMatches = rawAppHtml.match(/<link[^>]*>/gi) || [];
       const scriptMatches = rawAppHtml.match(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi) || [];
 
-      if (helmet && helmet.title) {
+      if (helmet?.title?.toString() && /<title[^>]*>[^<]+<\/title>/i.test(helmet.title.toString())) {
         // Use helmet object if available (preferred)
         headTags = `${helmet.title.toString()}${helmet.meta.toString()}${helmet.link.toString()}${helmet.script.toString()}`;
       } else {
@@ -107,6 +107,11 @@ async function runPrerender() {
           ${linkMatches.join('\n')}
           ${scriptMatches.join('\n')}
         `.trim();
+      }
+
+      const isCore = url === '/' || /^\/(tools|categories|blog)(\/|$)/.test(url);
+      if (isCore && (!/<h1(?:\s|>)/i.test(appHtml) || !/<title[^>]*>[^<]+<\/title>/i.test(headTags) || !/rel="canonical"/i.test(headTags))) {
+        throw new Error(`Missing prerendered heading, title or canonical for ${url}`);
       }
 
       let html = template
@@ -121,6 +126,7 @@ async function runPrerender() {
       fs.writeFileSync(filePath, html);
     } catch (e) {
       console.error(`❌ Error prerendering ${url}:`, e);
+      throw e;
     }
   }
 

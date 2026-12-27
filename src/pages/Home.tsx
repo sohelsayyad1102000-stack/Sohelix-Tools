@@ -99,8 +99,8 @@ export const Home: React.FC = React.memo(() => {
   return (
     <div className="min-h-screen bg-white dark:bg-gray-950">
       <SEO
-        title="Sohelix Tools – Free Online Browser Tools"
-        description="Access 100+ free online tools including calculators, PDF tools, SEO tools, and more. No sign-up required."
+        title={`Free Online Tools – Image, PDF & Calculators | Sohelix`}
+        description={`Use ${TOOLS.length} free online tools for images, PDFs, text, SEO and calculations. No signup required; process files directly in your browser.`}
         keywords={['free online tools', 'image tools', 'pdf tools', 'seo tools', 'sohelix', 'tinywow alternative']}
         canonical="/"
         slug="home"
@@ -118,7 +118,7 @@ export const Home: React.FC = React.memo(() => {
           >
             <div className="inline-flex items-center gap-2 rounded-full bg-blue-50 dark:bg-blue-900/20 px-4 py-1.5 text-sm font-semibold text-blue-700 dark:text-blue-400 mb-8">
               <Star className="h-4 w-4 fill-current" />
-              60+ Free Tools Available • No Signup Required • Fast & Secure
+              {TOOLS.length} Free Tools Available • No Signup Required • Fast & Secure
             </div>
             
             <h1 className="hero-title text-5xl font-black tracking-tight text-gray-900 sm:text-7xl dark:text-white mb-6">
@@ -127,8 +127,8 @@ export const Home: React.FC = React.memo(() => {
             </h1>
             
             <p className="mt-6 text-xl text-gray-600 dark:text-gray-400 max-w-2xl mx-auto mb-12">
-              Access 60+ powerful tools for images, PDFs, SEO, and more. 
-              Fast, secure, and 100% private.
+              Access {TOOLS.length} tools for images, PDFs, SEO, and more. 
+              Fast, browser-based tools with no signup.
             </p>
 
             {/* Search Bar */}
@@ -143,7 +143,8 @@ export const Home: React.FC = React.memo(() => {
                 <input
                   type="text"
                   className="block w-full rounded-3xl border-0 bg-white dark:bg-gray-800 py-6 pl-16 pr-6 text-lg text-gray-900 dark:text-white shadow-2xl ring-1 ring-inset ring-gray-200 dark:ring-gray-700 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-blue-600 outline-none"
-                  placeholder="Search 60+ tools (e.g. compress, pdf, qr)..."
+                  aria-label="Search all tools"
+                  placeholder={`Search ${TOOLS.length} tools (e.g. compress, pdf, qr)...`}
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   onFocus={() => setIsSearchFocused(true)}
@@ -232,6 +233,7 @@ export const Home: React.FC = React.memo(() => {
               <input
                 type="text"
                 className="block w-full rounded-full border-0 bg-gray-100 dark:bg-gray-800 py-2 pl-10 pr-4 text-sm text-gray-900 dark:text-white ring-1 ring-inset ring-gray-200 dark:ring-gray-700 focus:ring-2 focus:ring-blue-600 outline-none"
+                aria-label="Search tools"
                 placeholder="Search tools..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
@@ -263,8 +265,8 @@ export const Home: React.FC = React.memo(() => {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8">
             {[
-              { label: 'Free Tools', value: '60+', icon: LayoutGrid, color: 'text-blue-600', bg: 'bg-blue-50 dark:bg-blue-900/20' },
-              { label: 'Secure', value: '100%', icon: Shield, color: 'text-green-600', bg: 'bg-green-50 dark:bg-green-900/20' },
+              { label: 'Free Tools', value: String(TOOLS.length), icon: LayoutGrid, color: 'text-blue-600', bg: 'bg-blue-50 dark:bg-blue-900/20' },
+              { label: 'Processing', value: 'Local', icon: Shield, color: 'text-green-600', bg: 'bg-green-50 dark:bg-green-900/20' },
               { label: 'Signups', value: '0', icon: Lock, color: 'text-purple-600', bg: 'bg-purple-50 dark:bg-purple-900/20' },
               { label: 'Usage', value: '∞', icon: Zap, color: 'text-amber-600', bg: 'bg-amber-50 dark:bg-amber-900/20' },
             ].map((stat, index) => (
@@ -363,7 +365,7 @@ export const Home: React.FC = React.memo(() => {
         <div className="mb-16 text-center">
           <h2 className="text-4xl font-black text-gray-900 dark:text-white mb-4">Explore All Tools</h2>
           <p className="text-gray-500 dark:text-gray-400 max-w-xl mx-auto">
-            Browse our collection of 60+ professional tools organized by category.
+            Browse our collection of {TOOLS.length} professional tools organized by category.
           </p>
         </div>
 
@@ -505,7 +507,7 @@ export const Home: React.FC = React.memo(() => {
             <div className="relative">
               <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-blue-600 text-white text-2xl font-black mb-6 shadow-xl shadow-blue-500/30">1</div>
               <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-3">Select a Tool</h3>
-              <p className="text-gray-500 dark:text-gray-400 leading-relaxed">Choose from our 60+ tools using the search bar or by browsing categories like Image, PDF, or SEO tools.</p>
+              <p className="text-gray-500 dark:text-gray-400 leading-relaxed">Choose from our {TOOLS.length} tools using the search bar or by browsing categories like Image, PDF, or SEO tools.</p>
             </div>
             <div className="relative">
               <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-blue-600 text-white text-2xl font-black mb-6 shadow-xl shadow-blue-500/30">2</div>
@@ -527,7 +529,7 @@ export const Home: React.FC = React.memo(() => {
           <div className="prose prose-blue dark:prose-invert max-w-none mb-24">
             <h2 className="text-4xl font-black text-gray-900 dark:text-white mb-8">Free Online Tools – All in One Place</h2>
             <p className="text-lg text-gray-600 dark:text-gray-400 leading-relaxed mb-6">
-              Welcome to Sohelix, your ultimate destination for high-quality, free online tools. We understand that managing digital assets can be complex and expensive. That's why we've built a comprehensive platform featuring over 60 professional-grade utilities designed to streamline your workflow without costing a penny.
+              Welcome to Sohelix, your ultimate destination for high-quality, free online tools. We understand that managing digital assets can be complex and expensive. That's why we've built a comprehensive platform featuring {TOOLS.length} utilities designed to streamline your workflow without costing a penny.
             </p>
             <p className="text-lg text-gray-600 dark:text-gray-400 leading-relaxed mb-6">
               Our platform is organized into logical categories to help you find exactly what you need. Our <strong>Image Tools</strong> allow you to compress, resize, and convert formats like JPG, PNG, and WebP instantly. For document management, our <strong>PDF Tools</strong> offer seamless merging, splitting, and conversion. Developers and marketers will find our <strong>SEO Tools</strong> and <strong>Utility Tools</strong> indispensable for daily tasks like UUID generation, code minification, and meta tag optimization.
@@ -550,7 +552,7 @@ export const Home: React.FC = React.memo(() => {
                   <CheckCircle2 className="h-5 w-5 text-green-500" />
                   Are the tools really free?
                 </h3>
-                <p className="text-gray-600 dark:text-gray-400 leading-relaxed">Yes, all 60+ tools on Sohelix are 100% free to use. There are no hidden fees, no subscriptions, and no limits on how many times you can use them.</p>
+                <p className="text-gray-600 dark:text-gray-400 leading-relaxed">Yes, all {TOOLS.length} tools on Sohelix are 100% free to use. There are no hidden fees, no subscriptions, and no limits on how many times you can use them.</p>
               </div>
               <div className="bg-white dark:bg-gray-900 p-8 rounded-3xl border border-gray-100 dark:border-gray-800 shadow-sm">
                 <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-2">

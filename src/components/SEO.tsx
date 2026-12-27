@@ -1,5 +1,6 @@
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
+import { useLocation } from 'react-router-dom';
 import { normalizeCanonicalUrl } from '../lib/seo';
 
 interface SEOProps {
@@ -22,16 +23,17 @@ export const SEO: React.FC<SEOProps> = ({
   noindex = false,
 }) => {
   const siteName = 'Sohelix';
+  const location = useLocation();
   
   // Use canonical if provided, otherwise normalize the current URL
-  const canonicalUrl = normalizeCanonicalUrl(canonical || (typeof window !== 'undefined' ? window.location.pathname + window.location.search : ''));
+  const canonicalUrl = normalizeCanonicalUrl(canonical || location.pathname);
 
   // Use static PNG OG images for maximum compatibility
   const ogImageSlug = slug || 'default';
   const ogImageUrl = `https://sohelix.com/og/${ogImageSlug}.png`;
   
   const fullTitle = title.includes(siteName) ? title : `${title} | ${siteName}`;
-  const displayDescription = description || 'Access 100+ free online tools for your daily workflow. Fast, secure, and easy to use on Sohelix.';
+  const displayDescription = description || 'Free online tools for images, PDFs, text, SEO and everyday calculations. No signup required.';
 
   const defaultSchemas = [
     {

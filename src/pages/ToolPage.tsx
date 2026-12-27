@@ -472,7 +472,7 @@ export const ToolPage: React.FC<{ slug?: string }> = ({ slug: propSlug }) => {
           </motion.div>
           
           <div className="mt-10 flex flex-wrap justify-center gap-3">
-            {['Privacy-First', '100% Secure', 'No Upload', 'Instant'].map(badge => (
+            {['Privacy-First', 'Browser-Based', 'No Upload', 'Instant'].map(badge => (
               <span key={badge} className="inline-flex items-center gap-1.5 rounded-xl bg-gray-50 px-4 py-2 text-xs font-black uppercase tracking-widest text-gray-600 border border-gray-100 dark:bg-gray-900 dark:text-gray-400 dark:border-gray-800 transition-all hover:border-blue-200 hover:text-blue-600">
                 <CheckCircle2 className="h-3.5 w-3.5 text-green-500" />
                 {badge}
@@ -484,11 +484,11 @@ export const ToolPage: React.FC<{ slug?: string }> = ({ slug: propSlug }) => {
             <div className="flex items-center gap-6 overflow-x-auto pb-4 no-scrollbar">
               <div className="flex items-center gap-2 shrink-0">
                 <Shield className="h-5 w-5 text-green-500" />
-                <span className="text-[10px] font-black text-gray-400 uppercase tracking-widest">AES-256 Browser Security</span>
+                <span className="text-[10px] font-black text-gray-400 uppercase tracking-widest">Local File Processing</span>
               </div>
               <div className="flex items-center gap-2 shrink-0">
                 <Zap className="h-5 w-5 text-yellow-500" />
-                <span className="text-[10px] font-black text-gray-400 uppercase tracking-widest">WASM Speed</span>
+                <span className="text-[10px] font-black text-gray-400 uppercase tracking-widest">Fast Processing</span>
               </div>
               <div className="flex items-center gap-2 shrink-0">
                 <Lock className="h-5 w-5 text-blue-500" />
@@ -502,7 +502,7 @@ export const ToolPage: React.FC<{ slug?: string }> = ({ slug: propSlug }) => {
       {/* Tool Interface */}
       <section className="relative z-10 -mt-12 mx-auto max-w-5xl px-4 pb-24 sm:px-6 lg:px-8">
         <React.Suspense fallback={<ToolSkeleton />}>
-          {tool.id === 'compress-image' ? (
+          {typeof window === 'undefined' ? <ToolSkeleton /> : tool.id === 'compress-image' ? (
             <CompressorTool tool={tool} />
           ) : tool.id === 'resize-image' ? (
             <ResizeImageTool tool={tool} />
@@ -659,11 +659,11 @@ export const ToolPage: React.FC<{ slug?: string }> = ({ slug: propSlug }) => {
                 <div className="rounded-3xl bg-blue-600 p-8 text-white shadow-2xl shadow-blue-500/20">
                   <h3 className="text-xl font-bold mb-4">Privacy Assurance</h3>
                   <p className="text-blue-100 leading-relaxed italic border-l-4 border-blue-400 pl-4">
-                    "Sohelix is committed to digital safety. Since all processing is browser-based, we never have access to your data. Your privacy is our priority."
+                    Sohelix designs its file tools to process files in your browser. See our privacy policy for information about analytics and third-party services.
                   </p>
                   <div className="mt-6 flex items-center gap-3">
                     <Shield className="h-6 w-6 text-blue-200" />
-                    <span className="text-xs font-black uppercase tracking-widest text-blue-200">128-bit Local Processing</span>
+                    <span className="text-xs font-black uppercase tracking-widest text-blue-200">Browser-Based Processing</span>
                   </div>
                 </div>
               </div>
@@ -673,10 +673,10 @@ export const ToolPage: React.FC<{ slug?: string }> = ({ slug: propSlug }) => {
                 <h2 className="text-3xl font-black text-gray-900 dark:text-white tracking-tight mb-10">Step-by-Step Guide</h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                   {(tool.steps || [
-                    { title: 'Select Files', description: 'Upload the images or documents you want to process from your device.' },
-                    { title: 'Configure Settings', description: 'Adjust the quality, dimensions, or parameters to your specific needs.' },
-                    { title: 'Local Processing', description: 'Click the action button to process everything instantly in your browser.' },
-                    { title: 'Instant Download', description: 'Save your optimized files individually or as a single ZIP archive.' }
+                    { title: 'Enter your input', description: `Open the ${tool.name} tool and provide the requested input in its interface.` },
+                    { title: 'Choose settings', description: 'Adjust the available options, if needed, to suit your task.' },
+                    { title: 'View the result', description: 'Follow the on-screen controls and review the result before using it.' },
+                    { title: 'Save if needed', description: 'Copy or download the result if the tool provides that option.' }
                   ]).map((step, i) => (
                     <div key={i} className="group relative rounded-3xl border border-gray-100 bg-white p-8 shadow-sm transition-all hover:border-blue-200 hover:shadow-xl dark:border-gray-800 dark:bg-gray-950">
                       <span className="absolute -top-4 -left-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-600 text-xl font-black text-white shadow-lg transition-transform group-hover:scale-110">

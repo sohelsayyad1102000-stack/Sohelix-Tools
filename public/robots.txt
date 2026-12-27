@@ -4,8 +4,5 @@ Allow: /
 Disallow: /api/
 Disallow: /admin/
 Disallow: /login/
-Disallow: /_next/
-
-Allow: /_next/static/
 
 Sitemap: https://sohelix.com/sitemap.xml
