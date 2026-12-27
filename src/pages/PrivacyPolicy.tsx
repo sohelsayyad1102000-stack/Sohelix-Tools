@@ -66,7 +66,8 @@ export const PrivacyPolicy = () => {
                 We partner with trusted service providers to enhance your experience and support our mission to keep tools free:
               </p>
               <ul className="list-disc list-inside space-y-2 mt-4">
-                <li><strong>Google Analytics:</strong> Helps us understand how users interact with our site so we can improve the tools.</li>
+                <li><strong>Google Analytics:</strong> Helps us understand how users interact with our site if you enable optional analytics.</li>
+                <li><strong>Currency rate providers:</strong> ExchangeRate-API and Frankfurter receive requests for public exchange rates or selected currency pairs; entered conversion amounts are calculated locally.</li>
                 <li><strong>Google AdSense:</strong> If Google AdSense is enabled, Google and its partners may use cookies or other identifiers to serve and measure advertisements.</li>
                 <li><strong>Opting Out:</strong> Learn how Google uses data for advertising and how to manage your advertising preferences at <a href="https://policies.google.com/technologies/ads" className="text-blue-600 hover:underline" target="_blank" rel="noopener noreferrer">https://policies.google.com/technologies/ads</a>.</li>
                 <li><strong>No Selling:</strong> We never sell, trade, or rent your personal information or uploaded data to third parties.</li>
@@ -83,7 +84,7 @@ export const PrivacyPolicy = () => {
                 <li>Analyzing visitor traffic.</li>
               </ul>
               <p className="mt-4">
-                Essential local storage remembers settings such as your theme and recent tools. Optional Google Analytics is off until you allow it. You can change your preference at any time in Privacy choices in the footer. Our tools work if you decline analytics.
+                Essential local storage remembers settings such as your theme and recent tools and caches dated public exchange rates for the Currency Converter. Optional Google Analytics is off until you allow it. You can change your preference at any time in Privacy choices in the footer. Our tools work if you decline analytics.
               </p>
             </section>
 

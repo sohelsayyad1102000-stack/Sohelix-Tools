@@ -4604,12 +4604,12 @@ export const TOOLS: Tool[] = [
     longContent: `
       <div class="space-y-8">
         <section>
-          <h1 class="text-3xl font-bold text-gray-900 dark:text-white mb-6">Free PDF to Word Converter Online</h1>
-          <p class="text-lg text-gray-600 dark:text-gray-400 mb-6">Need to edit a PDF but don't know where to start? Our <strong>free PDF to Word converter online</strong> is the ultimate solution for turning static PDF documents into fully editable Microsoft Word (.docx) files. Whether you're working with simple text files or complex layouts, our browser-based tool ensures that your formatting is preserved, making the transition from PDF to Word seamless and efficient.</p>
+          <h2 class="text-3xl font-bold text-gray-900 dark:text-white mb-6">Convert PDF documents to editable Word files</h2>
+          <p class="text-lg text-gray-600 dark:text-gray-400 mb-6">Need to edit a PDF but don't know where to start? Our <strong>free PDF to Word converter online</strong> is the ultimate solution for turning static PDF documents into fully editable Microsoft Word (.docx) files. Whether you're working with simple text files or complex layouts, our browser-based tool extracts text and attempts to preserve structure. Complex layouts and scanned documents may require manual formatting corrections.</p>
           
           <div class="bg-blue-50 dark:bg-blue-900/10 p-6 rounded-2xl border border-blue-100 dark:border-blue-900/20 mb-8">
             <h2 class="text-xl font-bold text-blue-900 dark:text-blue-400 mb-3">What is a PDF to Word Converter?</h2>
-            <p class="text-gray-700 dark:text-gray-300">A PDF to Word converter is a specialized utility that analyzes the structure of a PDF file—including text, images, and layout—and reconstructs it within a Word document format. Unlike simple copy-pasting, which often loses formatting and alignment, our tool uses advanced algorithms to ensure that paragraphs, headings, and images stay exactly where they belong.</p>
+            <p class="text-gray-700 dark:text-gray-300">A PDF to Word converter is a specialized utility that analyzes the structure of a PDF file—including text, images, and layout—and reconstructs it within a Word document format. Unlike simple copy-pasting, which often loses formatting and alignment, conversion results vary with the source PDF; review paragraphs, headings, images and layout after export.</p>
           </div>
         </section>
 

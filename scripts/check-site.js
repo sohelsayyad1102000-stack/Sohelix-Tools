@@ -12,7 +12,7 @@ for(const url of urls){
   const html=read('dist'+route.pathname+'index.html');
   assert.ok(html.includes('data-prerendered="true"'), 'Missing prerender: '+url);
   assert.ok(!html.match(/name="robots" content="noindex/i), 'Noindex in sitemap: '+url);
-  assert.match(html,/<h1(?:\s|>)/);
+  assert.equal([...html.matchAll(/<h1(?:\s|>)/g)].length, 1, "Expected one primary heading: "+url);
   for(const [,schema] of html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)) JSON.parse(schema);
 }
 const missing=read('dist/404.html');
