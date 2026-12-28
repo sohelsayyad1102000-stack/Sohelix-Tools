@@ -4447,188 +4447,76 @@ export const TOOLS: Tool[] = [
     id: 'pdf-to-word',
     name: 'PDF to Word Converter',
     title: 'Free PDF to Word Converter Online',
-    description: 'Convert PDF files to editable Microsoft Word documents instantly with high accuracy. Support for multi-page PDFs and OCR.',
+    description: 'Extract text from PDFs into editable Word documents (.docx). Batch processing and English or Hindi OCR are available; original images and layouts are not preserved.',
     icon: 'FileText',
     slug: 'pdf-to-word',
     category: 'pdf-tools',
     isNew: true,
     seo: {
       title: "PDF to Word Converter – Extract Editable DOCX",
-      description: "Convert available PDF content into DOCX. Review the extracted text, layout and scanned-page limitations before editing.",
+      description: "Convert PDF text to editable DOCX online, including scanned PDFs with English or Hindi OCR. Preview the text and check formatting before editing.",
       keywords: ["PDF to Word converter","PDF to DOCX","PDF to editable Word","scanned PDF OCR to Word"],
     },
     features: [
-      'Fast client-side PDF to Word conversion',
-      'High accuracy OCR for scanned documents',
-      'Preserve multi-page structure and formatting',
-      'No file upload (process locally for privacy)',
-      'Batch processing for multiple PDFs'
+      'Extract text from multi-page PDF documents',
+      'English, Hindi and mixed-language OCR options',
+      'Preview extracted text and export DOCX or TXT',
+      'Process selected PDFs locally in your browser',
+      'Queue multiple PDFs for sequential batch conversion'
     ],
     benefits: [
-      'Edit PDF content in Microsoft Word easily',
-      'Save time with automated text extraction',
-      '100% secure and private local processing',
-      'Works on mobile and desktop without installation'
+      'Edit extracted text in a Word processor',
+      'Save time compared with retyping readable PDFs',
+      'No account or document upload to Sohelix is required',
+      'Works in modern desktop and mobile browsers'
     ],
     useCases: [
-      'Students converting research papers for editing',
-      'Professionals updating old PDF contracts',
-      'Digitizing scanned documents into editable text',
-      'Collaborative document editing'
+      'Extracting paragraphs from a report for editing',
+      'Digitizing clean scanned pages',
+      'Reusing text from multi-page PDFs',
+      'Creating a text-based DOCX to format manually'
     ],
     faqs: [
-      {
-        question: 'Is this PDF to Word converter really free?',
-        answer: 'Yes! Sohelix provides a completely free tool with no hidden subscriptions or limits on file quantity.'
-      },
-      {
-        question: 'Do I need to install any software?',
-        answer: 'No. Our converter is 100% web-based and runs in any modern browser on Windows, Mac, Linux, and mobile devices.'
-      },
-      {
-        question: 'How accurate is the OCR?',
-        answer: 'We use Tesseract.js, which is one of the most accurate open-source OCR engines available. It works best on high-resolution scans with clear text.'
-      },
-      {
-        question: 'Are my files safe?',
-        answer: 'Absolutely. We do not use a backend server for processing. All conversion logic happens locally on your device, so your data remains strictly private.'
-      },
-      {
-        question: 'Can I convert multiple PDFs at once?',
-        answer: 'Yes, our tool supports batch uploading and processing for maximum efficiency.'
-      },
-      {
-        question: 'Does it support scanned PDFs?',
-        answer: 'Yes, even if your PDF consists only of images, our OCR feature will detect and extract the text for you.'
-      }
+      {question: 'Is this PDF to Word converter free?', answer: 'Yes. The converter is free and requires no account. Large documents and batches may be limited by available browser memory.'},
+      {question: 'Will the Word file look exactly like the original PDF?', answer: 'No. Sohelix creates an editable text-based DOCX. Images, fonts, tables, columns, and exact page layouts are not reconstructed. Check the output and reformat as needed.'},
+      {question: 'Can I convert scanned PDFs to Word?', answer: 'Yes. If little selectable text is found across the document, the converter uses OCR. Choose English, Hindi, mixed English and Hindi, or automatic detection. Mixed documents may need separate processing of image-only pages.'},
+      {question: 'Are PDFs uploaded to a server?', answer: 'The document is processed in your browser rather than uploaded to Sohelix. OCR libraries and language data may be downloaded. See the privacy policy for other website services.'},
+      {question: 'Can I convert several PDF files at once?', answer: 'Yes. Select multiple PDF files, start batch conversion, and download the individual DOCX or TXT result for each file.'},
+      {question: 'Can I save the extracted text without Word?', answer: 'Yes. Use Download TXT to save plain text, or Copy Text to copy the preview to your clipboard.'}
     ],
     steps: [
-      {
-        "title": "Prepare your input",
-        "description": "Choose a PDF document"
-      },
-      {
-        "title": "Set your options",
-        "description": "Select available conversion settings"
-      },
-      {
-        "title": "Review the result",
-        "description": "Download the DOCX and check text and formatting."
-      }
+      {"title": "Select PDFs", "description": "Choose one or several PDF files from your device."},
+      {"title": "Configure OCR", "description": "Choose the language for scanned documents and whether to use Smart Cleanup."},
+      {"title": "Convert and review", "description": "Start Batch Conversion, check the extracted text and download DOCX or TXT."}
     ],
     longContent: `
-      <div class="space-y-8">
+      <div class="space-y-6">
         <section>
-          <h2 class="text-3xl font-bold text-gray-900 dark:text-white mb-6">Convert PDF documents to editable Word files</h2>
-          <p class="text-lg text-gray-600 dark:text-gray-400 mb-6">Need to edit a PDF but don't know where to start? Our <strong>free PDF to Word converter online</strong> is the ultimate solution for turning static PDF documents into fully editable Microsoft Word (.docx) files. Whether you're working with simple text files or complex layouts, our browser-based tool extracts text and attempts to preserve structure. Complex layouts and scanned documents may require manual formatting corrections.</p>
-          
-          <div class="bg-blue-50 dark:bg-blue-900/10 p-6 rounded-2xl border border-blue-100 dark:border-blue-900/20 mb-8">
-            <h2 class="text-xl font-bold text-blue-900 dark:text-blue-400 mb-3">What is a PDF to Word Converter?</h2>
-            <p class="text-gray-700 dark:text-gray-300">A PDF to Word converter is a specialized utility that analyzes the structure of a PDF file—including text, images, and layout—and reconstructs it within a Word document format. Unlike simple copy-pasting, which often loses formatting and alignment, conversion results vary with the source PDF; review paragraphs, headings, images and layout after export.</p>
-          </div>
+          <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-3">Convert PDF text to editable Word documents</h2>
+          <p class="text-gray-600 dark:text-gray-400">Sohelix is a free browser-based PDF to Word converter for extracting text from a PDF into an editable Microsoft Word (.docx) file. Select one or more documents and preview the text before downloading. Use OCR for image-only scanned PDFs. This is a text extraction converter, not a visual reconstruction of the PDF: original images, tables, fonts and exact page breaks are not reproduced.</p>
         </section>
-
         <section>
-          <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">How to Use Our PDF to Word Converter Online</h2>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <ul class="space-y-4">
-              <li class="flex items-start space-x-3">
-                <span class="flex-shrink-0 w-6 h-6 rounded-full bg-blue-600 text-white flex items-center justify-center text-sm font-bold">1</span>
-                <p class="text-gray-600 dark:text-gray-400"><strong>Upload Your PDF:</strong> Click the "Select PDF" button or simply drag and drop your files into the designated area.</p>
-              </li>
-              <li class="flex items-start space-x-3">
-                <span class="flex-shrink-0 w-6 h-6 rounded-full bg-blue-600 text-white flex items-center justify-center text-sm font-bold">2</span>
-                <p class="text-gray-600 dark:text-gray-400"><strong>Select Options:</strong> Choose specific page ranges if you only need certain parts of the document.</p>
-              </li>
-              <li class="flex items-start space-x-3">
-                <span class="flex-shrink-0 w-6 h-6 rounded-full bg-blue-600 text-white flex items-center justify-center text-sm font-bold">3</span>
-                <p class="text-gray-600 dark:text-gray-400"><strong>Advanced Processing:</strong> Our tool automatically detects if your PDF is scanned. If it is, we use high-powered OCR (Optical Character Recognition) to extract the text.</p>
-              </li>
-            </ul>
-            <ul class="space-y-4">
-              <li class="flex items-start space-x-3">
-                <span class="flex-shrink-0 w-6 h-6 rounded-full bg-blue-600 text-white flex items-center justify-center text-sm font-bold">4</span>
-                <p class="text-gray-600 dark:text-gray-400"><strong>Convert & Preview:</strong> Click the convert button and watch as the tool processes your file locally. You can preview the extracted text before finalizing.</p>
-              </li>
-              <li class="flex items-start space-x-3">
-                <span class="flex-shrink-0 w-6 h-6 rounded-full bg-blue-600 text-white flex items-center justify-center text-sm font-bold">5</span>
-                <p class="text-gray-600 dark:text-gray-400"><strong>Download DOCX:</strong> Once finished, download your editable Word file or copy the text directly to your clipboard.</p>
-              </li>
-            </ul>
-          </div>
+          <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-3">How to convert a PDF to DOCX</h2>
+          <ol class="list-decimal pl-6 space-y-2 text-gray-600 dark:text-gray-400">
+            <li>Click the PDF upload area or drag your PDF files into it.</li>
+            <li>For scans, choose English, Hindi, mixed English and Hindi, or automatic OCR detection. Smart Cleanup can remove unwanted text artifacts.</li>
+            <li>Click Start Batch Conversion. Multiple PDFs are processed in sequence.</li>
+            <li>Check each extracted text preview against the original. Download the DOCX or TXT file, or copy the text.</li>
+            <li>Open the Word file in your preferred editor, restore headings and formatting, and verify the content before using it.</li>
+          </ol>
         </section>
-
         <section>
-          <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">Key Features of Sohelix PDF to Word Converter</h2>
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            <div class="p-5 bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm transition-hover hover:shadow-md">
-              <h4 class="font-bold text-gray-900 dark:text-white mb-2">OCR PDF to Word</h4>
-              <p class="text-sm text-gray-600 dark:text-gray-400">Don't let scanned documents stop you. Our integrated Tesseract.js engine extracts text from images with industry-leading precision.</p>
-            </div>
-            <div class="p-5 bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm transition-hover hover:shadow-md">
-              <h4 class="font-bold text-gray-900 dark:text-white mb-2">Multi-Page Support</h4>
-              <p class="text-sm text-gray-600 dark:text-gray-400">Convert entire books or reports in one go without splitting files. We handle large documents with ease.</p>
-            </div>
-            <div class="p-5 bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm transition-hover hover:shadow-md">
-              <h4 class="font-bold text-gray-900 dark:text-white mb-2">Format Preservation</h4>
-              <p class="text-sm text-gray-600 dark:text-gray-400">We strive to keep your fonts, sizes, and alignments intact during the conversion process from PDF to DOCX.</p>
-            </div>
-            <div class="p-5 bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm transition-hover hover:shadow-md">
-              <h4 class="font-bold text-gray-900 dark:text-white mb-2">Privacy First</h4>
-              <p class="text-sm text-gray-600 dark:text-gray-400">Since everything happens in your browser, your sensitive documents never leave your computer. No server uploads required.</p>
-            </div>
-            <div class="p-5 bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm transition-hover hover:shadow-md">
-              <h4 class="font-bold text-gray-900 dark:text-white mb-2">Batch Processing</h4>
-              <p class="text-sm text-gray-600 dark:text-gray-400">Upload multiple PDFs and convert them all simultaneously to save time. Perfect for large administrative tasks.</p>
-            </div>
-          </div>
+          <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-3">Text PDFs versus scanned PDFs</h2>
+          <p class="text-gray-600 dark:text-gray-400">A text PDF already contains selectable characters, so PDF.js extracts them directly. A scanned PDF contains pictures of text. If the converter finds very little selectable text across the document, it renders pages and uses Tesseract OCR to recognize characters. Mixed documents with both text and image-only pages may need the scanned pages processed separately. OCR accuracy depends on language, image clarity, and layout.</p>
         </section>
-
         <section>
-          <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">Benefits of Converting PDF to Word</h2>
-          <div class="bg-gray-50 dark:bg-gray-800/50 p-6 rounded-2xl">
-            <ul class="space-y-4">
-              <li class="flex items-start space-x-3 text-gray-600 dark:text-gray-400">
-                <svg class="w-6 h-6 text-green-500 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-                <p><strong>Full Editability:</strong> Unlock the power to change text, swap images, and reformat layouts in a environment you're comfortable with using Microsoft Word.</p>
-              </li>
-              <li class="flex items-start space-x-3 text-gray-600 dark:text-gray-400">
-                <svg class="w-6 h-6 text-green-500 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-                <p><strong>Searchable Text:</strong> Turn static images of documents into searchable, indexable text files, improving your internal data management.</p>
-              </li>
-              <li class="flex items-start space-x-3 text-gray-600 dark:text-gray-400">
-                <svg class="w-6 h-6 text-green-500 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-                <p><strong>Professional Workflows:</strong> Easily integrate PDF content into your team's existing Word-based collaboration tools like OneDrive or Google Docs.</p>
-              </li>
-              <li class="flex items-start space-x-3 text-gray-600 dark:text-gray-400">
-                <svg class="w-6 h-6 text-green-500 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-                <p><strong>Cost-Effective:</strong> Why pay for expensive desktop software when you can <strong>convert PDF to Word without software</strong> for free right here?</p>
-              </li>
-            </ul>
-          </div>
+          <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-3">Quality and privacy</h2>
+          <p class="text-gray-600 dark:text-gray-400">The converter handles documents in your browser and does not require a document upload to Sohelix. OCR language data may be downloaded. Start with clear scans, use the correct OCR language and review the output carefully, particularly numbers, names and unusual characters. Large PDFs may take longer or exceed your browser's memory. See the <a href="/privacy-policy/" class="text-blue-600 underline">privacy policy</a> for details about other website services.</p>
+          <p class="text-gray-600 dark:text-gray-400 mt-3">In a live browser check on December 28, 2026, Sohelix converted a two-page text PDF and a separate scanned English PDF in one batch. Both exported DOCX files contained the expected sample text. This limited test does not establish accuracy for every file or language.</p>
         </section>
-
         <section>
-          <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-6">Expert Tips for High-Accuracy Conversion</h2>
-          <p class="text-gray-600 dark:text-gray-400 mb-4">While our tool is highly advanced, there are a few things you can do to ensure the best possible results:</p>
-          <div class="prose dark:prose-invert max-w-none">
-            <ul>
-              <li><strong>Clear Scans:</strong> If you're converting a physical document, ensure it is scanned at a resolution of 300 DPI or higher for the best <strong>OCR PDF to Word</strong> performance.</li>
-              <li><strong>Plain Fonts:</strong> Standard fonts like Arial, Times New Roman, and Calibri are recognized with nearly 100% accuracy.</li>
-              <li><strong>Simple Layouts:</strong> While we support complex columns and tables, the most flawless conversions come from standard single-column documents.</li>
-            </ul>
-          </div>
-        </section>
-
-        <section>
-          <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">Related PDF Tools</h2>
-          <p class="text-gray-600 dark:text-gray-400 mb-4">Looking for more ways to manage your documents? Check out our suite of free PDF utilities:</p>
-          <div class="flex flex-wrap gap-3">
-            <a href="/tools/pdf-to-text/" class="px-4 py-2 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg text-sm font-medium hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">PDF to Text</a>
-            <a href="/tools/pdf-to-jpg/" class="px-4 py-2 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg text-sm font-medium hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">PDF to JPG</a>
-            <a href="/tools/pdf-to-png/" class="px-4 py-2 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg text-sm font-medium hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">PDF to PNG</a>
-            <a href="/tools/pdf-reader/" class="px-4 py-2 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg text-sm font-medium hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">Online PDF Reader</a>
-          </div>
+          <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-3">Related PDF tools</h2>
+          <p class="text-gray-600 dark:text-gray-400">Use <a href="/tools/pdf-to-text/" class="text-blue-600 underline">PDF to Text</a> for plain-text extraction, <a href="/tools/pdf-to-jpg/" class="text-blue-600 underline">PDF to JPG</a> or <a href="/tools/pdf-to-png/" class="text-blue-600 underline">PDF to PNG</a> for page images, and the <a href="/tools/pdf-reader/" class="text-blue-600 underline">PDF Reader</a> to review the original document.</p>
         </section>
       </div>
     `

@@ -40,8 +40,8 @@ fs.writeFileSync(path.resolve(root, 'src/constants/directory.ts'), '// Generated
 
 // Publish an optional human- and machine-readable directory from the same catalog.
 const markdownLabel = value => String(value).replace(/[\r\n]+/g, ' ').replace(/[\[\]]/g, '');
-const toolDirectory = summaries.map(tool => '- [' + markdownLabel(tool.name) + '](https://sohelix.com/tools/' + tool.slug + '/): ' + markdownLabel(tool.description));
-const guideDirectory = blogSummaries.map(post => '- [' + markdownLabel(post.title) + '](https://sohelix.com/blog/' + post.slug + '/)');
+const toolDirectory = TOOLS.map(tool => '- [' + markdownLabel(tool.name) + '](https://sohelix.com/tools/' + tool.slug + '/): ' + markdownLabel(tool.seo?.description || tool.description));
+const guideDirectory = BLOG_POSTS.map(post => '- [' + markdownLabel(post.seo?.title || post.title) + '](https://sohelix.com/blog/' + post.slug + '/): ' + markdownLabel(post.seo?.description || post.description));
 const llms = [
   '# Sohelix',
   '',
