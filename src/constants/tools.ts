@@ -2088,9 +2088,9 @@ export const TOOLS: Tool[] = [
     category: 'seo-tools',
     isNew: true,
     seo: {
-      title: "Google SERP Preview – Title and Description Tool",
-      description: "Preview a possible Google search snippet using a page title, URL and description. Check readability on desktop and mobile layouts.",
-      keywords: ['serp preview', 'google search preview', 'meta description checker', 'title tag preview'],
+      title: "Google SERP Preview Tool – Title & Meta Description",
+      description: "Preview a possible Google search snippet for desktop and mobile. Check your SEO title, meta description and URL before publishing.",
+      keywords: ["google serp preview tool","meta title and description preview","google snippet simulator","seo title pixel width checker","mobile search snippet preview"],
     },
     features: [
       'Desktop and Mobile previews',
@@ -2111,7 +2111,7 @@ export const TOOLS: Tool[] = [
     faqs: [
       {
         question: 'What is the ideal length for a meta description?',
-        answer: 'Google typically truncates meta descriptions around 155-160 characters on desktop, and ~120 characters on mobile.'
+        answer: 'There is no fixed length that guarantees a complete snippet. Google may choose different text or truncate it according to the query and device.'
       }
     ],
     steps: [
@@ -2128,7 +2128,7 @@ export const TOOLS: Tool[] = [
         "description": "Review the simulated snippet and revise the text."
       }
     ],
-    longContent: 'Use the <a href="/tools/serp-preview/" class="underline hover:text-blue-200">SERP Preview Tool</a> to see exactly how your page will appear in Google search results. By optimizing your title and description to fit within Google\'s pixel limits, you can improve your click-through rate and drive more organic traffic.'
+    longContent: "<h2>Preview your Google search snippet before publishing</h2><p>A SERP preview simulates how a page title, URL and description may appear in search results. Enter your proposed metadata and compare desktop and mobile layouts. Short, descriptive titles help readers identify the page quickly.</p><h3>Example: a title and description for a tool page</h3><p>For an image resizing page, use a title such as Resize Images in Pixels Online and a description explaining which dimensions and formats users can choose. Put the main task near the beginning and avoid repeating the same keyword.</p><h3>Why the real Google snippet can differ</h3><p>Google may generate a different title or snippet from the page content and query. There is no fixed character limit that guarantees full display. Treat this preview as an estimate, not a guarantee of ranking, display or click-through rate.</p>"
   },
   {
     id: 'word-counter',
@@ -2292,9 +2292,9 @@ export const TOOLS: Tool[] = [
     category: 'text-tools',
     isNew: true,
     seo: {
-      title: "Line Sorter – Sort Text Lines Online",
-      description: "Sort lines alphabetically, by length or in reverse order. Use available cleanup options to prepare lists and text data.",
-      keywords: ['line sorter', 'alphabetize list', 'sort text', 'remove duplicates', 'randomize lines'],
+      title: "Alphabetical Line Sorter – Sort Lists A–Z or Z–A",
+      description: "Sort text lines alphabetically, by length or in reverse order. Remove duplicate lines and optionally shuffle the list.",
+      keywords: ["alphabetical line sorter","sort list alphabetically online","sort text lines a to z","sort lines by length","remove duplicate lines"],
     },
     features: [
       'Sort A-Z and Z-A',
@@ -2332,7 +2332,7 @@ export const TOOLS: Tool[] = [
         "description": "Review and copy the sorted lines."
       }
     ],
-    longContent: 'The <a href="/tools/line-sorter/" class="underline hover:text-blue-200">Line Sorter</a> is a powerful utility for organizing lists. Sort alphabetically, reverse alphabetically, or by length. You can also clean up your lists by removing duplicates and empty lines with a single click.'
+    longContent: "<h2>Sort a list alphabetically online</h2><p>Paste one item per line and choose ascending (A–Z) or descending (Z–A) order. You can also order lines by length, remove duplicate entries or shuffle the list when you need a different order.</p><h3>Example: sort and deduplicate text lines</h3><p>A list containing pear, apple, pear and banana on four separate lines becomes apple, banana and pear when sorted alphabetically with duplicate removal enabled. Review the output before copying it into a spreadsheet or document.</p><h3>When to sort by line length</h3><p>Length sorting helps organize labels or test strings by size rather than spelling. If copied text contains unwanted spaces or tabs, clean it first using the <a href=\"/tools/whitespace-remover/\">whitespace remover</a>.</p>"
   },
   {
     id: 'whitespace-remover',
@@ -2344,9 +2344,9 @@ export const TOOLS: Tool[] = [
     category: 'text-tools',
     isNew: true,
     seo: {
-      title: "Whitespace Remover – Clean Extra Spaces and Lines",
-      description: "Remove unwanted spaces, tabs and line breaks from text using available cleanup options. Review the formatting before copying.",
-      keywords: ['whitespace remover', 'remove extra spaces', 'trim text', 'remove line breaks', 'clean text'],
+      title: "Whitespace Remover – Remove Extra Spaces & Line Breaks",
+      description: "Clean pasted text by removing extra whitespace, tabs or line breaks. Choose the cleanup options and copy the formatted result.",
+      keywords: ["remove extra spaces online","whitespace remover","remove line breaks from text","remove tabs from text","trim text online"],
     },
     features: [
       'Remove multiple spaces',
@@ -2384,7 +2384,7 @@ export const TOOLS: Tool[] = [
         "description": "Check the result and copy the cleaned text."
       }
     ],
-    longContent: 'Copying text from PDFs or older websites often results in messy formatting with extra spaces and weird line breaks. Our <a href="/tools/whitespace-remover/" class="underline hover:text-blue-200">Whitespace Remover</a> instantly cleans up your text, making it ready for use in your documents or code.'
+    longContent: "<h2>Remove extra spaces, tabs and line breaks from text</h2><p>Copying text from PDFs, emails or websites can introduce unwanted whitespace. Paste the text into the tool and choose which spaces, tabs or lines to remove. Check the preview so that meaningful formatting is preserved.</p><h3>Worked example: clean multiple spaces</h3><p>If a sentence contains three spaces between two words, collapsing repeated spaces leaves one space between them. Removing all spaces instead joins the words together, so choose that option only when the destination requires it.</p><h3>Clean a list without merging its entries</h3><p>Keep one line per item when preparing lists. Removing line breaks can join separate entries, so review the result before using it in a spreadsheet or code. Then use the <a href=\"/tools/line-sorter/\">line sorter</a> if the list needs ordering or duplicate removal.</p>"
   },
   {
     id: 'lorem-ipsum-generator',
@@ -2708,9 +2708,9 @@ export const TOOLS: Tool[] = [
     category: 'utilities',
     isNew: true,
     seo: {
-      title: "Unix Timestamp Converter – Epoch to Date",
-      description: "Convert Unix timestamps to readable dates and dates to timestamps. Check the time unit and timezone for accurate interpretation.",
-      keywords: ['timestamp converter', 'unix timestamp', 'epoch converter', 'date to timestamp', 'time utility'],
+      title: "Unix Timestamp Converter – Epoch Seconds & Milliseconds",
+      description: "Convert Unix epoch timestamps in seconds, milliseconds or microseconds to a readable date and convert dates back to timestamps.",
+      keywords: ["unix timestamp converter","epoch milliseconds to date","unix time to UTC","date to unix timestamp","seconds to date converter"],
     },
     features: [
       'Unix to Human conversion',
@@ -2748,7 +2748,7 @@ export const TOOLS: Tool[] = [
         "description": "Review the converted date or timestamp."
       }
     ],
-    longContent: 'Our <a href="/tools/timestamp-converter/" class="underline hover:text-blue-200">Unix Timestamp Converter</a> makes it easy to work with epoch time. Whether you are a developer debugging a database or an analyst reading logs, this tool provides instant, accurate conversions between raw timestamps and readable dates.'
+    longContent: "<h2>Convert Unix seconds or milliseconds to a date</h2><p>A Unix timestamp measures elapsed time from 1 January 1970, 00:00:00 UTC. Seconds and milliseconds represent the same instant at different scales. To convert milliseconds to seconds, divide by 1,000.</p><h3>Worked example: epoch time to UTC</h3><p>The timestamp 1700000000 in seconds represents 14 November 2023, 22:13:20 UTC. The equivalent millisecond timestamp is 1700000000000. Select the matching unit before converting. A local timezone can display a different clock time for the same instant.</p><h3>Debug dates in logs and APIs</h3><p>Check which unit an API or database returns before interpreting its dates. Modern timestamps often have 10 digits for seconds and 13 for milliseconds, but the number of digits is only a clue. Always check the source format and timezone.</p>"
   },
   {
     id: 'json-formatter',
@@ -2986,9 +2986,9 @@ export const TOOLS: Tool[] = [
     category: 'finance-tools',
     isNew: true,
     seo: {
-      title: "Currency Denomination Calculator – Count Cash",
-      description: "Enter quantities of notes and coins by denomination to calculate a cash total for cash handling and reconciliation.",
-      keywords: ['denomination calculator', 'cash counter', 'money counter', 'currency calculator', 'cash management'],
+      title: "Cash Denomination Calculator – Count Notes & Coins",
+      description: "Count cash by entering the quantity of each note and coin. Calculate denomination subtotals and the total for your daily cash tally.",
+      keywords: ["cash denomination calculator","note and coin counter","cash counting calculator","currency note tally","cash drawer total calculator"],
     },
     features: [
       'Multi-currency support',
@@ -3026,7 +3026,7 @@ export const TOOLS: Tool[] = [
         "description": "Review the calculated total against your cash count."
       }
     ],
-    longContent: 'Tired of counting cash manually? Our <a href="/tools/currency-denomination/" class="underline hover:text-blue-200">Currency Denomination Calculator</a> simplifies the process. Just enter the count for each note or coin, and the tool instantly calculates the total value, providing a clear breakdown for your records.'
+    longContent: "<h2>How to count cash by denomination</h2><p>Multiply each note or coin value by the number of pieces you counted, then add the subtotals. A cash denomination calculator helps you keep a clear record of the physical cash in a drawer or deposit.</p><h3>Worked example: counting Indian rupee notes</h3><p>Suppose you have 8 notes of ₹500, 3 notes of ₹200 and 7 coins of ₹10. The subtotals are ₹4,000, ₹600 and ₹70, giving a total of ₹4,670. Select a denomination set or use the values that match the cash you actually hold.</p><h3>Cash drawer tally and reconciliation</h3><p>Count physical notes and coins separately from card and digital payments. Compare the calculated total with your expected cash balance; recount any difference before recording it. This cash counter does not convert exchange rates. For that task, use the <a href=\"/tools/currency-converter/\">currency converter</a>.</p>"
   },
   {
     id: 'sip-calculator',
@@ -3568,9 +3568,9 @@ export const TOOLS: Tool[] = [
     category: 'utilities',
     isNew: true,
     seo: {
-      title: "Regex Tester Online – Check Regular Expressions",
-      description: "Test JavaScript regular expressions against sample text. Set flags, inspect matches and revise the pattern as needed.",
-      keywords: ['regex tester', 'regular expression debugger', 'online regex tool', 'regex highlighter', 'javascript regex test'],
+      title: "JavaScript Regex Tester – Test Patterns & Match Groups",
+      description: "Test JavaScript regular expressions against sample text. Check flags, highlighted matches and capture groups before using a pattern in your code.",
+      keywords: ["javascript regex tester","regular expression tester online","test regex capture groups","regex match highlighter","test regex flags"],
     },
     features: [
       'Real-time match highlighting',
@@ -3609,7 +3609,7 @@ export const TOOLS: Tool[] = [
         "description": "Review matches and adjust the pattern."
       }
     ],
-    longContent: 'The <a href="/tools/regex-tester/" class="underline hover:text-blue-200">Regex Tester</a> provides a powerful environment for building and debugging regular expressions. With live highlighting and detailed match breakdowns, you can ensure your patterns work exactly as intended before implementing them in your code.'
+    longContent: "<h2>Test a JavaScript regular expression online</h2><p>Enter a regular expression and sample text, then review the matches shown by the JavaScript RegExp engine. Choose applicable flags and adjust the expression until it matches the intended input.</p><h3>Example: find numbers in a text string</h3><p>Use the pattern <code>[0-9]+</code> with the global <code>g</code> flag on the text Order 42 contains 7 items. The two matches are 42 and 7. Without the global flag, a typical JavaScript match operation returns only the first match.</p><h3>Check flags and capture groups</h3><p>The <code>i</code> flag enables case-insensitive matching and <code>m</code> changes the behavior of line anchors. Parentheses create capture groups unless you use a non-capturing group. Test both expected matches and negative cases. Results can differ in Python, PHP or other regex engines.</p>"
   },
   {
     id: 'url-encoder-decoder',
