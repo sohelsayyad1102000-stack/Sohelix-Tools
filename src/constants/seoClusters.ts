@@ -47,7 +47,7 @@ export const CATEGORY_WORKFLOWS: Record<string, {heading:string; description:str
   'pdf-tools': [
     {heading:'Organize PDF pages and application documents',description:'Count pages before uploading, arrange documents in the requested order, and extract or rotate the pages you need. Keep original documents, particularly signed files.',ids:['pdf-page-counter','merge-pdf','split-pdf','pdf-page-rotator'],article:'merge-pdf-guide'},
     {heading:'Convert PDF content to other formats',description:'Use page images for visual previews, plain text for selectable text, or DOCX when you need editable content. Scanned PDFs may require OCR and proofreading.',ids:['pdf-to-jpg','pdf-to-png','pdf-to-text','pdf-to-word'],article:'how-to-split-pdf'},
-    {heading:'Prepare an accessible copy for sharing',description:'Create PDFs from images, test readability after compression, and inspect file properties when useful. Check the required format and size before sending.',ids:['image-to-pdf','compress-pdf','pdf-metadata-viewer','pdf-reader'],article:'image-to-pdf-guide'}
+    {heading:'Prepare an accessible copy for sharing',description:'Create PDFs from images, test readability after compression, and inspect file properties when useful. Check the required format and size before sending.',ids:['image-to-pdf','compress-pdf','pdf-metadata-viewer','pdf-reader','unlock-pdf'],article:'image-to-pdf-guide'}
   ],
   'calculator-tools': [
     {heading:'Calculate dates and ages',description:'Use an exact date rather than an approximate year count for applications and records. Follow the cutoff date stated by the relevant organization.',ids:['age-calculator'],article:'age-calculator-guide'},
@@ -70,7 +70,7 @@ export const CATEGORY_WORKFLOWS: Record<string, {heading:string; description:str
   ],
   'utilities': [
     {heading:'Prepare structured data and source code',description:'Format JSON, convert records to tables and minify code for distribution. Preserve source files and check converted fields and production behavior.',ids:['json-formatter','csv-to-json','json-to-csv','html-minifier','css-minifier','js-minifier']},
-    {heading:'Debug URLs, timestamps and identifiers',description:'Encode URL components, interpret timestamp units and test JavaScript regular expressions. Identifiers and encodings are not a substitute for authentication.',ids:['url-encoder-decoder','timestamp-converter','regex-tester','uuid-generator','base64-converter']},
+    {heading:'Debug URLs, timestamps and identifiers',description:'Encode URL components, interpret timestamp units and test JavaScript regular expressions. Identifiers and encodings are not a substitute for authentication.',ids:['url-encoder-decoder','timestamp-converter','regex-tester','uuid-generator','base64-converter','random-number-generator']},
     {heading:'Create and check small visual assets',description:'Generate a QR code and scan the result before sharing, or inspect image colors and choose accessible contrast.',ids:['qr-code-generator','color-converter','base64-to-image','image-color-picker']}
   ],
 };

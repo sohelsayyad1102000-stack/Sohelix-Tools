@@ -78,6 +78,23 @@ export function generateMeta({ type, name, categoryName, description }: MetaInpu
 export function getRelatedTools(currentToolId: string, category: string, limit = 6) {
   const cluster = SEO_CLUSTERS.find(group => group.ids.some(id => id === currentToolId));
   const relevant = (cluster?.ids ?? []).filter(id => id !== currentToolId);
-  const ordered = [...relevant, ...TOOLS.filter(t => t.category === category && t.id !== currentToolId).map(t => t.id)];
+  // Prioritize workflow-specific next steps so the six-card limit does not
+  // consistently hide tools at the end of larger clusters.
+  const nextSteps: Record<string, string[]> = {
+    'pdf-page-counter': ['pdf-metadata-viewer', 'pdf-reader', 'unlock-pdf'],
+    'pdf-reader': ['pdf-page-counter', 'pdf-metadata-viewer', 'unlock-pdf'],
+    'pdf-metadata-viewer': ['pdf-page-counter', 'pdf-reader', 'unlock-pdf'],
+    'unlock-pdf': ['pdf-reader', 'pdf-page-counter', 'pdf-metadata-viewer'],
+    'merge-pdf': ['unlock-pdf', 'pdf-page-counter', 'split-pdf'],
+    'split-pdf': ['pdf-page-counter', 'unlock-pdf', 'pdf-reader'],
+    'compress-pdf': ['pdf-metadata-viewer', 'pdf-page-counter', 'unlock-pdf'],
+    'pdf-to-word': ['pdf-to-text', 'unlock-pdf', 'pdf-metadata-viewer'],
+    'uuid-generator': ['random-number-generator', 'json-formatter'],
+    'json-formatter': ['json-to-csv', 'random-number-generator'],
+    'regex-tester': ['random-number-generator', 'uuid-generator'],
+    'timestamp-converter': ['random-number-generator', 'uuid-generator'],
+    'random-number-generator': ['uuid-generator', 'json-formatter', 'regex-tester'],
+  };
+  const ordered = [...(nextSteps[currentToolId] ?? []), ...relevant, ...TOOLS.filter(t => t.category === category && t.id !== currentToolId).map(t => t.id)];
   return [...new Set(ordered)].map(id => TOOLS.find(t => t.id === id)).filter((t): t is typeof TOOLS[number] => !!t).slice(0, limit);
 }

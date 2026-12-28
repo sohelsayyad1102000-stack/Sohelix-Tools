@@ -212,7 +212,7 @@ const additions: Record<string, [string, string][]> = {
   ],
   'uuid-generator': [['Is a UUID an authentication token?', 'Not by itself. Treat identifiers and security credentials differently; use a purpose-built cryptographically secure authentication system.']],
   'random-number-generator': [['Can I use this generator for a password or a security key?', 'Do not use a general-purpose number generator for credentials, tokens or other security-sensitive tasks. Use a dedicated cryptographic tool.']],
-  'compress-pdf': [['Can compression make a PDF difficult to read?', 'Yes. Some settings reduce image detail or alter document features. Open the output, check legibility and retain the original.']]
+  'compress-pdf': [['Can compression make a PDF difficult to read?', 'Re-saving a document can affect forms, signatures or other features, even without intentional image downsampling. Open the output, check legibility and retain the original.']]
 };
 
 const corrected: Record<string, {question: string; answer: string}[]> = {

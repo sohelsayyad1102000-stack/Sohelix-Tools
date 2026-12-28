@@ -20,6 +20,11 @@ assert.deepEqual(advertisedToolUrls,expectedTools,'llms.txt must match the tool 
 assert.match(read('dist/robots.txt'),/User-agent: OAI-SearchBot/);
 assert.match(read('dist/robots.txt'),/User-agent: PerplexityBot/);
 assert.match(read('dist/ads.txt'),/^google\.com, pub-8483550362854642, DIRECT, f08c47fec0942fa0/m);
+const redirects = read('dist/_redirects');
+const redirectRows=redirects.split(/\r?\n/).filter(line=>line.trim()&&!line.trim().startsWith('#')).map(line=>line.trim().split(/\s+/));
+const redirectMap=new Map(redirectRows.map(([source,target,status])=>[source,{target,status}]));
+const sitemapPaths=new Set(urls.map(url=>new URL(url).pathname));
+const outbound=new Map();
 const uniqueTitles=new Set(), uniqueDescriptions=new Set();
 for(const url of urls){
   const route=new URL(url);
@@ -47,11 +52,15 @@ for(const url of urls){
   assert.ok(desc && !uniqueDescriptions.has(desc),'Missing or duplicate description: '+url); uniqueDescriptions.add(desc);
   assert.ok(!html.match(/name="robots" content="noindex/i), 'Noindex in sitemap: '+url);
   assert.equal([...html.matchAll(/<h1(?:\s|>)/g)].length, 1, "Expected one primary heading: "+url);
+  const destinations=new Set();
+  outbound.set(route.pathname,destinations);
   // Prevent broken or redirecting internal page links from reaching production.
   for (const [,href] of html.matchAll(/<a\b[^>]*\bhref="([^"]+)"/gi)) {
     const target = new URL(href.replaceAll('&amp;', '&'), url);
     if (target.origin !== route.origin) continue;
     const pathname = target.pathname;
+    assert.ok(!redirectMap.has(pathname), 'Internal link points to redirect: '+href+' from '+url);
+    if (sitemapPaths.has(pathname) && pathname!==route.pathname) destinations.add(pathname);
     if (pathname.split('/').pop()?.includes('.')) {
       assert.ok(fs.existsSync('dist'+pathname), 'Missing internal file: '+href+' from '+url);
     } else {
@@ -73,10 +82,28 @@ assert.match(missing,/noindex/);
 assert.match(missing,/Page not found/);
 assert.ok(!fs.existsSync('dist/404/index.html'));
 assert.match(read('dist/_headers'),/immutable/);
-const redirects = read('dist/_redirects');
 assert.match(redirects,/301/);
-const redirectRows=redirects.split(/\r?\n/).filter(line=>line.trim()&&!line.trim().startsWith('#')).map(line=>line.trim().split(/\s+/));
-const redirectMap=new Map(redirectRows.map(([source,target,status])=>[source,{target,status}]));
+const depth=new Map([['/',0]]);
+const queue=['/'];
+for (let i=0;i<queue.length;i++) {
+  const page=queue[i];
+  for (const destination of outbound.get(page) ?? []) {
+    if (!depth.has(destination)) {
+      depth.set(destination,depth.get(page)+1);
+      queue.push(destination);
+    }
+  }
+}
+for (const pathname of sitemapPaths) {
+  assert.ok(depth.has(pathname), 'Orphan sitemap page: '+pathname);
+  if (pathname.startsWith('/tools/')) assert.ok(depth.get(pathname)<=2, 'Tool is more than two clicks from homepage: '+pathname);
+}
+for (const slug of ['pdf-metadata-viewer','unlock-pdf','random-number-generator']) {
+  const pathname='/tools/'+slug+'/';
+  const inbound=[...outbound.values()].filter(links=>links.has(pathname)).length;
+  assert.ok(inbound>=5, 'Too few distinct internal linking pages for '+pathname+': '+inbound);
+}
+
 assert.equal(redirectMap.size,redirectRows.length,'Duplicate redirect source');
 for(const [source,{target,status}] of redirectMap){
   assert.equal(status,'301','Expected permanent redirect: '+source);

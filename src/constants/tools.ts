@@ -519,13 +519,13 @@ export const TOOLS: Tool[] = [
         </section>
 
         <section>
-          <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">Programmatic SEO Variations</h2>
-          <div class="flex flex-wrap gap-4">
-            <a href="/jpg-to-png-100kb/" class="px-4 py-2 rounded-xl bg-white border border-gray-200 text-sm font-bold text-gray-600 hover:border-blue-400 hover:text-blue-600 transition-all dark:bg-gray-800 dark:border-gray-700 dark:text-gray-300">JPG to PNG 100KB</a>
-            <a href="/jpg-to-png-for-web/" class="px-4 py-2 rounded-xl bg-white border border-gray-200 text-sm font-bold text-gray-600 hover:border-blue-400 hover:text-blue-600 transition-all dark:bg-gray-800 dark:border-gray-700 dark:text-gray-300">JPG to PNG for Web</a>
-            <a href="/jpg-to-png-transparent/" class="px-4 py-2 rounded-xl bg-white border border-gray-200 text-sm font-bold text-gray-600 hover:border-blue-400 hover:text-blue-600 transition-all dark:bg-gray-800 dark:border-gray-700 dark:text-gray-300">JPG to PNG Transparent</a>
-            <a href="/jpg-to-png-high-quality/" class="px-4 py-2 rounded-xl bg-white border border-gray-200 text-sm font-bold text-gray-600 hover:border-blue-400 hover:text-blue-600 transition-all dark:bg-gray-800 dark:border-gray-700 dark:text-gray-300">JPG to PNG High Quality</a>
-          </div>
+          <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">Choose the right format and file size</h2>
+          <ul class="list-disc pl-6 space-y-3">
+            <li><strong>PNG under 100 KB:</strong> A PNG may be larger than the source JPEG. If an upload specifies a size limit, check the actual exported bytes. Try the <a href="/tools/resize-image/" class="text-blue-600 underline">image resizer</a> to reduce pixel dimensions if the destination permits it.</li>
+            <li><strong>Images for websites:</strong> Use PNG for sharp diagrams or when transparency is required. For photographs, compare the exported size with <a href="/tools/webp-converter/" class="text-blue-600 underline">WebP conversion</a> and choose the format your site supports.</li>
+            <li><strong>Transparent backgrounds:</strong> Converting a JPEG into PNG does not remove its existing background. PNG supports transparency, but a separate editing step is needed to create transparent pixels.</li>
+            <li><strong>Image quality:</strong> PNG avoids additional lossy encoding, but it cannot recover details already lost in a JPEG. Keep the original photograph and compare the converted copy at its intended display size.</li>
+          </ul>
         </section>
       </div>
     `,
@@ -593,7 +593,7 @@ export const TOOLS: Tool[] = [
         "description": "Convert and download the WebP file."
       }
     ],
-    longContent: "<h2>Convert JPG or PNG to WebP for websites</h2><p>Choose images, set the quality, and compare the new file size before downloading. WebP can preserve transparency; lossless and lossy settings have different size and quality trade-offs.</p><h3>Example: convert a product photo</h3><p>Convert a JPG product photo, then compare the original and WebP at the same displayed dimensions. Keep the original for future editing. If an older upload form requires JPEG, use the <a href='/tools/webp-to-jpg/'>WebP to JPG converter</a>.</p>",
+    longContent: "<h2>Convert JPG or PNG to WebP for websites</h2><p>Choose images, set the quality, and compare the new file size before downloading. WebP can preserve transparency; lossless and lossy settings have different size and quality trade-offs.</p><h3>Example: convert a product photo</h3><p>Convert a JPG product photo, then compare the original and WebP at the same displayed dimensions. Keep the original for future editing. If an older upload form requires JPEG, use the <a href='/tools/webp-to-jpg/'>WebP to JPG converter</a>.</p><h3>Compare at the same resolution</h3><p>For a fair size comparison, keep the width and height unchanged. A 240 KB original and a 150 KB WebP save 90 KB, or 37.5%, if they look equally suitable for your page. A smaller file is not automatically better if fine text or edges become unclear. Test the result in the website or upload form that will use it.</p><p>Use <a href=\"/tools/resize-image/\">Resize Image</a> first when a destination needs a smaller pixel canvas. Keep the source PNG or JPG for future edits.</p>",
   },
   {
     id: 'png-to-jpg',
@@ -626,7 +626,7 @@ export const TOOLS: Tool[] = [
         "description": "Convert to JPG and download the new file."
       }
     ],
-    longContent: "<h2>Convert PNG to JPG for forms and email</h2><p>PNG can store transparent pixels; JPEG cannot. Use JPG for photos when an upload requires JPEG or when smaller photographic files are useful. Check how transparent areas appear in the result.</p><h3>Example: prepare a PNG for a JPG-only upload</h3><p>Select the PNG, choose the quality and download the JPEG. Confirm the file extension and actual file size in your device. If the form specifies a maximum KB, use the <a href='/tools/compress-image/'>image compressor</a>.</p>",
+    longContent: "<h2>Convert PNG to JPG for forms and email</h2><p>PNG can store transparent pixels; JPEG cannot. Use JPG for photos when an upload requires JPEG or when smaller photographic files are useful. Check how transparent areas appear in the result.</p><h3>Example: prepare a PNG for a JPG-only upload</h3><p>Select the PNG, choose the quality and download the JPEG. Confirm the file extension and actual file size in your device. If the form specifies a maximum KB, use the <a href='/tools/compress-image/'>image compressor</a>.</p><h3>Check an image before replacing its PNG original</h3><p>Photographs and screenshots behave differently. A photo may compress well as JPEG, while a screenshot with small text can show ringing or blurred edges. Compare the output at 100% zoom. If your logo has a transparent background, keep the PNG; JPEG is appropriate only when the chosen background is acceptable.</p><p>If you need transparency support again, <a href=\"/tools/jpg-to-png/\">JPG to PNG</a> changes the format but cannot restore the transparent pixels lost during conversion.</p>",
   },
   {
     id: 'image-to-base64',
@@ -659,7 +659,7 @@ export const TOOLS: Tool[] = [
         "description": "Copy the result for your project."
       }
     ],
-    longContent: "<h2>Turn an image into a Base64 data URL</h2><p>A data URL combines a media type with encoded image bytes. It is useful for small icons, test fixtures and HTML or CSS examples. Base64 is encoding, not encryption; anyone with the string can decode the data.</p><h3>When to use a data URL</h3><p>Base64 normally adds about one third to the raw byte size, so large photographs are usually better served as separate image files. Copy the generated data URL for your experiment; use <a href='/tools/base64-to-image/'>Base64 to Image</a> to preview the encoded file.</p>",
+    longContent: "<h2>Turn an image into a Base64 data URL</h2><p>A data URL combines a media type with encoded image bytes. It is useful for small icons, test fixtures and HTML or CSS examples. Base64 is encoding, not encryption; anyone with the string can decode the data.</p><h3>When to use a data URL</h3><p>Base64 normally adds about one third to the raw byte size, so large photographs are usually better served as separate image files. Copy the generated data URL for your experiment; use <a href='/tools/base64-to-image/'>Base64 to Image</a> to preview the encoded file.</p><h3>Estimate the string length before embedding</h3><p>Base64 encodes each three bytes into four characters, rounding up to a complete group. A 30,000-byte image therefore produces 40,000 Base64 characters, plus any data URL prefix. For a data URL, keep the media type and comma; for a service that wants only the encoded bytes, omit the prefix if its documentation says so. Avoid pasting large or sensitive strings into public code repositories.</p><p>Need a smaller original before encoding? Compare the output of <a href=\"/tools/resize-image/\">Resize Image</a> or <a href=\"/tools/webp-converter/\">WebP Converter</a> first.</p>",
   },
   {
     id: 'image-watermark',
@@ -692,7 +692,7 @@ export const TOOLS: Tool[] = [
         "description": "Preview and download the watermarked image."
       }
     ],
-    longContent: "<h2>Add a text or logo watermark to a photo</h2><p>Select a photo and add the text or logo you have permission to use. Adjust the position and opacity to keep the important parts of your photo readable.</p><h3>Check the watermark before sharing</h3><p>A visible watermark can identify an image source but does not prevent copying or prove ownership by itself. Keep your unmarked original. To prepare a smaller copy for publishing, use <a href='/tools/compress-image/'>Compress Image</a>.</p>",
+    longContent: "<h2>Add a text or logo watermark to a photo</h2><p>Select a photo and add the text or logo you have permission to use. Adjust the position and opacity to keep the important parts of your photo readable.</p><h3>Check the watermark before sharing</h3><p>A visible watermark can identify an image source but does not prevent copying or prove ownership by itself. Keep your unmarked original. To prepare a smaller copy for publishing, use <a href='/tools/compress-image/'>Compress Image</a>.</p><h3>Use a labeled copy rather than editing the original</h3><p>Save the original, then add a short label to a separate copy. Check that it remains readable at the intended display size, including on mobile, without obscuring relevant details. A watermark is not access control or reliable proof of ownership. Do not use one to disguise the source of an image.</p><p>Before adding the label, use <a href=\"/tools/crop-image/\">Crop Image</a> to prepare the composition. If an upload has a strict byte limit, check the exported image with <a href=\"/tools/compress-image/\">Compress Image</a>.</p>",
   },
   {
     id: 'image-rotate',
@@ -725,7 +725,7 @@ export const TOOLS: Tool[] = [
         "description": "Apply and download the rotated copy."
       }
     ],
-    longContent: "<h2>Rotate a sideways photo by 90 or 180 degrees</h2><p>Select the image and choose a rotation direction or angle. A 90-degree turn changes a landscape photo to portrait orientation; a 180-degree turn corrects an upside-down scan.</p><h3>Check the new image dimensions</h3><p>Preview the result, especially if the destination requires a fixed width and height. Rotation is different from mirroring or cropping. For document pages use <a href='/tools/pdf-page-rotator/'>Rotate PDF Pages</a> instead.</p>",
+    longContent: "<h2>Rotate a sideways photo by 90 or 180 degrees</h2><p>Select the image and choose a rotation direction or angle. A 90-degree turn changes a landscape photo to portrait orientation; a 180-degree turn corrects an upside-down scan.</p><h3>Check the new image dimensions</h3><p>Preview the result, especially if the destination requires a fixed width and height. Rotation is different from mirroring or cropping. For document pages use <a href='/tools/pdf-page-rotator/'>Rotate PDF Pages</a> instead.</p><h3>Rotation, dimensions and output checks</h3><p>For example, a 1200 × 800 image rotated by 90 degrees normally occupies an 800 × 1200 canvas. Check that the whole subject remains inside the preview and that the download is upright in another viewer. A non-right-angle turn can introduce empty corners; crop or resize a separate copy if your destination has fixed dimensions.</p><p>Use the <a href=\"/tools/crop-image/\">image cropper</a> for framing rather than rotating again, and <a href=\"/tools/resize-image/\">image resizer</a> when the upload requires exact pixels.</p>",
   },
   {
     id: 'blur-image',
@@ -758,7 +758,7 @@ export const TOOLS: Tool[] = [
         "description": "Apply the effect and download the image."
       }
     ],
-    longContent: "<h2>Apply adjustable blur to an image</h2><p>Select your image and adjust the blur intensity. Preview the result at its actual display size; a small preview can make details appear less readable than they really are.</p><h3>Blur for visual design, not secure redaction</h3><p>A softened background may improve a design, but blur alone is not a reliable method of removing confidential information. Use a fully opaque permanent redaction when necessary, and verify the exported image. For simply changing dimensions, try <a href='/tools/resize-image/'>Resize Image</a>.</p>",
+    longContent: "<h2>Apply adjustable blur to an image</h2><p>Select your image and adjust the blur intensity. Preview the result at its actual display size; a small preview can make details appear less readable than they really are.</p><h3>Blur for visual design, not secure redaction</h3><p>A softened background may improve a design, but blur alone is not a reliable method of removing confidential information. Use a fully opaque permanent redaction when necessary, and verify the exported image. For simply changing dimensions, try <a href='/tools/resize-image/'>Resize Image</a>.</p><h3>Review the result before publishing</h3><p>Blur softens visible detail. It is useful for a decorative background, but a weak blur can leave text or faces recognizable. For confidential information, remove the sensitive region entirely or cover it with an opaque replacement in a separate editing workflow. Inspect the saved file at full resolution before sharing it. Do not assume a visually soft preview is anonymous.</p><p>For framing a non-sensitive photo, use <a href=\"/tools/crop-image/\">Crop Image</a>. For a visible draft label, use <a href=\"/tools/image-watermark/\">Image Watermark</a>.</p>",
   },
   {
     id: 'qr-code-generator',
@@ -3425,7 +3425,7 @@ export const TOOLS: Tool[] = [
         "description": "Review the reported number of pages."
       }
     ],
-    longContent: "<h2>Check the number of pages in a PDF</h2><p>Select the file to view the page count and available file information. This is useful before uploading assignments, forms or application documents with a page limit.</p><h3>Example: check a document limit</h3><p>A PDF with eight pages exceeds a five-page requirement by three pages. Review the official instructions before removing necessary information. To create a separate copy containing selected pages use <a href='/tools/split-pdf/'>Split PDF</a>.</p>"
+    longContent: "<h2>Check the number of pages in a PDF</h2><p>Select the file to view the page count and available file information. This is useful before uploading assignments, forms or application documents with a page limit.</p><h3>Example: check a document limit</h3><p>A PDF with eight pages exceeds a five-page requirement by three pages. Review the official instructions before removing necessary information. To create a separate copy containing selected pages use <a href='/tools/split-pdf/'>Split PDF</a>.</p><h3>Page count is not the same as printed numbering</h3><p>The tool counts PDF pages, including cover pages, blank pages and appendices. A document may start its printed numbering at 1 after two introductory pages, so printed page 3 may be the fifth physical PDF page. Validate the actual page count and the required file size separately before uploading.</p><p>Use <a href=\"/tools/pdf-reader/\">PDF Reader</a> to review the pages, or <a href=\"/tools/pdf-metadata-viewer/\">PDF Metadata Viewer</a> to inspect reported author and document dates. Password-protected files that cannot be opened may require an <a href=\"/tools/unlock-pdf/\">authorized unlocked copy</a>.</p>"
   },
   {
     id: 'pdf-page-rotator',
@@ -4069,7 +4069,7 @@ export const TOOLS: Tool[] = [
     id: 'pdf-metadata-viewer',
     name: 'PDF Metadata Viewer',
     title: 'Free PDF Metadata Viewer & Extractor',
-    description: 'View hidden metadata of your PDF files including author, title, creation date, and security status.',
+    description: 'Inspect available PDF properties including title, author, dates, page count and file size.',
     icon: 'Info',
     slug: 'pdf-metadata-viewer',
     category: 'pdf-tools',
@@ -4082,25 +4082,25 @@ export const TOOLS: Tool[] = [
     features: [
       'Extract title and author info',
       'View creation and modification dates',
-      'Check PDF version and security level',
+      'Inspect reported PDF version',
       'Export metadata as JSON',
       'Clean, intuitive dashboard'
     ],
     benefits: [
-      'Verify document authenticity',
-      'Check for hidden PII before sharing',
-      'Inspect document history and standards',
+      'Review reported document properties',
+      'Review available metadata before sharing',
+      'Export a record for comparison',
       '100% private and secure'
     ],
     useCases: [
-      'Legal professionals verifying document dates',
+      'Reviewing document dates for further checking',
       'Researchers checking citation metadata',
-      'Privacy-conscious users removing hidden data'
+      'Privacy-conscious users inspecting metadata'
     ],
     faqs: [
       {
         question: 'What metadata can I see?',
-        answer: 'You can view the Title, Author, Subject, Keywords, Creator, Producer, Creation Date, Modification Date, and Page Count.'
+        answer: 'Available fields include title, author, creator, producer, dates, page count, size and version; embedded metadata may also be present. Missing values depend on the source document.'
       },
       {
         question: 'Can I download the metadata?',
@@ -4125,37 +4125,7 @@ export const TOOLS: Tool[] = [
         "description": "Review or export the metadata if available."
       }
     ],
-    longContent: `
-      <h2>Introduction</h2>
-      <p>Every PDF file contains hidden information known as "Metadata". This data can reveal who created the file, when it was last edited, and even what software was used. Our <strong>PDF Metadata Viewer</strong> helps you quickly uncover these details for free.</p>
-
-      <p><a href="/tools/pdf-metadata-viewer/" class="inline-flex items-center justify-center px-6 py-2 border border-transparent text-base font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700">Open Metadata Viewer</a></p>
-
-      <h2>Why View PDF Metadata?</h2>
-      <p>Metadata is crucial for professional workflows. In legal and academic fields, verifying the "Creation Date" or "Producer" can confirm a document's origin. For individuals, checking metadata is a great way to ensure you are not accidentally sharing your computer name or work history when sending a resume or report.</p>
-
-      <h2>How to Use</h2>
-      <ol>
-        <li>Drag your PDF file into the designated area.</li>
-        <li>Wait a sub-second for the tool to parse the header.</li>
-        <li>Explore the structured table showing all available metadata.</li>
-        <li>Copy or export the data if needed for your records.</li>
-      </ol>
-
-      <h2>Key Features</h2>
-      <ul>
-        <li><strong>Security Audit:</strong> Quickly see if a PDF is encrypted or has restricted permissions.</li>
-        <li><strong>JSON Export:</strong> Perfect for developers who need to integrate PDF info into other systems.</li>
-        <li><strong>Version Check:</strong> See if the PDF complies with specific standards like PDF/A.</li>
-      </ul>
-
-      <h2>FAQ</h2>
-      <h3>Does this work with password-protected PDFs?</h3>
-      <p>If the metadata itself is encrypted, the tool will notify you. In most cases, basic metadata is readable even in secured files.</p>
-
-      <h2>Related Tools</h2>
-      <p>Once you've checked your file info, you might want to <a href="/tools/pdf-to-text/" class="underline">extract its text</a> or use our <a href="/tools/image-to-pdf/" class="underline">Image to PDF converter</a>.</p>
-    `
+    longContent: "<h2>Inspect PDF document properties before sharing</h2><p>Choose a PDF to review available title, author, creator, producer, creation and modification dates, file size, page count and PDF version. The viewer reads properties reported by the file and may also extract embedded metadata. Fields can be missing, inaccurate, edited or copied from another document.</p><h3>Example: review a report for unintended author details</h3><p>If a report lists a previous author or software name, compare that information with your intended sharing policy. Export the displayed properties as JSON if you need a record. This viewer does not delete metadata, verify a digital signature, prove document authenticity or certify that a PDF conforms to an archival standard.</p><h3>When some fields are missing</h3><p>A blank field does not prove the information never existed, and a displayed date is not proof of when a document was actually written. Protected or damaged PDFs may not open. Use a document you can access and, if permitted, an <a href=\"/tools/unlock-pdf/\">authorized unlocked copy</a>. Inspect content with <a href=\"/tools/pdf-reader/\">PDF Reader</a>, or check the page count separately with <a href=\"/tools/pdf-page-counter/\">PDF Page Counter</a>.</p><h3>Handle exported metadata carefully</h3><p>JSON output may contain personal names, software details or other private records. Only share it with intended recipients. The tool inspects metadata; removing sensitive information requires a separate editing or sanitization workflow.</p>",
   },
   {
     id: 'image-to-text',
@@ -4525,7 +4495,7 @@ export const TOOLS: Tool[] = [
     id: 'random-number-generator',
     name: 'Random Number Generator',
     title: 'Free Random Number Generator (RNG) Online',
-    description: 'Generate truly random numbers within any range. Perfect for giveaways, contests, and statistical sampling.',
+    description: 'Generate pseudorandom integers within a chosen range, with optional repeated results. Useful for classroom and testing examples.',
     icon: 'Shuffle',
     slug: 'random-number-generator',
     category: 'utilities',
@@ -4542,7 +4512,7 @@ export const TOOLS: Tool[] = [
       'Instant results'
     ],
     benefits: [
-      'Fair giveaways and contests',
+      'Informal random selections',
       'Statistical data sampling',
       'Decision making support'
     ],
@@ -4554,7 +4524,7 @@ export const TOOLS: Tool[] = [
     faqs: [
       {
         question: 'Is this RNG truly random?',
-        answer: 'Our tool uses cryptographically secure random number generation when available, ensuring high-quality randomness suitable for most digital needs.'
+        answer: 'No. It uses general-purpose browser pseudorandomness, not cryptographically secure randomness.'
       },
       {
         question: 'Can I generate decimal numbers?',
@@ -4575,26 +4545,26 @@ export const TOOLS: Tool[] = [
         "description": "Generate and review the numbers."
       }
     ],
-    longContent: "<h2>Generate numbers within a custom range</h2><p>Enter the minimum and maximum values and the number of results. If the unique option is enabled, the requested number of integers cannot exceed the number of available values in the inclusive range.</p><h3>Example: select numbers for a classroom exercise</h3><p>The range 1 to 10 contains ten possible integers. You can request three distinct results to demonstrate sampling without replacement. Do not treat a general-purpose random number tool as a proven secure source for passwords or cryptographic keys.</p>"
+    longContent: "<h2>Generate numbers within a custom range</h2><p>Enter the minimum and maximum values and the number of results. If the unique option is enabled, the requested number of integers cannot exceed the number of available values in the inclusive range.</p><h3>Example: select numbers for a classroom exercise</h3><p>The range 1 to 10 contains ten possible integers. You can request three distinct results to demonstrate sampling without replacement. Do not treat a general-purpose random number tool as a proven secure source for passwords or cryptographic keys.</p><h3>Sampling with and without repeats</h3><p>For a classroom exercise with 30 numbered students, set the minimum to 1, maximum to 30, count to 5 and leave Allow duplicates unchecked to obtain five distinct numbers. With duplicates enabled, the same number can appear more than once. A request for 31 distinct results from that range can produce at most 30 values.</p><p>The generator uses general-purpose browser pseudorandomness, not a cryptographic random source. For sample identifiers rather than numbers, use <a href=\"/tools/uuid-generator/\">UUID Generator</a>. Neither tool by itself establishes an audited selection process.</p>"
   },
   {
     id: 'compress-pdf',
     name: 'Compress PDF',
     title: 'Compress PDF Online - Reduce PDF File Size',
-    description: 'Reduce the file size of your PDF documents while maintaining the best possible quality. Free, fast and secure.',
+    description: 'Try reducing a PDF file size by re-saving its internal structure. Compare original and output sizes before downloading.',
     icon: 'Minimize2',
     slug: 'compress-pdf',
     category: 'pdf-tools',
     isNew: true,
     seo: {
       title: "Compress PDF Online – Reduce Document Size",
-      description: "Reduce PDF file size with available compression settings. Compare file sizes and check the document quality after processing.",
+      description: "Try reducing PDF file size in your browser. Compare the original and output sizes and check the resulting document before uploading.",
       keywords: ["compress PDF online","reduce PDF file size","make PDF smaller for upload","PDF compressor"],
     },
     features: [
-      'Adjustable compression levels',
-      'Batch compression support',
-      'Quality preservation',
+      'PDF structural optimization',
+      'Process one PDF at a time',
+      'Maintains the page content without intentionally downsampling images',
       'Instant download'
     ],
     benefits: [
@@ -4610,11 +4580,11 @@ export const TOOLS: Tool[] = [
     faqs: [
       {
         question: 'Will compressing my PDF reduce text quality?',
-        answer: 'Our tool targets image resolution and metadata first, so text quality remains crisp and readable even at high compression levels.'
+        answer: 'The tool re-saves the PDF using compressed object streams; it does not intentionally reduce image resolution. Check the result because forms, signatures and other document features can be affected.'
       },
        {
         question: 'Is there a file size limit?',
-        answer: 'Since processing is client-side, the limit depends on your device memory. Most standard documents up to 50MB compress smoothly.'
+        answer: 'Available device memory and document complexity determine whether processing succeeds. Try a smaller file if the operation fails.'
       }
     ],
     steps: [
@@ -4624,20 +4594,20 @@ export const TOOLS: Tool[] = [
       },
       {
         "title": "Set your options",
-        "description": "Select a compression setting"
+        "description": "Start compression and wait for the result"
       },
       {
         "title": "Review the result",
         "description": "Download the result and check readability and file size."
       }
     ],
-    longContent: "<h2>Reduce a PDF file size for upload or email</h2><p>Select your document and choose a compression setting. The possible reduction depends on what is stored within the PDF; already optimized files may shrink little. Check the downloaded size against your required limit.</p><h3>Check readability and page count</h3><p>Review small text, diagrams and page order after processing. Keep an original copy, particularly for official documents. If the upload accepts only selected pages, use <a href='/tools/split-pdf/'>Split PDF</a> when the instructions allow it.</p>"
+    longContent: "<h2>Reduce a PDF file size for upload or email</h2><p>Select your document and start compression. The possible reduction depends on what is stored within the PDF; already optimized files may shrink little. Check the downloaded size against your required limit.</p><h3>Check readability and page count</h3><p>Review small text, diagrams and page order after processing. Keep an original copy, particularly for official documents. If the upload accepts only selected pages, use <a href='/tools/split-pdf/'>Split PDF</a> when the instructions allow it.</p><h3>Compare file size, not just the compression result</h3><p>A PDF of 3.2 MB must lose at least 1.2 MB to meet a 2 MB upload limit. Re-saving a PDF can reduce structural overhead, but a document that is already optimized may change little or even grow. This tool does not guarantee a target size or a particular reduction in scanned image resolution. Open the output and check the page count, legibility, forms and any signatures before submitting it.</p><p>Use <a href=\"/tools/pdf-page-counter/\">PDF Page Counter</a> to check length and <a href=\"/tools/pdf-metadata-viewer/\">PDF Metadata Viewer</a> to inspect reported properties. Keep the original if document integrity matters.</p>"
   },
   {
     id: 'unlock-pdf',
     name: 'Unlock PDF',
     title: 'Unlock PDF - Remove Password from PDF Online',
-    description: 'Remove passwords and security restrictions from your PDF files instantly. 100% private and secure.',
+    description: 'Remove password protection from a PDF you are authorized to modify, when you know its password.',
     icon: 'Unlock',
     slug: 'unlock-pdf',
     category: 'pdf-tools',
@@ -4659,7 +4629,7 @@ export const TOOLS: Tool[] = [
       'Combine previously locked pages'
     ],
     useCases: [
-      'Forgetting your own PDF password',
+      'Preparing an authorized copy when you know the password',
       'Printing "secured" reports',
       'Editing read-only documents'
     ],
@@ -4683,6 +4653,6 @@ export const TOOLS: Tool[] = [
         "description": "Process and check the resulting document."
       }
     ],
-    longContent: "<h2>Remove password protection from an authorized PDF copy</h2><p>Use a file you own or have permission to modify. Provide the current password when required; this tool is not a password recovery service. Save the resulting copy in a secure location.</p><h3>Handle sensitive documents carefully</h3><p>An unlocked document may no longer prompt for a password when opened. Check the exported file and preserve the protected original if you need it. Do not remove access controls on documents without authorization.</p>"
+    longContent: "<h2>Remove password protection from an authorized PDF copy</h2><p>Use a file you own or have permission to modify. Provide the current password when required; this tool is not a password recovery service. Save the resulting copy in a secure location.</p><h3>Handle sensitive documents carefully</h3><p>An unlocked document may no longer prompt for a password when opened. Check the exported file and preserve the protected original if you need it. Do not remove access controls on documents without authorization.</p><h3>What to check before using a decrypted copy</h3><p>The tool accepts PDFs up to 50 MB. Select a document you are allowed to modify and enter its current password. If processing fails, check that the password is correct and that the file opens in your regular viewer. The tool does not recover unknown passwords. Changing a PDF may invalidate digital signatures or affect security controls; retain the original and do not send an unprotected confidential document unintentionally.</p><p>Open the result in <a href=\"/tools/pdf-reader/\">PDF Reader</a> and compare its total pages with <a href=\"/tools/pdf-page-counter/\">PDF Page Counter</a>. Check available document properties with <a href=\"/tools/pdf-metadata-viewer/\">PDF Metadata Viewer</a>.</p>"
   }
 ];

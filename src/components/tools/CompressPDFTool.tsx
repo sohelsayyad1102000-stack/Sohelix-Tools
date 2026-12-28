@@ -160,7 +160,7 @@ export const CompressPDFTool: React.FC = () => {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div className="p-6 bg-blue-50/50 dark:bg-blue-900/10 rounded-2xl border border-blue-100 dark:border-blue-900/20">
           <h4 className="font-bold text-gray-900 dark:text-white mb-2">How it works</h4>
-          <p className="text-sm text-gray-600 dark:text-gray-400">Our tool removes unnecessary metadata and optimizes the internal structure of your PDF. This ensures a smaller file size without significantly impacting visual quality.</p>
+          <p className="text-sm text-gray-600 dark:text-gray-400">The tool re-saves the PDF using compressed object streams. The result may be smaller, similar in size, or larger depending on the original structure. Check the output before using it.</p>
         </div>
         <div className="p-6 bg-blue-50/50 dark:bg-blue-900/10 rounded-2xl border border-blue-100 dark:border-blue-900/20">
           <h4 className="font-bold text-gray-900 dark:text-white mb-2">100% Secure</h4>
