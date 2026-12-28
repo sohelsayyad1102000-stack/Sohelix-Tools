@@ -99,7 +99,7 @@ try {
   });
   
   if (sitemapRoutes.length === 0) {
-    console.warn('⚠️ No sitemap routes found. Skipping sitemap generation.');
+    throw new Error('No sitemap routes found; refusing to deploy an empty sitemap.');
   } else {
     // 1. Generate Sitemap
     const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
@@ -109,8 +109,6 @@ ${sitemapRoutes.map(route => {
   const loc = `${BASE_URL}${normalizedPath.startsWith('//') ? normalizedPath.slice(1) : normalizedPath}`;
   return `  <url>
     <loc>${loc}</loc>
-    <changefreq>weekly</changefreq>
-    <priority>${route === '' ? '1.0' : (route.startsWith('/tools') ? '0.8' : '0.5')}</priority>
   </url>`;
 }).join('\n')}
 </urlset>`;
