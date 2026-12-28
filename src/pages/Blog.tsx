@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { BLOG_POSTS } from '../constants/blog';
+import { BLOG_SUMMARIES as BLOG_POSTS } from '../constants/directory';
 import { SEO } from '../components/SEO';
 import { generateMeta } from '../lib/seo';
 import { Calendar, User, ChevronRight, BookOpen } from 'lucide-react';

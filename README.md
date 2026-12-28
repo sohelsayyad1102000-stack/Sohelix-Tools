@@ -1,20 +1,28 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# Sohelix – free online tools
 
-# Run and deploy your AI Studio app
+**Live website:** [sohelix.com](https://sohelix.com/)
 
-This contains everything you need to run your app locally.
+Sohelix provides browser-based utilities for image editing, PDF workflows, text, developer tasks, SEO and everyday calculations. Most file tools process selected files locally; features that fetch external data may make network requests. Core tools are free to use without creating an account.
 
-View your app in AI Studio: https://ai.studio/apps/e4561877-508f-431d-b139-f8f485d6f151
+## Popular tools
 
-## Run Locally
+- [Exam photo resizer](https://sohelix.com/tools/exam-photo-resizer/) — custom pixels and JPEG size limits
+- [Signature resizer](https://sohelix.com/tools/signature-resizer/) — signature image dimensions and file size
+- [Image compressor](https://sohelix.com/tools/compress-image/) — compare original and output size
+- [Merge PDF](https://sohelix.com/tools/merge-pdf/) — combine documents
+- [PDF page counter](https://sohelix.com/tools/pdf-page-counter/) — check the number of pages
+- [JSON formatter](https://sohelix.com/tools/json-formatter/) — format and validate JSON
 
-**Prerequisites:**  Node.js
+## Development
 
+React, TypeScript, Vite, Tailwind CSS and static HTML prerendering for the canonical pages, deployed via Cloudflare Pages.
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+```sh
+npm install
+npm run dev
+npm run build
+```
+
+The build checks canonical URLs, tool coverage, metadata, redirects and internal links. See [tool guides](https://sohelix.com/blog/) for public instructions and [contact Sohelix](https://sohelix.com/contact/) to report issues. Avoid including confidential files or personal information in public issues.
+
+Read the [privacy policy](https://sohelix.com/privacy-policy/) for details on file processing and optional analytics.

@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useParams, Link, Navigate } from 'react-router-dom';
 import { BLOG_POSTS } from '../constants/blog';
 import { TOOL_GUIDES } from '../constants/toolGuides';
-import { TOOLS } from '../constants/tools';
+import { TOOL_DIRECTORY as TOOLS } from '../constants/directory';
 import { SEO } from '../components/SEO';
 import { NotFound } from './NotFound';
 import { generateMeta } from '../lib/seo';

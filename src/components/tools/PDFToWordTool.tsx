@@ -14,18 +14,11 @@ import {
   Files,
   Languages
 } from 'lucide-react';
-import * as pdfjsLib from 'pdfjs-dist';
-// @ts-ignore
-import pdfWorker from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
-import { createWorker } from 'tesseract.js';
-import { Document, Packer, Paragraph, TextRun } from 'docx';
 import FileSaver from 'file-saver';
 import { cn, formatBytes } from '../../lib/utils';
 import { cleanOCRText } from '../../lib/ocr-utils';
 import { motion, AnimatePresence } from 'motion/react';
 
-// Initialize PDF.js worker
-pdfjsLib.GlobalWorkerOptions.workerSrc = pdfWorker;
 
 const OCR_LANGUAGES = [
   { code: 'auto', name: 'Auto Detect (Try English)' },
@@ -47,6 +40,7 @@ interface FileStatus {
   text: string;
   error?: string;
   isScanned?: boolean;
+  docxBlob?: Blob;
 }
 
 export const PDFToWordTool: React.FC<PDFToWordToolProps> = ({ tool }) => {
@@ -96,6 +90,11 @@ export const PDFToWordTool: React.FC<PDFToWordToolProps> = ({ tool }) => {
       try {
         updateFileStatus(fileStatus.id, { status: 'processing', progress: 10 });
         
+        // Load the PDF engine only after the visitor starts processing a file.
+        const pdfjsLib = await import('pdfjs-dist');
+        // @ts-ignore - Vite resolves the worker URL asset.
+        const { default: pdfWorker } = await import('pdfjs-dist/build/pdf.worker.min.mjs?url');
+        pdfjsLib.GlobalWorkerOptions.workerSrc = pdfWorker;
         const arrayBuffer = await fileStatus.file.arrayBuffer();
         const loadingTask = pdfjsLib.getDocument({ data: arrayBuffer });
         const pdf = await loadingTask.promise;
@@ -128,6 +127,7 @@ export const PDFToWordTool: React.FC<PDFToWordToolProps> = ({ tool }) => {
           fullText = ''; 
           
           const performOCR = async (l: string) => {
+            const { createWorker } = await import('tesseract.js');
             const worker = await createWorker(l);
             let ocrResults = '';
             let totalConfidence = 0;
@@ -172,7 +172,8 @@ export const PDFToWordTool: React.FC<PDFToWordToolProps> = ({ tool }) => {
 
         updateFileStatus(fileStatus.id, { status: 'converting', progress: 95, text: fullText });
 
-        // Generate DOCX
+        // The DOCX encoder is only needed after extraction has completed.
+        const { Document, Packer, Paragraph, TextRun } = await import('docx');
         const doc = new Document({
           sections: [{
             properties: {},
@@ -186,11 +187,8 @@ export const PDFToWordTool: React.FC<PDFToWordToolProps> = ({ tool }) => {
         });
 
         const blob = await Packer.toBlob(doc);
-        const fileName = `${fileStatus.file.name.replace('.pdf', '')}.docx`;
-        // Store the blob for later or download?
-        // Let's just finish and mark completed. We can download on demand or now.
-        
-        updateFileStatus(fileStatus.id, { status: 'completed', progress: 100 });
+        // Save the generated document so downloading does not repeat encoding.
+        updateFileStatus(fileStatus.id, { status: 'completed', progress: 100, docxBlob: blob });
       } catch (err) {
         console.error(err);
         updateFileStatus(fileStatus.id, { status: 'error', error: 'Failed to process PDF' });
@@ -203,25 +201,12 @@ export const PDFToWordTool: React.FC<PDFToWordToolProps> = ({ tool }) => {
     setFiles(prev => prev.map(f => f.id === id ? { ...f, ...updates } : f));
   };
 
-  const downloadDocx = async (fileStatus: FileStatus) => {
-    try {
-      const doc = new Document({
-        sections: [{
-          properties: {},
-          children: fileStatus.text.split('\n').map(line => {
-            if (line.trim().length === 0) return new Paragraph({ children: [] });
-            return new Paragraph({
-              children: [new TextRun(line)],
-            });
-          }),
-        }],
-      });
-
-      const blob = await Packer.toBlob(doc);
-      FileSaver.saveAs(blob, `sohelix_${fileStatus.file.name.replace('.pdf', '')}.docx`);
-    } catch (err) {
-      console.error(err);
+  const downloadDocx = (fileStatus: FileStatus) => {
+    if (!fileStatus.docxBlob) {
+      updateFileStatus(fileStatus.id, { status: 'error', error: 'Could not prepare the Word document. Please try converting it again.' });
+      return;
     }
+    FileSaver.saveAs(fileStatus.docxBlob, `sohelix_${fileStatus.file.name.replace(/\.pdf$/i, '')}.docx`);
   };
 
   const downloadTxt = (fileStatus: FileStatus) => {

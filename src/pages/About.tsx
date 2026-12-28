@@ -103,9 +103,19 @@ export const About: React.FC = () => {
         <div className="text-center mb-20">
           <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-6">How We Sustain Sohelix</h2>
           <p className="text-gray-600 dark:text-gray-400 text-lg max-w-3xl mx-auto leading-relaxed">
-            Maintaining a high-quality platform with over 60 tools takes time and resources. To keep Sohelix free for everyone without compromising privacy, we may use advertising in the future, subject to applicable permissions and privacy choices. Our goal is to keep everyday tools accessible.
+            Maintaining a platform of free online tools takes time and resources. To keep Sohelix free for everyone without compromising privacy, we may use advertising in the future, subject to applicable permissions and privacy choices. Our goal is to keep everyday tools accessible.
           </p>
         </div>
+
+        <section className="mb-16 rounded-3xl border border-gray-200 bg-white p-6 sm:p-8 dark:border-gray-800 dark:bg-gray-900">
+          <h2 className="mb-4 text-2xl font-bold text-gray-900 dark:text-white">How to evaluate a Sohelix tool</h2>
+          <div className="space-y-3 text-gray-600 dark:text-gray-300 leading-relaxed">
+            <p>Tool pages include instructions, examples and frequently asked questions. Check uploaded-file requirements, compare the output against your original, and keep a copy of important documents. Browser processing and output quality vary by file and device.</p>
+            <p>Calculator results illustrate assumptions and formulas; they are not professional medical or financial recommendations. Check official requirements at the source before submitting an application.</p>
+            <p>Found an incorrect result, broken link or unclear instruction? <a className="underline text-blue-700 dark:text-blue-300" href="/contact/">Send a correction or bug report</a> with the tool URL and a non-sensitive description of the issue. Do not include identity documents or confidential files.</p>
+            <p>Explore our <a className="underline text-blue-700 dark:text-blue-300" href="/blog/">tool guides</a> or share the specific tool page with someone who needs it.</p>
+          </div>
+        </section>
 
         {/* Contact Info */}
         <div className="border-t border-gray-100 dark:border-gray-800 pt-12 text-center">

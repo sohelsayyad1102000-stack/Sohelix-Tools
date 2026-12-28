@@ -12,6 +12,14 @@ const toolSource=read('src/constants/tools.ts');
 const expectedTools=[...toolSource.matchAll(/^\s+slug:\s*['"]([^'"]+)['"]/gm)].map(([,slug])=>'https://sohelix.com/tools/'+slug+'/').sort();
 assert.deepEqual(urls.filter(url=>new URL(url).pathname.startsWith('/tools/')).sort(),expectedTools,'Sitemap tool coverage differs from source catalog');
 const attribute=(tag,name)=>tag.match(new RegExp('(?:^|\\s)'+name+'="([^"]*)"','i'))?.[1];
+const directory=read('dist/llms.txt');
+assert.match(directory,/^# Sohelix/);
+for(const url of expectedTools) assert.ok(directory.includes(']('+url+')'), 'Missing AI directory URL: '+url);
+const advertisedToolUrls=[...directory.matchAll(/\]\((https:\/\/sohelix\.com\/tools\/[^)]+)\)/g)].map(([,url])=>url).sort();
+assert.deepEqual(advertisedToolUrls,expectedTools,'llms.txt must match the tool catalog');
+assert.match(read('dist/robots.txt'),/User-agent: OAI-SearchBot/);
+assert.match(read('dist/robots.txt'),/User-agent: PerplexityBot/);
+assert.match(read('dist/ads.txt'),/^google\.com, pub-8483550362854642, DIRECT, f08c47fec0942fa0/m);
 const uniqueTitles=new Set(), uniqueDescriptions=new Set();
 for(const url of urls){
   const route=new URL(url);
@@ -22,6 +30,7 @@ for(const url of urls){
   assert.doesNotMatch(html, /<div hidden id="S:|<!--\$\?-->|<!--\$!-->/, 'Unresolved streamed HTML: '+url);
   const head=html.match(/<head\b[^>]*>([\s\S]*?)<\/head>/i)?.[1];
   assert.ok(head,'Missing HTML head: '+url);
+  assert.equal([...head.matchAll(/<meta\b[^>]*name="google-adsense-account"[^>]*content="ca-pub-8483550362854642"[^>]*>/g)].length,1,'Missing or duplicated AdSense verification tag: '+url);
   const canonicals=[...head.matchAll(/<link\b[^>]*>/gi)].map(([tag])=>tag).filter(tag=>attribute(tag,'rel')==='canonical');
   assert.equal(canonicals.length,1,'Expected exactly one canonical link: '+url);
   assert.equal(attribute(canonicals[0],'href'),url,'Wrong canonical destination: '+url);

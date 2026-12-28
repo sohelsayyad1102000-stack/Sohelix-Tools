@@ -5,4 +5,17 @@ Disallow: /api/
 Disallow: /admin/
 Disallow: /login/
 
+# Explicit search crawlers; existing general crawling policy remains unchanged.
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /api/
+Disallow: /admin/
+Disallow: /login/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /api/
+Disallow: /admin/
+Disallow: /login/
+
 Sitemap: https://sohelix.com/sitemap.xml
