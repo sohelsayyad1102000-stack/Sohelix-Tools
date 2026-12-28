@@ -8,6 +8,10 @@ assert.equal(urls.length,new Set(urls).size,'Duplicate sitemap URL');
 for (const legal of ['privacy-policy','terms']) assert.ok(urls.includes('https://sohelix.com/'+legal+'/'), 'Missing legal page: '+legal);
 assert.ok(!urls.includes('https://sohelix.com/disclaimer/'), 'Noindex disclaimer must stay out of sitemap');
 
+const toolSource=read('src/constants/tools.ts');
+const expectedTools=[...toolSource.matchAll(/^\s+slug:\s*['"]([^'"]+)['"]/gm)].map(([,slug])=>'https://sohelix.com/tools/'+slug+'/').sort();
+assert.deepEqual(urls.filter(url=>new URL(url).pathname.startsWith('/tools/')).sort(),expectedTools,'Sitemap tool coverage differs from source catalog');
+const attribute=(tag,name)=>tag.match(new RegExp('(?:^|\\s)'+name+'="([^"]*)"','i'))?.[1];
 const uniqueTitles=new Set(), uniqueDescriptions=new Set();
 for(const url of urls){
   const route=new URL(url);
@@ -16,6 +20,18 @@ for(const url of urls){
   const html=read('dist'+route.pathname+'index.html');
   assert.ok(html.includes('data-prerendered="true"'), 'Missing prerender: '+url);
   assert.doesNotMatch(html, /<div hidden id="S:|<!--\$\?-->|<!--\$!-->/, 'Unresolved streamed HTML: '+url);
+  const head=html.match(/<head\b[^>]*>([\s\S]*?)<\/head>/i)?.[1];
+  assert.ok(head,'Missing HTML head: '+url);
+  const canonicals=[...head.matchAll(/<link\b[^>]*>/gi)].map(([tag])=>tag).filter(tag=>attribute(tag,'rel')==='canonical');
+  assert.equal(canonicals.length,1,'Expected exactly one canonical link: '+url);
+  assert.equal(attribute(canonicals[0],'href'),url,'Wrong canonical destination: '+url);
+  const metaTags=[...head.matchAll(/<meta\b[^>]*>/gi)].map(([tag])=>tag);
+  const robots=metaTags.filter(tag=>attribute(tag,'name')==='robots');
+  assert.equal(robots.length,1,'Expected one robots meta tag: '+url);
+  assert.doesNotMatch(attribute(robots[0],'content')||'',/\b(?:noindex|none)\b/i,'Non-indexable sitemap page: '+url);
+  const og=metaTags.filter(tag=>attribute(tag,'property')==='og:url');
+  assert.equal(og.length,1,'Expected one Open Graph URL: '+url);
+  assert.equal(attribute(og[0],'content'),url,'Open Graph canonical mismatch: '+url);
   const title=html.match(/<title[^>]*>([^<]+)<\/title>/)?.[1];
   const desc=html.match(/<meta[^>]*name="description"[^>]*content="([^"]+)"/)?.[1];
   assert.ok(title && !uniqueTitles.has(title),'Missing or duplicate title: '+url); uniqueTitles.add(title);
@@ -50,6 +66,24 @@ assert.ok(!fs.existsSync('dist/404/index.html'));
 assert.match(read('dist/_headers'),/immutable/);
 const redirects = read('dist/_redirects');
 assert.match(redirects,/301/);
+const redirectRows=redirects.split(/\r?\n/).filter(line=>line.trim()&&!line.trim().startsWith('#')).map(line=>line.trim().split(/\s+/));
+const redirectMap=new Map(redirectRows.map(([source,target,status])=>[source,{target,status}]));
+assert.equal(redirectMap.size,redirectRows.length,'Duplicate redirect source');
+for(const [source,{target,status}] of redirectMap){
+  assert.equal(status,'301','Expected permanent redirect: '+source);
+  const destination=new URL(target,'https://sohelix.com');
+  assert.equal(destination.origin,'https://sohelix.com','Unexpected external redirect: '+source);
+  assert.ok(urls.includes(destination.origin+destination.pathname),'Redirect must lead to a sitemap destination: '+source);
+  assert.ok(!redirectMap.has(destination.pathname),'Redirect chain or loop: '+source);
+  assert.ok(!urls.includes('https://sohelix.com'+source),'Redirect source in sitemap: '+source);
+}
+const router=read('src/routes.tsx');
+const legacyVariants=[...router.matchAll(/\{ path: '(\/[^']+\/)', element: <SuspenseWrapper><ToolPage slug="([^"]+)" \/><\/SuspenseWrapper> \}/g)];
+for(const [,source,slug] of legacyVariants){
+  for(const variant of [source,source.slice(0,-1)]) {
+    assert.equal(redirectMap.get(variant)?.target,'/tools/'+slug+'/','Missing legacy tool redirect: '+variant);
+  }
+}
 for (const old of ['/privacy','/terms-and-conditions','/contact-us','/about-us','/home','/tools','/tools/jpg-to-webp']) {
   for (const suffix of ['', '/']) {
     const line = redirects.split('\n').find(line => line.startsWith(old+suffix+' '));
