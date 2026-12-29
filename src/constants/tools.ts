@@ -2368,16 +2368,16 @@ export const TOOLS: Tool[] = [
   {
     id: 'lorem-ipsum-generator',
     name: 'Lorem Ipsum Generator',
-    title: 'Lorem Ipsum Text Generator',
-    description: 'Generate placeholder text for your designs and mockups.',
+    title: 'Lorem Ipsum Generator',
+    description: 'Create dummy text for design mockups, page layouts and testing.',
     icon: 'FileText',
     slug: 'lorem-ipsum-generator',
     category: 'text-tools',
     isNew: true,
     seo: {
-      title: "Lorem Ipsum Generator – Placeholder Text Online",
-      description: "Generate placeholder text by word, sentence or paragraph count for design mockups and layouts. Copy text in the available format.",
-      keywords: ["Lorem Ipsum generator","placeholder text generator","dummy text paragraphs","HTML lorem ipsum"],
+      title: "Lorem Ipsum Generator – Free Dummy Text Generator",
+      description: "Generate free Lorem Ipsum placeholder text for websites, designs and testing. Choose words, sentences or paragraphs and copy as plain text or HTML.",
+      keywords: ["lorem ipsum generator","dummy text generator","placeholder text generator","create dummy text","random paragraph generator"],
     },
     features: [
       'Generate by words, sentences, or paragraphs',
@@ -2398,7 +2398,15 @@ export const TOOLS: Tool[] = [
     faqs: [
       {
         question: 'What is Lorem Ipsum?',
-        answer: 'Lorem Ipsum is dummy text used by the design and typesetting industry to demonstrate the visual form of a document without relying on meaningful content.'
+        answer: 'Lorem Ipsum is placeholder text used in design and typesetting to show how a layout looks before the final copy is ready.'
+      },
+      {
+        question: 'How do I create dummy text online?',
+        answer: 'Choose words, sentences or paragraphs, enter the quantity you need and generate your sample. Copy it into a design, document or test field.'
+      },
+      {
+        question: 'Can I copy Lorem Ipsum as HTML?',
+        answer: 'Yes. Select the HTML format for markup or use plain text when you only need the words.'
       }
     ],
     steps: [
@@ -2415,7 +2423,7 @@ export const TOOLS: Tool[] = [
         "description": "Generate and copy the placeholder text."
       }
     ],
-    longContent: "<h2>Generate placeholder text for website and print layouts</h2><p>Choose the number of words, sentences or paragraphs you need. Plain text is suitable for a design mockup; HTML paragraph formatting is useful when testing a web page layout.</p><h3>Use realistic lengths in a mockup</h3><p>A card might need one short sentence, while an article template needs multiple paragraphs. Replace dummy text before publishing so visitors and search engines encounter meaningful copy. Use <a href='/tools/word-counter/'>Word Counter</a> to measure your draft.</p>"
+    longContent: "<h2>How to create dummy text for layouts and testing</h2><p>Use the free placeholder text generator to fill a draft website, app screen or print design before the final copy is available. Choose the number of words, sentences or paragraphs, then copy the output as plain text or HTML for your project.</p><h3>Generate random paragraphs for realistic mockups</h3><p>A product card might need one short sentence, while an article template needs several paragraphs. Sample text also helps developers test text fields, line wrapping and spacing. Use <a href='/tools/word-counter/'>Word Counter</a> to measure the generated text when you need a specific length, and replace dummy content with meaningful copy before publishing.</p>"
   },
   {
     id: 'text-to-hex',
