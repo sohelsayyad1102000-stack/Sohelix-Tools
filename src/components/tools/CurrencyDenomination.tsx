@@ -150,7 +150,7 @@ ${breakdown}`;
               <Banknote className="h-7 w-7" />
             </div>
             <div>
-              <h2 className="text-4xl font-black tracking-tight text-gray-900 dark:text-white">
+              <h2 className="text-2xl sm:text-4xl break-words font-black tracking-tight text-gray-900 dark:text-white">
                 {tool.title || 'Cash Counter'}
               </h2>
               <p className="text-sm font-medium text-gray-500 dark:text-gray-400">Professional currency denomination & tracking</p>
@@ -158,11 +158,11 @@ ${breakdown}`;
           </div>
         </div>
         
-        <div className="flex items-center gap-4 bg-white/50 dark:bg-gray-900/50 backdrop-blur-xl p-2 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm">
+        <div className="flex min-w-0 flex-wrap items-center gap-2 sm:gap-4 bg-white/50 dark:bg-gray-900/50 backdrop-blur-xl p-2 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm">
           <select
             value={currency}
             onChange={(e) => setCurrency(e.target.value)}
-            className="bg-transparent pl-4 pr-10 py-2.5 font-bold text-gray-900 dark:text-white outline-none cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800 rounded-xl transition-colors appearance-none relative"
+            className="min-w-0 max-w-full flex-1 bg-transparent pl-4 pr-10 py-2.5 font-bold text-gray-900 dark:text-white outline-none cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800 rounded-xl transition-colors appearance-none relative"
             style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='currentColor'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m19 9-7 7-7-7'/%3E%3C/svg%3E")`, backgroundRepeat: 'no-repeat', backgroundPosition: 'right 1rem center', backgroundSize: '1rem' }}
           >
             <option value="INR">INR (₹) Indian Rupee</option>
@@ -173,7 +173,7 @@ ${breakdown}`;
           <div className="w-px h-8 bg-gray-200 dark:bg-gray-800" />
           <button 
             onClick={reset} 
-            className="flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-bold text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-900/10 transition-all active:scale-95"
+            className="flex items-center gap-2 rounded-xl px-2 sm:px-5 py-2.5 text-sm font-bold text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-900/10 transition-all active:scale-95"
           >
             <RefreshCcw className="h-4 w-4" />
             Clear

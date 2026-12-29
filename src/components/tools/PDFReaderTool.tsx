@@ -148,9 +148,9 @@ export const PDFReaderTool: React.FC<PDFReaderToolProps> = ({ tool }) => {
       isDarkMode && "dark"
     )}>
       {/* Toolbar */}
-      <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100 dark:border-gray-800 bg-white dark:bg-gray-900 z-10">
-        <div className="flex items-center gap-4">
-          <button 
+      <div className="flex flex-wrap gap-2 items-center justify-between px-2 sm:px-6 py-4 border-b border-gray-100 dark:border-gray-800 bg-white dark:bg-gray-900 z-10">
+        <div className="flex min-w-0 flex-wrap items-center gap-1 sm:gap-4">
+          <button aria-label="Toggle thumbnails" 
             onClick={() => setShowSidebar(!showSidebar)}
             className="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-600 dark:text-gray-400"
           >
@@ -158,7 +158,7 @@ export const PDFReaderTool: React.FC<PDFReaderToolProps> = ({ tool }) => {
           </button>
           <div className="h-6 w-px bg-gray-200 dark:bg-gray-700 mx-2" />
           <div className="flex items-center gap-2">
-            <button 
+            <button aria-label="Previous page" 
               disabled={currentPage <= 1}
               onClick={() => setCurrentPage(prev => prev - 1)}
               className="p-1 rounded hover:bg-gray-100 dark:hover:bg-gray-800 disabled:opacity-30"
@@ -175,7 +175,7 @@ export const PDFReaderTool: React.FC<PDFReaderToolProps> = ({ tool }) => {
               className="w-12 text-center text-sm font-bold bg-gray-50 dark:bg-gray-800 rounded border-none focus:ring-2 focus:ring-blue-600"
             />
             <span className="text-sm text-gray-500">/ {numPages}</span>
-            <button 
+            <button aria-label="Next page" 
               disabled={currentPage >= numPages}
               onClick={() => setCurrentPage(prev => prev + 1)}
               className="p-1 rounded hover:bg-gray-100 dark:hover:bg-gray-800 disabled:opacity-30"
@@ -185,17 +185,17 @@ export const PDFReaderTool: React.FC<PDFReaderToolProps> = ({ tool }) => {
           </div>
         </div>
 
-        <div className="flex items-center gap-4">
+        <div className="flex min-w-0 flex-wrap items-center gap-1 sm:gap-4">
           <div className="flex items-center bg-gray-100 dark:bg-gray-800 rounded-lg p-1">
-            <button onClick={handleZoomOut} className="p-1.5 hover:bg-white dark:hover:bg-gray-700 rounded shadow-sm"><ZoomOut className="h-4 w-4" /></button>
+            <button aria-label="Zoom out" onClick={handleZoomOut} className="p-1.5 hover:bg-white dark:hover:bg-gray-700 rounded shadow-sm"><ZoomOut className="h-4 w-4" /></button>
             <span className="px-3 text-xs font-bold">{Math.round(scale * 100)}%</span>
-            <button onClick={handleZoomIn} className="p-1.5 hover:bg-white dark:hover:bg-gray-700 rounded shadow-sm"><ZoomIn className="h-4 w-4" /></button>
+            <button aria-label="Zoom in" onClick={handleZoomIn} className="p-1.5 hover:bg-white dark:hover:bg-gray-700 rounded shadow-sm"><ZoomIn className="h-4 w-4" /></button>
           </div>
-          <button onClick={toggleFullscreen} className="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800"><Maximize2 className="h-5 w-5" /></button>
-          <button onClick={() => setIsDarkMode(!isDarkMode)} className="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800">
+          <button aria-label="Toggle fullscreen" onClick={toggleFullscreen} className="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800"><Maximize2 className="h-5 w-5" /></button>
+          <button aria-label="Toggle reader theme" onClick={() => setIsDarkMode(!isDarkMode)} className="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800">
             {isDarkMode ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
           </button>
-          <button 
+          <button aria-label="Close document" 
             onClick={() => { setFile(null); setPdf(null); }}
             className="p-2 rounded-lg hover:bg-red-50 text-red-600"
           >

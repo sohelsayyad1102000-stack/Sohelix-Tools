@@ -110,9 +110,9 @@ export const RegexTester: React.FC = () => {
         <div className="space-y-6">
           <div className="rounded-3xl bg-white p-8 shadow-sm border border-gray-100 dark:bg-gray-900 dark:border-gray-800">
             <div className="space-y-4">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap gap-3 items-center justify-between">
                 <label className="text-sm font-bold text-gray-900 dark:text-white">Regular Expression</label>
-                <div className="flex gap-2">
+                <div className="flex flex-wrap gap-2">
                   {['g', 'i', 'm', 's', 'u', 'y'].map(f => (
                     <button
                       key={f}

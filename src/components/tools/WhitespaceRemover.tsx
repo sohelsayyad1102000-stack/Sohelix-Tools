@@ -121,7 +121,7 @@ export const WhitespaceRemover: React.FC = () => {
               <Eraser className="h-4 w-4" /> Trim Lines
             </button>
           </div>
-          <div className="flex gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <button
               onClick={handleUndo}
               disabled={historyIndex === 0}

@@ -104,7 +104,7 @@ Loan Amount: ${formatCurrency(loanAmount, currency)} at ${interestRate}% for ${l
 
       {/* Loan Type Tabs */}
       <nav className="flex justify-center no-print">
-        <div className="inline-flex rounded-2xl bg-gray-100 p-1 dark:bg-gray-800">
+        <div className="grid min-w-0 grid-cols-3 sm:inline-flex rounded-2xl bg-gray-100 p-1 dark:bg-gray-800">
           {[
             { id: 'home', label: 'Home Loan', icon: Home },
             { id: 'car', label: 'Car Loan', icon: Car },
@@ -114,7 +114,7 @@ Loan Amount: ${formatCurrency(loanAmount, currency)} at ${interestRate}% for ${l
               key={type.id}
               onClick={() => setLoanType(type.id as any)}
               className={cn(
-                "flex items-center gap-2 px-6 py-2 rounded-xl text-sm font-bold transition-all",
+                "flex min-w-0 flex-col items-center justify-center gap-1 px-1 sm:flex-row sm:gap-2 sm:px-6 py-2 rounded-xl text-sm font-bold transition-all",
                 loanType === type.id ? "bg-white text-blue-600 shadow-sm dark:bg-gray-700 dark:text-blue-400" : "text-gray-500 hover:text-gray-700"
               )}
             >

@@ -149,7 +149,7 @@ export const LineSorter: React.FC = () => {
                 <Shuffle className="h-4 w-4" /> Randomize
               </button>
             </div>
-            <div className="flex gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <button
                 onClick={() => setShowChanges(!showChanges)}
                 disabled={historyIndex === 0}
