@@ -412,7 +412,16 @@ export const Home: React.FC = React.memo(() => {
                     ))}
                   </div>
                   {activeCategory === 'All' && categoryTools.length > 8 && (
-                    <div className="mt-12 text-center">
+                    <div className="mt-8 text-center">
+                      <ul aria-label={`More ${cat.name}`} className="mb-6 grid grid-cols-1 gap-x-6 gap-y-1 text-left sm:grid-cols-2 lg:grid-cols-3">
+                        {categoryTools.slice(8).map(tool => (
+                          <li key={tool.id}>
+                            <Link className="flex min-h-11 items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-blue-700 hover:bg-blue-50 hover:underline focus-visible:outline dark:text-blue-300 dark:hover:bg-gray-800" to={`/tools/${tool.slug}/`}>
+                              {tool.name}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
                       <Link 
                         to={`/categories/${cat.id}/`}
                         className="inline-flex items-center gap-2 px-8 py-3 rounded-2xl bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-white font-bold hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"

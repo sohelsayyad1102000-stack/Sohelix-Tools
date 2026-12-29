@@ -90,14 +90,6 @@ BMR: ${results.bmr} kcal`;
           <Flame className="h-4 w-4" />
           Health Tools
         </motion.div>
-        <motion.h1 
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.1 }}
-          className="text-4xl md:text-5xl font-black text-gray-900 dark:text-white"
-        >
-          Calorie Calculator Online Free
-        </motion.h1>
         <motion.p 
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}

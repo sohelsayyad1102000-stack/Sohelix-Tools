@@ -96,7 +96,7 @@ for (let i=0;i<queue.length;i++) {
 }
 for (const pathname of sitemapPaths) {
   assert.ok(depth.has(pathname), 'Orphan sitemap page: '+pathname);
-  if (pathname.startsWith('/tools/')) assert.ok(depth.get(pathname)<=2, 'Tool is more than two clicks from homepage: '+pathname);
+  if (pathname.startsWith('/tools/')) assert.ok(depth.get(pathname)===1, 'Tool needs a direct homepage link: '+pathname);
 }
 for (const slug of ['pdf-metadata-viewer','unlock-pdf','random-number-generator']) {
   const pathname='/tools/'+slug+'/';

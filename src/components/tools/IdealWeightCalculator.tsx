@@ -81,7 +81,6 @@ Robinson Formula: ${results.robinson} kg`;
           <Flame className="h-4 w-4" />
           Health Tools
         </motion.div>
-        <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="text-4xl md:text-5xl font-black text-gray-900 dark:text-white">Ideal Weight Calculator Online Free</motion.h1>
         <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="text-lg text-gray-500 dark:text-gray-400 max-w-2xl mx-auto">Find your ideal body weight based on your height, gender, and various scientific formulas.</motion.p>
       </div>
 
